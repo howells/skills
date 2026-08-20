@@ -1,3 +1,4 @@
+<!-- generated from shared/design-philosophy.md by scripts/sync-shared.py. Edit the source, not this copy. -->
 # Design Philosophy
 
 Timeless principles for UI design, extracted from *Refactoring UI* by Adam Wathan & Steve Schoger.
@@ -72,18 +73,18 @@ When everything is bold, nothing is bold. Relying too much on font size creates 
 
 Use the full toolkit:
 - **Font weight**: Normal vs medium vs semibold
-- **Color**: Black, grey, lighter grey
+- **Color**: Black, gray, lighter gray
 - **Spacing**: Grouping creates hierarchy
 
 Two or three grays plus one primary color handles 90% of hierarchy needs.
 
-### Emphasize by De-emphasizing
+### Emphasize by De-emphasising
 
 Sometimes the best way to highlight an element is to make everything else fade back. Instead of making a button louder, make the surrounding elements quieter.
 
 This works because:
 - There's a ceiling to how prominent you can make something
-- De-emphasizing has no floor
+- De-emphasising has no floor
 - Subtraction often works better than addition
 
 ### Labels Are a Last Resort
@@ -106,7 +107,7 @@ An `<h2>` doesn't have to be visually prominent. A button in an `<aside>` might 
 ### Balance Weight and Contrast
 
 A bold icon next to thin text looks unbalanced. Reduce contrast on heavier elements to maintain visual equilibrium:
-- Soften heavy icons with grey instead of black
+- Soften heavy icons with gray instead of black
 - Use lighter weights for large text
 - Bold elements work better at lower contrast
 
@@ -169,6 +170,10 @@ Good: [Header]
 
 ## Working with Color
 
+### Color is a Personality Decision, Not a Decoration
+
+Pick a palette that commits to a temperature and a worldview; a brand that could take any hue has no identity. Match gray temperature to the brand, and let semantic roles - not raw palette names - carry meaning.
+
 ### Ditch Hex for OKLCH
 
 OKLCH is more useful than Hex or HSL for production palette work:
@@ -181,7 +186,7 @@ Use HSL only as a conceptual sketching model. Define final UI and brand tokens i
 ### You Need More Colors Than You Think
 
 A complete palette includes:
-- **Greys**: 8-10 shades (used most frequently)
+- **Grays**: 8-10 shades (used most frequently)
 - **Primary**: 5-10 shades
 - **Semantic colors**: Red, yellow, green - 5-10 shades each
 - **Accent colors**: Any additional hues - 5-10 shades each
@@ -204,14 +209,14 @@ To create lighter shades, rotate hue toward the nearest bright point. To create 
 
 Don't rotate more than 20-30 degrees - you'll shift the color's identity.
 
-### Greys Don't Have to Be Grey
+### Grays Don't Have to Be Gray
 
-Pure grey (0% saturation) often feels cold or dead. Saturate your greys:
+Pure gray (0% saturation) often feels cold or dead. Saturate your grays:
 
-- **Cool greys**: Add blue for professional, tech, modern feel
-- **Warm greys**: Add yellow/orange for friendly, inviting feel
+- **Cool grays**: Add blue for professional, tech, modern feel
+- **Warm grays**: Add yellow/orange for friendly, inviting, craft feel
 
-Match grey temperature to your brand. A legal site wants cool; a bakery wants warm.
+Match gray temperature to your brand. A legal site wants cool; a bakery wants warm.
 
 ### Don't Rely on Color Alone
 
@@ -261,14 +266,15 @@ When overlapping images, add an invisible border (matching the background) to pr
 
 ## Finishing Touches
 
-### Accent Borders Must Communicate
+### Accent Borders
 
-A colored border can strengthen hierarchy or communicate state - but only when it carries meaning:
+A single colored border transforms plain elements. The places it earns its keep:
 - **Left side of alerts or notifications** - communicates severity
 - **Under active navigation items** - communicates location
-- **Top of a card** - communicates category (only when distinguishing between types)
+- **Top of a card** - communicates category, when you're distinguishing between types
+- **Top of the entire layout (brand strip)** - carries identity
 
-An accent border added to "make it feel more finished" is furniture. Brand strips across the top of a layout, accent lines on every card, and colored borders that don't encode meaning add visual weight without adding clarity.
+The test is whether the border encodes something. In product UI, an accent border added to "make it feel more finished" is furniture: brand strips, accent lines on every card, and colored borders that signify nothing add visual weight without adding clarity. In brand and identity work the brand strip is doing real work - it is the identity signature on the page - so judge it as a deliberate mark rather than as decoration.
 
 ### Don't Overlook Empty States
 

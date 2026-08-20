@@ -1,3 +1,4 @@
+<!-- generated from shared/font-recommendations.md by scripts/sync-shared.py. Edit the source, not this copy. -->
 # Font Recommendations
 
 Curated font guidance for both UI work (body, interface, data, mono) and brand/display work (headlines, identity, editorial). Every font listed here has been chosen for quality, distinctiveness, and practical utility.
@@ -135,6 +136,8 @@ These go beyond neutral - they have personality suitable for display, headlines,
 | EB Garamond | Georg Maurer | Best free Garamond. True small caps, ligatures, old-style figures | Academic, literary, classical - for people who know type |
 | Fraunces | Undercase Type | Warmth, craft, slight quirk in the details | Artisanal, food, creative brands |
 | Cormorant | Christian Thalmann | Elegant, high contrast, Claude Garamond-inspired | Luxury, fashion, high-end display |
+| Crimson Pro | Readable authority | Long-form content, institutional brands |
+| Libre Baskerville | Classical, bookish | Academic, legal, traditional brands |
 
 ### Display (headlines and hero moments)
 

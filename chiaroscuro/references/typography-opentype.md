@@ -1,6 +1,7 @@
+<!-- generated from shared/typography-opentype.md by scripts/sync-shared.py. Edit the source, not this copy. -->
 # Typography & OpenType Reference
 
-Advanced typography features for polished, professional interfaces. Companion to `interface/typography.md` for baseline rules.
+Advanced typography features for polished, professional work - interface and identity alike. Companion to the baseline typography rules the consuming skill keeps in its own interface references.
 
 ---
 
@@ -153,13 +154,17 @@ code, pre {
   font-variant-caps: small-caps;
 }
 
-/* Appropriate: numeric content, abbreviations, short data labels */
+/* Appropriate: numeric content, abbreviations, dates, short data labels */
 <span class="small-caps">NASA</span>
 <time class="small-caps">3:45 PM</time>
 <span class="small-caps">v2.4.1</span>
 ```
 
 Only use if the font has designed small cap glyphs. Faked small caps (scaled capitals) look bad.
+
+**Restraint is critical.** Small caps (especially mono small caps) are a high-signal typographic treatment for numeric content, abbreviations, and short data-adjacent labels. They are not a default style for every label, eyebrow, tag, or metadata field. When small caps appear on more than a few elements per screen, the treatment loses its signal and becomes decorative noise. Before applying, ask: would sentence-case in the body font at a lighter weight work just as well? If yes, use that instead.
+
+In identity work the count is per lockup or per layout rather than per screen, and a small-caps subhead under a wordmark can carry the whole system - but the same test applies: one deliberate use, not a house style applied to every line of supporting text.
 
 ### Character Variants & Stylistic Sets (Inter / InterVariable)
 
@@ -193,8 +198,6 @@ Per-element overrides only for scoped needs:
 
 Pick 1–3 features that suit the brand and set them globally. A different `a` or `l` across the whole product is a quiet personality decision; a per-component patchwork of glyph styles is a bug.
 
-**Restraint is critical.** Small caps (especially mono small caps) are a high-signal typographic treatment for numeric content, abbreviations, and short data-adjacent labels. They are not a default style for every label, eyebrow, tag, or metadata field. When small caps appear on more than a few elements per screen, the treatment loses its signal and becomes decorative noise. Before applying, ask: would sentence-case in the body font at a lighter weight work just as well? If yes, use that instead.
-
 ---
 
 ## Kerning
@@ -216,15 +219,18 @@ body {
 | Large display text (>48px) | Tighter (`-0.02em` to `-0.04em`) | Large text has too much visual space |
 | Body text (14-18px) | Default (0) | Designed for this range |
 | Small text (<12px) | Looser (`0.01em` to `0.02em`) | Improves legibility at small sizes |
-| All caps (when justified) | Looser (`0.05em` to `0.1em`) | Caps need more breathing room |
-| Short caps UI text (rare) | Looser (`0.02em` to `0.05em`) | Improves readability when caps are used |
+| All caps | Looser (`0.05em` to `0.1em`) | Caps need more breathing room |
+| Short caps runs - buttons, labels, eyebrows | Looser (`0.02em` to `0.05em`) | Improves readability at label sizes |
+
+How readily you reach for uppercase depends on what you're setting. In interface work it is not a default - a caps eyebrow or caps button label needs a reason, and sentence case usually reads better. In identity work uppercase is a staple: wordmarks, lockups, section rules and print-facing type carry caps well. Either way, the tracking above is what makes the caps legible once you've decided to use them.
 
 ```css
 /* Headline */
 h1 { letter-spacing: -0.02em; }
 
-/* When uppercase is justified (not a default - see typography.md rules) */
-.mono-eyebrow {
+/* Caps run - an eyebrow in UI, a lockup subhead in identity.
+   In interface work check the baseline typography rules before defaulting to caps. */
+.caps-label {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
