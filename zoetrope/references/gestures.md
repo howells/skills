@@ -14,6 +14,7 @@ Output the code, then at most three lines: why it moves, the ingredients (tool, 
 
 ## Track one to one
 
+- Drive the moving element through a motion value or ref while dragging — zero React renders per frame.
 - Call `setPointerCapture(event.pointerId)` on pointer-down so tracking continues when the pointer leaves the element.
 - Keep the offset from where the user grabbed. Snapping the element's centre to the pointer breaks the illusion on the first frame.
 - Require about 10px of movement before committing to a direction; below that, it's a tap.
@@ -39,6 +40,8 @@ animate(sheet, { y: target }, { type: "spring", visualDuration: 0.35, bounce: 0.
 
 Some spring APIs want velocity relative to the distance left to travel: `velocity / (target - current)`.
 
+On a dismiss or close, start the exit transform immediately on release and let React state catch up a frame later (`requestAnimationFrame`) so a state-driven re-render never stalls the first frame of the close.
+
 ## Throw to where it's heading
 
 Choose the snap point from where the motion would come to rest, not from where the finger let go. That's what makes a small flick move a sheet a long way.
@@ -49,9 +52,11 @@ const restingOffset = (velocityPxPerSecond / 1000) * rate / (1 - rate);
 const target = nearestSnapPoint(currentPosition + restingOffset);
 ```
 
-Decide open versus closed from the direction of the velocity at release, not from which side of halfway the sheet sits.
+Decide open versus closed from the direction of the velocity at release, not from which side of halfway the sheet sits. If the user pauses before lifting (velocity decays near zero) or turns back toward the origin, spring back rather than committing the dismiss.
 
 For a dismiss, a quick flick is enough on its own: dismiss when the distance passes a threshold or the release speed is above roughly 0.1px per millisecond. Tune both on a real device.
+
+On platforms that expose haptics (native/Electron bridges, or `navigator.vibrate` where supported), fire a light tick only on discrete threshold crossings — such as crossing a reorder slot or snap detent — never continuously during drag.
 
 ## Soft edges
 
