@@ -9,7 +9,7 @@ Contents: buttons · tables · dashboards · navigation · description lists · 
 - Everything pressable looks pressable, and nothing static does.
 - Only the control heights the product needs. Horizontal padding follows the height (`px-3`, `px-4`, `px-5`), not pill padding by default. Modest radius unless the product has a reason for pills.
 - `font-medium` or `font-semibold`, body face, sentence case, one line, short verbs from the user's domain. `tabular-nums` for counts.
-- Loading never shrinks or relabels the button. A disabled button says why when the reason isn't obvious.
+- Loading never shrinks or relabels the button. Name the action on the button itself rather than explaining it in adjacent helper text ("Add a known value", not "Add a benchmark" plus a sentence). Never relabel a disabled button with an instruction ("Select items to import"); keep the verb and state why it is disabled beside it when the reason isn't obvious.
 - Shadows, if any, are subtle; no gradients faking hierarchy.
 
 ## Tables
@@ -54,6 +54,7 @@ Contents: buttons · tables · dashboards · navigation · description lists · 
 
 ## Badges
 
+- Reserve badges for exceptional or changing state (`Disconnected`, `Error`, `Syncing`). Omit a badge when the state is normal and perpetual (`Active`, `Live`, `Synced`, `Verified`), and animate a badge or dot only for an in-flight process.
 - Static information only. A chip that selects, filters or removes is a real button or checkbox with its state exposed.
 - Never wrap: `whitespace-nowrap shrink-0`; decide which sibling yields.
 - With an icon, the icon side's padding equals the vertical padding: `py-1 pr-2 pl-1` for a leading icon.
