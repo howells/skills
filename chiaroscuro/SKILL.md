@@ -26,15 +26,15 @@ These hold everywhere, including work handed to a helper. Styling the product al
 
 ## Machine-made tells
 
-These make an interface look generated rather than designed. Leave them out unless the brief genuinely asks for one.
+Every flourish, border, gradient, animation or label earns its place by orienting the user, communicating state, or guiding the next action; if a choice only exists to look designed, delete it. These tells make an interface look generated rather than designed—leave them out unless the brief genuinely asks for one.
 
-- Stacked rounded cards; the same padding, radius and shadow on every container; cards inside cards; white cards on a white or `gray-50` ground.
+- Stacked rounded cards; notched or protruding "fingernail" pill tabs on card edges; the same padding, radius and shadow on every container; cards inside cards; uniform auto-fit card grids where one primary subject should lead; white cards on a white or `gray-50` ground.
 - Decorative gradients, purple or multicolour gradients, glows, blurs beyond `blur-xl`, grain or noise laid over the page.
-- The editorial default: a cream or parchment ground, terracotta accent and big serif display headline. Its "technical" twin: tinted near-black with an acid-green or neon accent. Indigo as the accent by reflex.
-- A headline where a name belongs ("Your week, at a glance"), one word of it picked out in colour or italic, a filler sentence under every heading.
+- Second-order "tasteful AI" overcorrection: dodging generic indigo/purple by reaching for warm oatmeal or cream paper (`#FBF9F5`), a high-contrast editorial serif paired with mono, terracotta, clay or sage accents, and `//` heading prefixes—or its "technical" twin, tinted near-black with an acid-green or neon accent. Indigo as the accent by reflex. Match the design language to the actual medium and domain; an inventory tracker is not a 19th-century apothecary catalogue.
+- A headline where a name belongs ("Your week, at a glance"), one word of it picked out in colour or italic, a filler sentence under every heading, performative startup copy ("Elevate", "Supercharge", "Unleash", "It's not just X — it's Y"), or slogan-stuffed sign-in screens.
 - Word-dash labels (`Fast - built for teams`), dotted metadata strings (`Design · 4 min · Updated today`), `→` appended to links and buttons.
-- Ornamental pills, version stamps, city and local-time strips, scroll prompts, hairlines and grid lines drawn for atmosphere.
-- A fake product preview built from styled divs, a hero built around one oversized metric, emoji as icons, placeholder copy.
+- Ornamental pills, fake telemetry (`ACTIVE`, `LIVE`, `SYNCED`, `VERIFIED` on normal or static states), pulsing status dots with no in-flight process, version stamps, city and local-time strips, scroll prompts, hairlines and grid lines drawn for atmosphere.
+- A fake product preview built from styled divs, a hero built around one oversized metric, emoji as icons or heading, nav and bullet prefixes, placeholder copy.
 - Hero, features, testimonials, CTA by reflex; everything centred.
 - Emphasis everywhere: most things bold, coloured, badged or raised, so nothing leads.
 - A sheet over a modal over a scrim.
@@ -51,13 +51,13 @@ For a flow, walk one concrete scenario before drawing screens: what the person s
 
 Settle the shape before the styling. A focused, single-purpose experience, such as a picker, a checkout or a viewer, puts its subject on screen with no header, navigation or title by default. A persistent shell earns its place only when people move between places or work across panes.
 
-Then state the look in a sentence or two: hierarchy, typography, colour behaviour, density and interaction temperament, specific enough to constrain the code. Test each choice by swapping it: if the alternative wouldn't change the meaning (the same font, sidebar and grey-with-blue as every SaaS dashboard), it is a default, not a choice. With the product name removed, the design should still say what it's for.
+Then state the look in a sentence or two: hierarchy, typography, colour behaviour, density and interaction temperament, specific enough to constrain the code. Test each choice by swapping it: if the alternative wouldn't change the meaning (the same grey-with-blue SaaS default, or the same oatmeal-serif-terracotta "tasteful" counter-template), it is a default, not a choice. With the product name removed, the design should still say what it's for.
 
 Compose the phone as its own design, not the desktop squeezed down: the primary action within thumb reach, sheets rather than centred modals, media full-bleed, fewer controls at once and a smaller display size.
 
 Carry the defining decisions of a supplied design or accepted review into the code: what leads, what stays quiet, what remains visible, how actions relate to supporting information. A convenient component variant is not a reason to change the composition. When borrowing another interface's aesthetic, name the features borrowed (type, texture, density, control treatment) and keep the target product's tasks and state transitions intact.
 
-Hide the machinery. Labels, navigation, statuses, empty states and errors describe the user's work: `sync failed` becomes `Updates are paused`, `agent step running` becomes `Checking the next section`. Prompt scaffolds, agent steps, model names, schema, queue states and raw diagnostics stay out of the primary UI unless they are the product's own objects; put diagnostics behind "View details" or "Copy error".
+Hide the machinery and the brief. Labels, navigation, statuses, empty states and errors describe the user's work: `sync failed` becomes `Updates are paused`, `agent step running` becomes `Checking the next section`. Implementation details, tech stack, database field names, prompt scaffolds, client-brief slogans ("100% client-side", "One campus. One app."), agent steps, model names, queue states and raw diagnostics stay out of the primary UI unless they are the product's own objects; put diagnostics behind "View details" or "Copy error".
 
 Emphasise by quietening the rest: there is a ceiling on how loud something can get and no floor on how quiet the rest can go. Use the product's own imagery as one coherent set, consistent in light, ratio and crop; no image is better than stock filler or the wrong object.
 
