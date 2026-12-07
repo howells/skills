@@ -1,0 +1,4 @@
+interface:
+  display_name: "Climb"
+  short_description: "Hill-climb an artefact with complementary craft and taste models"
+  default_prompt: "Use $climb to hill-climb this artefact across blind rounds with complementary craft and taste models until both clear a shared bar."

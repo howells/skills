@@ -92,6 +92,16 @@ Install globally for Codex:
 npx skills@latest add howells/skills --skill chiaroscuro --agent codex --global
 ```
 
+### `climb`
+
+Hill-climb an artefact across blind rounds with complementary craft and taste models until both clear a shared bar. Not for one-shot critique (`review`) or live tuning knobs (`dial`).
+
+Install globally for Codex:
+
+```bash
+npx skills@latest add howells/skills --skill climb --agent codex --global
+```
+
 ### `componentize`
 
 Consolidate duplicated UI into shared components, split god files or extract packages. Not for redesign (`chiaroscuro`), typography (`typecase`), structural review (`fettle`) or behaviour-preserving cleanup (`unslop`).
