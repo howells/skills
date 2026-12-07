@@ -54,9 +54,10 @@ Route for a new page: `maquette` when options are wanted, otherwise `chiaroscuro
 - **Exported APIs need hover docs** → `marginalia`.
 - **Any Mastra code** → `mastraudit`, before writing and before calling it done.
 
-### A second opinion
+### Working with another model
 
 - **Review feedback has arrived (bot, PR comments, agent, model), or an independent read of a decision, code or stated criteria is wanted** → `review`. For an independent read, add a model argument; a named model takes precedence, otherwise the skill selects the lane for the question.
+- **Two complementary models co-producing an artefact across blind rounds until both clear a shared bar** → `climb`.
 
 ### Lost the thread
 
@@ -87,6 +88,8 @@ Route for a new page: `maquette` when options are wanted, otherwise `chiaroscuro
 | `rostrum` / `reel` | Full narrative product film (45–100 s, storyboard, sound), or a short looping UI/motion clip for a feed? Short clip: `reel`. |
 | `unslop` / `fettle` | Cleaning a diff, or judging its structure? Judging: `fettle`. |
 | `review` / `fettle` | Feedback to act on or an independent opinion on a bounded question, or a structural health review? Feedback or opinion: `review`. |
+| `climb` / `review` | Iterative two-model co-production toward a shared bar, or a one-shot opinion / verifying feedback? Iterative co-production: `climb`. |
+| `climb` / `dial` | Two models hill-climbing an artefact across rounds, or you tuning live knobs yourself in `/lab`? Two-model loop: `climb`. |
 
 ## Output
 
