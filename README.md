@@ -104,7 +104,7 @@ npx skills@latest add howells/skills --skill climb --agent codex --global
 
 ### `componentize`
 
-Consolidate duplicated UI into shared components, split god files or extract packages. Not for redesign (`chiaroscuro`), typography (`typecase`), structural review (`fettle`) or behaviour-preserving cleanup (`unslop`).
+Consolidate duplicated UI into shared components, split god files or extract packages. Not for redesign (`chiaroscuro`), typography (`typecase`) or structural review (`fettle`).
 
 Install globally for Codex:
 
@@ -124,7 +124,7 @@ npx skills@latest add howells/skills --skill computer-use --agent codex --global
 
 ### `deslop`
 
-Rewrite prose that reads as machine-written or inflated: vague attribution, staged contrasts, crutch phrases, fake citations, chatbot artefacts. Use for drafts, docs, posts and PR text. Not for interface strings (`signage`) or code (`unslop`).
+Rewrite prose that reads as machine-written or inflated: vague attribution, staged contrasts, crutch phrases, fake citations, chatbot artefacts. Use for drafts, docs, posts and PR text. Not for interface strings (`signage`) or code.
 
 Install globally for Codex:
 
@@ -144,7 +144,7 @@ npx skills@latest add howells/skills --skill dial --agent codex --global
 
 ### `failfast`
 
-Remove fallbacks and swallowed errors that hide failures, and test-only code or mocks in production. Use when a failure is hidden, tests assert on mocks or a test needs production hooks. Not for test-first work (`tdd`), behaviour-preserving cleanup (`unslop`) or required compatibility.
+Remove fallbacks and swallowed errors that hide failures, and test-only code or mocks in production.
 
 Install globally for Codex:
 
@@ -174,14 +174,13 @@ npx skills@latest add howells/skills --skill gog --agent codex --global
 
 ### `launch`
 
-Pre-launch web-app sweep across nine lanes: fixes mechanical blockers and gives a Ship verdict. Not for QA (`fieldtest`) or redesign.
+Pre-launch web-app sweep across nine lanes: fixes mechanical blockers and gives a Ship verdict.
 
 Install globally for Codex:
 
 ```bash
 npx skills@latest add howells/skills --skill launch --agent codex --global
 ```
-
 
 ### `maquette`
 
@@ -195,7 +194,7 @@ npx skills@latest add howells/skills --skill maquette --agent codex --global
 
 ### `marginalia`
 
-Add short JSDoc where IDE hovers or generated API docs need a contract the types don't show. Use for JS/TS exports, components, hooks and packages about to publish. Not for deleting restating comments (`unslop`) or README prose.
+Add short JSDoc where IDE hovers or generated API docs need a contract the types don't show.
 
 Install globally for Codex:
 
@@ -213,26 +212,15 @@ Install globally for Codex:
 npx skills@latest add howells/skills --skill mastraudit --agent codex --global
 ```
 
-### `memento`
-
-Say where this task stands from live state: the ask, done, left, branch, uncommitted files and any drift. Use on returning to a long session. Not for many sessions (`muster`).
-
-Install globally for Codex:
-
-```bash
-npx skills@latest add howells/skills --skill memento --agent codex --global
-```
-
 ### `muster`
 
-Catch up on work across concurrent or older sessions: what's in flight, who owns it, what was decided, and a handoff when asked. Not for this task's status (`memento`) or git conflicts and cleanup (`salvage`).
+Say where work stands: this task after a long session, or what's in flight across concurrent and older sessions, who owns it, what was decided, and a handoff when asked. Not for git conflicts and cleanup (`salvage`).
 
 Install globally for Codex:
 
 ```bash
 npx skills@latest add howells/skills --skill muster --agent codex --global
 ```
-
 
 ### `nomen`
 
@@ -246,7 +234,7 @@ npx skills@latest add howells/skills --skill nomen --agent codex --global
 
 ### `paste-up`
 
-Build a mockup in Paper (app.paper.design) from a spec, or audit and repair a Paper file: tokens, fonts, artboards, crops, labels. Not for coded UI (`chiaroscuro`) or browser QA (`fieldtest`).
+Build a presentation deck or mockup in Paper (app.paper.design) from a spec, or audit and repair a Paper file: tokens, fonts, artboards, crops, labels. Not for coded UI (`chiaroscuro`) or browser QA (`fieldtest`).
 
 Install globally for Codex:
 
@@ -254,28 +242,9 @@ Install globally for Codex:
 npx skills@latest add howells/skills --skill paste-up --agent codex --global
 ```
 
-
-### `product-description`
-
-Document a product's user-visible behaviour feature by feature from code, tests and the running product, then triage suspected defects. Not for marketing copy, READMEs, single-feature specs or browser QA alone (`fieldtest`).
-
-Install globally for Codex:
-
-```bash
-npx skills@latest add howells/skills --skill product-description --agent codex --global
-```
-
-### `rebalance`
-
-Reprioritize a project's backlog around a goal or deadline, and flag goal work too thin to build. Not for doing the work.
-
-```bash
-npx skills@latest add howells/skills --skill rebalance --agent codex --global
-```
-
 ### `reel`
 
-Package UI and motion work as short, looping clips for X, launch posts and changelogs, composing `browse`, `rostrum` and `zoetrope`.
+Record product walkthroughs and demos, or package UI and motion work as short, looping clips for X, launch posts and changelogs. Use for a screen recording of a real flow. Not for storyboarded product films (`rostrum`).
 
 Install globally for Codex:
 
@@ -347,7 +316,7 @@ npx skills@latest add howells/skills --skill signage --agent codex --global
 
 ### `fettle`
 
-Strict structural review of a diff or whole codebase: finds restructurings that delete complexity, and real security, performance or data risks. Reports, then fixes what you pick. Not for diff tidy-ups (`unslop`), fallback removal (`failfast`), UI consolidation (`componentize`) or browser QA (`fieldtest`).
+Strict structural review of a diff or whole codebase: finds restructurings that delete complexity, and real security, performance or data risks. Reports, then fixes what you pick. Not for fallback removal (`failfast`), UI consolidation (`componentize`) or browser QA (`fieldtest`).
 
 ```bash
 npx skills@latest add howells/skills --skill fettle --agent codex --global
@@ -366,17 +335,6 @@ Install globally for Codex:
 ```bash
 npx skills@latest add howells/skills --skill typecase --agent codex --global
 ```
-
-### `unslop`
-
-Strip machine-written tells from a diff without changing behaviour: narrating comments, one-caller wrappers, impossible guards, decorative logs, leftover scaffolding. Not for structural review (`fettle`), fallback removal (`failfast`) or prose (`deslop`).
-
-Install globally for Codex:
-
-```bash
-npx skills@latest add howells/skills --skill unslop --agent codex --global
-```
-
 
 ### `zoetrope`
 
@@ -451,3 +409,12 @@ Merged or removed on 2026-11-10:
 | `handfeel` | `reflow`, which now covers phone-browser behavior as well as responsive layout. Update `reflow`, then run `npx skills@latest remove handfeel --global --yes`. |
 | `plimsoll` | Removed; current models no longer need the process-weight brake. |
 | `what` | Removed. |
+
+Merged or removed on 2026-12-24:
+
+| Skill | Where its work went |
+| --- | --- |
+| `memento` | `muster`, which now also answers where the current task stands. |
+| `product-description` | Removed for lack of use. |
+| `rebalance` | Removed for lack of use. |
+| `unslop` | Removed; Claude Code's bundled `/simplify` covers most of it. |

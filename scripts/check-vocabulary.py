@@ -107,11 +107,11 @@ SUBJECT_FILES: dict[str, set[str]] = {}
 
 # Whole trees a rule does not govern, because the word's domain sense lives
 # there. chiaroscuro means a UI surface — a card, a panel, a raised
-# layer. product-description means the bounded user experience under study.
-# Both are real domain senses, not the sync/public/host sense this rule polices.
+# layer. That is a real domain sense, not the sync/public/host sense this rule
+# polices.
 SUBJECT_TREES: dict[str, tuple[str, ...]] = {
-    "bare-surface": ("chiaroscuro/", "product-description/"),
-    "bare-surface-plural": ("chiaroscuro/", "product-description/"),
+    "bare-surface": ("chiaroscuro/",),
+    "bare-surface-plural": ("chiaroscuro/",),
 }
 
 # Rules that apply only within certain paths.

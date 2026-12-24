@@ -508,6 +508,10 @@ REMOVED_SKILLS = (
     "simplify",
     "survey",
     "web-research",
+    "memento",
+    "product-description",
+    "rebalance",
+    "unslop",
 )
 
 

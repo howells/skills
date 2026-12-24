@@ -1,6 +1,6 @@
 # Lane H — Content & leftovers
 
-Catches unfinished copy, fabricated proof, exposed dev tools and secret leaks. Deep fixes belong to `typecase` (fonts), `signage` (UI copy) and `unslop` (code tells). Never invent real copy or proof; flag missing content on the human list.
+Catches unfinished copy, fabricated proof, exposed dev tools and secret leaks. Deep fixes belong to `typecase` (fonts) and `signage` (UI copy). Never invent real copy or proof; flag missing content on the human list.
 
 ## Content
 
@@ -20,5 +20,5 @@ Catches unfinished copy, fabricated proof, exposed dev tools and secret leaks. D
 - **H11. No stray debug output (BLOCKER if logging user/auth/payment data, SHOULD FIX otherwise)** — Hunt: `console.log`, `console.debug`, `console.table`, `debugger`, `alert(`, `<pre>{JSON.stringify(...)}</pre>`. Keep deliberate `console.error` in error boundaries or loggers.
 - **H12. No secrets or dev URLs in client code (BLOCKER — report above the verdict)** — Hunt: `localhost`, `127.0.0.1`, `ngrok` in source; `NEXT_PUBLIC_*` / `VITE_*` / `PUBLIC_*` containing `SECRET`, `PRIVATE`, `SERVICE_ROLE`; key-shaped literals (`sk_live_`, `sk_test_`, `eyJ…`); tracked `.env` files. Name the file and variable only, never the value, and flag key rotation as urgent.
 - **H13. Commented-out code and risky markers (SHOULD FIX)** — Hunt: commented-out blocks (delete), `.only(`/`.skip(` in tests, `V2`/`Copy`/`Temp` files, recent `@ts-ignore`/`as any`, and `TODO`/`FIXME` on auth, permissions, billing or deletion paths (report those verbatim).
-- **H14. Diff tells & generated visuals (POLISH)** — Note leftover agent tells (`unslop`) or obvious generated-looking marketing clichés (`chiaroscuro`) in one line for after launch; flag emoji used as functional UI icons as SHOULD FIX.
+- **H14. Diff tells & generated visuals (POLISH)** — Note leftover agent tells or obvious generated-looking marketing clichés (`chiaroscuro`) in one line for after launch; flag emoji used as functional UI icons as SHOULD FIX.
 - **H15. Human check (always)** — Put on human list: read every word of landing, pricing and signup pages; click every header and footer link; verify every number, logo and quote is real.

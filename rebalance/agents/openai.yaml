@@ -1,4 +1,0 @@
-interface:
-  display_name: "Rebalance"
-  short_description: "Reprioritize a backlog around the current goal"
-  default_prompt: "Use $rebalance to reprioritize this project's backlog around my goal and deadline and tell me what to build first."

@@ -1,6 +1,7 @@
 ---
 name: launch
-description: "Pre-launch web-app sweep across nine lanes: fixes mechanical blockers and gives a Ship verdict. Not for QA (`fieldtest`) or redesign."
+description: "Pre-launch web-app sweep across nine lanes: fixes mechanical blockers and gives a Ship verdict."
+disable-model-invocation: true
 ---
 
 # Launch
@@ -18,7 +19,7 @@ This crosses nine lanes an inch deep and never redesigns. When a finding needs m
 | E. Stability & states | [references/stability-and-states.md](references/stability-and-states.md) | `chiaroscuro`, `signage` |
 | F. Motion | [references/motion.md](references/motion.md) | `zoetrope` |
 | G. Theming | [references/theming.md](references/theming.md) | `chiaroscuro` |
-| H. Content & leftovers | [references/content-and-leftovers.md](references/content-and-leftovers.md) | `typecase`, `signage`, `unslop` |
+| H. Content & leftovers | [references/content-and-leftovers.md](references/content-and-leftovers.md) | `typecase`, `signage` |
 | I. Marketing & SEO | [references/marketing.md](references/marketing.md) | `chiaroscuro` |
 
 Read [references/baseline.md](references/baseline.md) for the root `<head>` and CSS floor that resolves a dozen findings at once. Read each reference file with its own command.

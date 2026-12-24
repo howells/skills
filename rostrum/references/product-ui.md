@@ -18,7 +18,7 @@ When the product isn't built yet, or the Paper file is the design source. Read t
 
 When the real behavior is the point and can't be reconstructed. The capture recipe that produced sharp footage:
 
-- Drive a real browser by script (agent-browser or Playwriter, if available), not by hand.
+- Drive a real browser by script (`browse` or Playwright), not by hand.
 - Set the window to 1.5× the layout size and zoom the page 1.5× with CSS (`html{zoom:1.5}`), holding any `100dvh` shell to the layout height, so every frame is 1.5× sharp with room for push-ins.
 - Record losslessly through Chrome's screencast (CDP `Page.startScreencast` to PNG frames). Built-in browser recorders blur text.
 - The screencast has no pointer. Draw the cursor or a fingertip in Remotion afterwards from the logged positions; glide it with ease-in-out and press 2 frames before the action lands.

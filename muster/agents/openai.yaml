@@ -1,4 +1,4 @@
 interface:
   display_name: "Muster"
-  short_description: "Catch up on work across sessions"
+  short_description: "Where this task or all sessions stand"
   default_prompt: "Use $muster to catch me up on what's in flight across sessions, who owns it, and the next move."

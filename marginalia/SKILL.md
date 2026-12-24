@@ -1,6 +1,7 @@
 ---
 name: marginalia
-description: "Add short JSDoc where IDE hovers or generated API docs need a contract the types don't show. Use for JS/TS exports, components, hooks and packages about to publish. Not for deleting restating comments (`unslop`) or README prose."
+description: "Add short JSDoc where IDE hovers or generated API docs need a contract the types don't show."
+disable-model-invocation: true
 ---
 
 # Marginalia
