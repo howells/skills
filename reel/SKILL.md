@@ -16,8 +16,8 @@ What is being packaged?
 ├── Live component or product flow (clicks, hovers, drags, real app state)
 │   ├── Standard real-time flow → capture with `browse` (follow its demo-recording guide)
 │   └── Motion-critical 60 fps loop (springs, transitions, hover reel) → temporary isolated route + frame-stepped Playwright capture
-├── Composed explainer (before/after comparison, easing graph, 1× then 4× slow-mo)
-│   └── Build in Remotion with `rostrum`, using curves and timing from `zoetrope`
+├── Composed explainer (before/after comparison, easing graph, 1× then 4× slow-mo, or 2.5D parallax from a still)
+│   └── Build in Remotion with `rostrum`, using curves and timing from `zoetrope` (split flat stills into aligned plate + foreground layers with `motif layers`; see `rostrum`'s `references/layered-stills.md`)
 └── "Put it on a page so I can record it myself"
     └── Temporary recording stage route in the app (no render)
 ```
