@@ -34,12 +34,9 @@
     "./maquette",
     "./marginalia",
     "./mastraudit",
-    "./memento",
     "./muster",
     "./nomen",
     "./paste-up",
-    "./product-description",
-    "./rebalance",
     "./reel",
     "./reflow",
     "./research",
@@ -49,7 +46,6 @@
     "./signage",
     "./fettle",
     "./typecase",
-    "./unslop",
     "./zoetrope"
   ]
 }

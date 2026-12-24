@@ -18,7 +18,7 @@ Test the app as rendered software and report what the browser shows. Report only
 
 ## Browser
 
-Use the browser the user or host names; otherwise read [references/browser-session.md](references/browser-session.md) before the first command for the fallback order, Playwriter session mechanics and dev-server rules. Read each reference file with its own command.
+Use the browser the user or host names; otherwise read [references/browser-session.md](references/browser-session.md) before the first command for the fallback order, session mechanics and dev-server rules. Read each reference file with its own command.
 
 ## Run
 

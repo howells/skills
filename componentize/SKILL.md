@@ -1,6 +1,6 @@
 ---
 name: componentize
-description: "Consolidate duplicated UI into shared components, split god files or extract packages. Not for redesign (`chiaroscuro`), typography (`typecase`), structural review (`fettle`) or behaviour-preserving cleanup (`unslop`)."
+description: "Consolidate duplicated UI into shared components, split god files or extract packages. Not for redesign (`chiaroscuro`), typography (`typecase`) or structural review (`fettle`)."
 ---
 
 # Componentize

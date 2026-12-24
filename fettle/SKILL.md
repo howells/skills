@@ -1,6 +1,6 @@
 ---
 name: fettle
-description: "Strict structural review of a diff or whole codebase: finds restructurings that delete complexity, and real security, performance or data risks. Reports, then fixes what you pick. Not for diff tidy-ups (`unslop`), fallback removal (`failfast`), UI consolidation (`componentize`) or browser QA (`fieldtest`)."
+description: "Strict structural review of a diff or whole codebase: finds restructurings that delete complexity, and real security, performance or data risks. Reports, then fixes what you pick. Not for fallback removal (`failfast`), UI consolidation (`componentize`) or browser QA (`fieldtest`)."
 disable-model-invocation: true
 ---
 

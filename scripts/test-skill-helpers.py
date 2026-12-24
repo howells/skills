@@ -100,7 +100,7 @@ class ScannerCoverage(unittest.TestCase):
             try:
                 if os.access(locked, os.R_OK):
                     self.skipTest("Process can read mode-000 directories")
-                for script in ["componentize/scripts/find-god-files.py", "failfast/scripts/scan-fallbacks.py", "typecase/scripts/census-typography.py", "product-description/references/check-links.py"]:
+                for script in ["componentize/scripts/find-god-files.py", "failfast/scripts/scan-fallbacks.py", "typecase/scripts/census-typography.py"]:
                     with self.subTest(script=script):
                         self.assertNotEqual(cli(script, directory).returncode, 0)
             finally:
@@ -131,56 +131,6 @@ class Typography(unittest.TestCase):
             Path(directory, "screen.tsx").write_text('<p className="text-sm" />')
             result = cli("typecase/scripts/census-typography.py", directory, "--roots", ".", "missing", "--json")
             self.assertNotEqual(result.returncode, 0)
-
-
-class DocumentationLinks(unittest.TestCase):
-    def test_supported_markdown_forms_and_code_examples(self):
-        cases = [
-            ('[ok](exists.md)', 0),
-            ('[ok](<exists.md>)', 0),
-            ('[ok](<file with spaces.md>)', 0),
-            ('[ok](file%20with%20spaces.md)', 0),
-            ('[ok](exists.md "Title")', 0),
-            ('[ok](exists.md#section)', 0),
-            ('[ok](exists.md#section-1)', 0),
-            ('[broken](exists.md#missing)', 1),
-            ('[ok](file(with).md)', 0),
-            ('[t][r]\n\n[r]: exists.md', 0),
-            ('[t][]\n\n[t]: exists.md', 0),
-            ('[t]\n\n[t]: exists.md', 0),
-            ('[t][r]\n\n[r]: missing.md', 1),
-            ('[broken](<missing file.md>)', 1),
-            ('![image](exists.png)', 0),
-            ('![image](missing.png)', 1),
-            ('[![image](missing.png)](exists.md)', 1),
-            ('[![image][picture]](exists.md)\n\n[picture]: exists.png', 0),
-            ('`[code](missing.md)`', 0),
-            ('``literal `[code](missing.md)` ``', 0),
-            ('````md\n```\n[code](missing.md)\n````', 0),
-            ('- Item\n\n    [missing](missing.md)', 2),
-            ('    [code](missing.md)', 2),
-            ('[undefined][reference]', 2),
-            ('[t][r]\n\n[r]:\n  exists.md', 2),
-            ('<a href="missing.md">HTML</a>', 2),
-        ]
-        for body, expected in cases:
-            with self.subTest(body=body), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
-                (root / 'README.md').write_text(body)
-                for name in ('exists.md', 'file with spaces.md', 'file(with).md'):
-                    (root / name).write_text('# Section\n# Section\n')
-                (root / 'exists.png').write_bytes(b'fixture')
-                result = cli('product-description/references/check-links.py', root)
-                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
-
-    def test_empty_coverage_and_valid_code_heading(self):
-        script = "product-description/references/check-links.py"
-        with tempfile.TemporaryDirectory() as directory:
-            self.assertNotEqual(cli(script, directory).returncode, 0)
-            self.assertNotEqual(cli(script, Path(directory, "missing")).returncode, 0)
-            Path(directory, "README.md").write_text("# The `dry_run` flag\n[Flag](#the-dry_run-flag)\n")
-            result = cli(script, directory)
-            self.assertEqual(result.returncode, 0, result.stdout)
 
 
 class SkillGateContracts(unittest.TestCase):

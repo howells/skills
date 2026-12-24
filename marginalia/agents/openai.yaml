@@ -2,3 +2,5 @@ interface:
   display_name: "Marginalia"
   short_description: "Add hover-sized JSDoc where types don't tell"
   default_prompt: "Use $marginalia to add short JSDoc where these exports or complex internals hide a contract the types don't show."
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 ---
 name: paste-up
-description: "Build a mockup in Paper (app.paper.design) from a spec, or audit and repair a Paper file: tokens, fonts, artboards, crops, labels. Not for coded UI (`chiaroscuro`) or browser QA (`fieldtest`)."
+description: "Build a presentation deck or mockup in Paper (app.paper.design) from a spec, or audit and repair a Paper file: tokens, fonts, artboards, crops, labels. Not for coded UI (`chiaroscuro`) or browser QA (`fieldtest`)."
 ---
 
 # Paste-up
@@ -14,7 +14,7 @@ The same rules `chiaroscuro` applies to code, so a mockup never needs correcting
 1. **No small caps, tracked uppercase or decorative mono.** No eyebrows, kickers, section labels, chips or table headings in capitals. Mono only for literal code, identifiers and values whose characters need inspecting. Acronyms keep their capitals.
 2. **No numbered items, and no dot or stripe as ornament.** Options, categories, features, cards, sections and steps go by name alone: no `01`, `1.`, `#1`, `Step 1` or numbered circle in front, beside or above. A numeral appears only as data (a rank, a count, a position such as `2 of 4`) or in an ordered list inside running text. A label, heading or list item starts with its own words, with no coloured dot or bullet before it; a dot marks real live state. A card or tile shows selection, status or category with a fill, a ring or an icon, never a stripe down one side.
 3. **No prose where interface belongs.** A paragraph explaining a screen means the screen has failed; replace it with a label, a control, a value or nothing. Headings name things; they do not headline them. Keep only consent, constraints and error recovery.
-4. **Four to six type styles, in chosen faces.** Use the product's named roles; a new size or weight needs a job no role does. Never use Instrument Serif, Playfair Display, Poppins, Montserrat, Roboto or Arial for a new face. Before choosing one, read [references/font-guidance.md](references/font-guidance.md) and choose from its recommendations. Read each reference file with its own command.
+4. **Four to six type styles, in chosen faces.** Use the product's named roles; a new size or weight needs a job no role does. Serif is for content people read, such as article titles and body; labels, controls and screen headings are sans. Never use Instrument Serif, Playfair Display, Poppins, Montserrat, Roboto or Arial for a new face. Before choosing one, read [references/font-guidance.md](references/font-guidance.md) and choose from its recommendations. Read each reference file with its own command.
 5. **Reuse before you build.** Use the existing component, shell, header or control, in this product or any package the user points to. A second version of an existing control is a defect.
 6. **One of each.** One corner-radius scale with concentric nesting, one icon family at one stroke weight, one control height per density.
 7. **Touch targets at least 44 by 44 CSS pixels.**
@@ -25,6 +25,8 @@ The same rules `chiaroscuro` applies to code, so a mockup never needs correcting
 A Paper URL is `https://app.paper.design/file/<fileId>/<page>/<nodeId>`. Pass the `fileId` on every file-scoped call rather than relying on whichever file was last opened. A trailing node id scopes the request to that artboard; without one the page is in scope. An untidy rest-of-file does not widen a one-board request.
 
 Name artboards by what they show.
+
+**Copy before you rebuild.** Paper has no version history to go back to. Before deleting, rebuilding or overwriting boards that hold earlier work, `duplicate_nodes` them, `move_nodes` the copies to an `Archive` page, and confirm the copies are there. Permission to rebuild a board is not permission to lose it. One agent owns a file at a time; if another session is editing it, stop and say so.
 
 If the Paper tools are missing, say so and ask the user to connect the file (Paper Desktop runs the local MCP server). Never claim a file was inspected or edited without them.
 
@@ -53,7 +55,7 @@ Order matters: a token fix touches every node and a layout fix moves them. An au
 3. **Fonts.** Correct departures from the type roles and the hard rules. Report typography outside scope.
 4. **Layout.** Fix unintended overlap and spacing. A flow shows its start, reading order, branches and returns. Leave unrelated artboards where they are.
 5. **Names.** `rename_nodes` so each artboard says what it shows.
-6. **Dead work.** Delete superseded boards only where the user has explicitly said so, and only those it covers. Ask before deleting anything else you did not make. Requested explorations stay, labelled apart from the current design.
+6. **Dead work.** Once a direction is chosen, the working page holds that one alone: move superseded boards and losing explorations to the `Archive` page. Delete only what the user has explicitly said to delete.
 7. **The checklist below**, artboard by artboard.
 8. **Comments.** Do the in-scope requests; report the rest. Resolve a thread only when its work is done.
 
