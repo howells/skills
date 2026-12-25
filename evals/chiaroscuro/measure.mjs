@@ -122,7 +122,8 @@ function inspect(names) {
       while (distance < 44 && hits(x + dx * (distance + 1), y + dy * (distance + 1))) distance += 1;
       return distance;
     };
-    if (reach(-1, 0) + reach(1, 0) < 42 || reach(0, -1) + reach(0, 1) < 42) {
+    // 40, not 44: the centre pixel and a 1px border on each side aren't counted.
+    if (reach(-1, 0) + reach(1, 0) < 40 || reach(0, -1) + reach(0, 1) < 40) {
       smallTargets.push(el.getAttribute("aria-label") ?? el.innerText?.trim() ?? el.name ?? el.tagName);
     }
   }
@@ -205,7 +206,7 @@ async function summarise(runDirectory, run) {
   for (const build of run.builds.filter(({ ok }) => ok)) {
     const { desktop, phone, errors } = JSON.parse(await readFile(path.join(runDirectory, build.id, "measurements.json"), "utf8"));
     rows.push({
-      brief: build.brief, skill: build.skill, id: build.id,
+      brief: build.brief, run: build.run, skill: build.skill, id: build.id,
       words: desktop.words, supporting: desktop.supporting.length, underHeadings: desktop.underHeadings.length,
       repeated: desktop.repeated.length, separators: desktop.separators.length,
       caps: desktop.caps.length + desktop.tracked.length, mono: desktop.mono.length, typeStyles: desktop.typeStyles.length,
@@ -214,7 +215,7 @@ async function summarise(runDirectory, run) {
       missing: [...new Set([...desktop.missing, ...phone.missing])].length, errors: errors.length,
     });
   }
-  return rows.sort((a, b) => a.brief.localeCompare(b.brief) || a.skill.localeCompare(b.skill));
+  return rows.sort((a, b) => a.brief.localeCompare(b.brief) || a.run - b.run || a.skill.localeCompare(b.skill));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

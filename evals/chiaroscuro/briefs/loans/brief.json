@@ -1,0 +1,9 @@
+{
+  "request": "Build the loans page for Vitrine in src/app.tsx. Vitrine is what a museum registrar uses to keep track of objects lent to other museums. Opening a loan shows its details. The data is in src/data.ts.",
+  "mainContent": "Bronze hare",
+  "names": ["Portrait of Agnes Hale", "Harbour at Low Tide", "Ceremonial collar, silver gilt", "Museum of the Northern Coast", "Leith Museum of Trade", "Stadtmuseum Halden", "Whitcombe House and Gardens", "Royal Albert Gallery, Exmoor", "Centre for Maritime Studies", "Pair of duelling pistols"],
+  "mustShow": {
+    "the overdue loan": "overdue|late",
+    "who has the overdue loan": "Leith Museum of Trade"
+  }
+}

@@ -1,5 +1,5 @@
 // Builds each brief with two versions of the chiaroscuro skill, measures the results and pairs them up blind.
-// Usage: node run.mjs <old ref> <new ref> [--briefs settings,signup] [--out <directory>]
+// Usage: node run.mjs <old ref> <new ref> [--briefs settings,signup] [--runs 2] [--model opus] [--out <directory>]
 import { execFileSync, spawn } from "node:child_process";
 import { randomInt, randomBytes } from "node:crypto";
 import { createWriteStream } from "node:fs";
@@ -12,7 +12,7 @@ import { measureRun } from "./measure.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, "../..");
-const CONCURRENCY = 3;
+const CONCURRENCY = 5;
 const TIME_LIMIT = 45 * 60_000;
 
 const { values, positionals } = parseArgs({
@@ -20,10 +20,11 @@ const { values, positionals } = parseArgs({
   options: {
     briefs: { type: "string" },
     model: { type: "string", default: "opus" },
+    runs: { type: "string", default: "1" },
     out: { type: "string", default: "/Volumes/Scratch/tmp/skills-eval" },
   },
 });
-if (positionals.length !== 2) throw new Error("Usage: node run.mjs <old ref> <new ref> [--briefs a,b] [--model opus] [--out <directory>]");
+if (positionals.length !== 2) throw new Error("Usage: node run.mjs <old ref> <new ref> [--briefs a,b] [--runs 2] [--model opus] [--out <directory>]");
 
 const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim();
 const versions = { old: git("rev-parse", "--short", positionals[0]), new: git("rev-parse", "--short", positionals[1]) };
@@ -100,7 +101,8 @@ function stopLeftovers(directory) {
   }
 }
 
-const builds = briefs.flatMap((brief) => ["old", "new"].map((skill) => ({ id: randomBytes(3).toString("hex"), brief, skill })));
+const runs = Array.from({ length: Number(values.runs) }, (_, index) => index + 1);
+const builds = briefs.flatMap((brief) => runs.flatMap((run) => ["old", "new"].map((skill) => ({ id: randomBytes(3).toString("hex"), brief, run, skill }))));
 // Random order, so neither version always gets the quieter end of the run.
 for (let i = builds.length - 1; i > 0; i -= 1) {
   const j = randomInt(i + 1);

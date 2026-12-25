@@ -1,0 +1,8 @@
+{
+  "request": "Build the hives page for Skep in src/app.tsx, as a beekeeper sees it the first time, before they have added any hives. Skep keeps a record of hive inspections. The add function is in src/data.ts, and adding a hive should work.",
+  "mainContent": "Add",
+  "names": [],
+  "mustShow": {
+    "how to add a hive": "add"
+  }
+}
