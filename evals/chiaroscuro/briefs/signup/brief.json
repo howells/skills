@@ -1,0 +1,10 @@
+{
+  "request": "Build the sign-up page for Berth in src/app.tsx. Berth lets marinas take bookings from visiting boats, and a harbour master fills this in to open their marina's account. The fields, rules and create function are in src/data.ts.",
+  "mainContent": "Marina name",
+  "mustShow": {
+    "the password length": "12",
+    "the web address can't be changed later": "chang|permanent",
+    "terms": "terms"
+  },
+  "names": []
+}
