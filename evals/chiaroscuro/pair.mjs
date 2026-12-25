@@ -9,8 +9,8 @@ import { DESKTOP, PHONE } from "./viewports.mjs";
 const image = async (runDirectory, id, name) => `data:image/png;base64,${(await readFile(path.join(runDirectory, id, `${name}.png`))).toString("base64")}`;
 
 // Each version gets side A half the time, in random order, so a habit of picking one side can't favour a version.
-function dealSides(names) {
-  const sides = names.map((_, index) => (index % 2 ? { A: "old", B: "new" } : { A: "new", B: "old" }));
+function dealSides(names, [one, two]) {
+  const sides = names.map((_, index) => (index % 2 ? { A: one, B: two } : { A: two, B: one }));
   for (let i = sides.length - 1; i > 0; i -= 1) {
     const j = randomInt(i + 1);
     [sides[i], sides[j]] = [sides[j], sides[i]];
@@ -22,7 +22,7 @@ export async function pairRun(runDirectory, run) {
   const pairs = Object.entries(Object.groupBy(run.builds.filter(({ ok }) => ok), ({ brief, run: number }) => `${brief}-${number}`)).filter(([, pair]) => pair.length === 2);
   // Measuring again keeps the sides it had, so earlier picks still count.
   const keyFile = path.join(runDirectory, "key.json");
-  const key = existsSync(keyFile) ? JSON.parse(await readFile(keyFile, "utf8")) : dealSides(pairs.map(([name]) => name));
+  const key = existsSync(keyFile) ? JSON.parse(await readFile(keyFile, "utf8")) : dealSides(pairs.map(([name]) => name), run.versions);
   const browser = await chromium.launch();
   try {
     for (const [name, pair] of pairs) {

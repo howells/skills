@@ -1,5 +1,6 @@
 // Builds each brief with two versions of the chiaroscuro skill, measures the results and pairs them up blind.
-// Usage: node run.mjs <old ref> <new ref> [--briefs settings,signup] [--runs 2] [--model opus] [--out <directory>]
+// A version is a git ref, or "none" to build without the skill.
+// Usage: node run.mjs <version> <version> [--briefs settings,signup] [--runs 2] [--reuse <run directory>] [--model opus] [--out <directory>]
 import { execFileSync, spawn } from "node:child_process";
 import { randomInt, randomBytes } from "node:crypto";
 import { createWriteStream } from "node:fs";
@@ -20,14 +21,18 @@ const { values, positionals } = parseArgs({
   options: {
     briefs: { type: "string" },
     model: { type: "string", default: "opus" },
+    reuse: { type: "string" },
     runs: { type: "string", default: "1" },
     out: { type: "string", default: "/Volumes/Scratch/tmp/skills-eval" },
   },
 });
-if (positionals.length !== 2) throw new Error("Usage: node run.mjs <old ref> <new ref> [--briefs a,b] [--runs 2] [--model opus] [--out <directory>]");
+if (positionals.length !== 2) throw new Error("Usage: node run.mjs <version> <version> [--briefs a,b] [--runs 2] [--reuse <run directory>] [--model opus] [--out <directory>]");
 
 const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim();
-const versions = { old: git("rev-parse", "--short", positionals[0]), new: git("rev-parse", "--short", positionals[1]) };
+const NO_SKILL = "none";
+// The last commit that changed the skill, so unrelated commits don't look like a new version.
+const versions = positionals.map((version) => (version === NO_SKILL ? NO_SKILL : git("log", "-1", "--format=%h", version, "--", "chiaroscuro")));
+if (versions[0] === versions[1]) throw new Error(`Both versions are ${versions[0]}`);
 const briefs = values.briefs?.split(",") ?? (await readdir(path.join(here, "briefs")));
 const runDirectory = path.join(values.out, `${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}`);
 await mkdir(runDirectory, { recursive: true });
@@ -48,9 +53,11 @@ async function prepare({ id, brief, skill }) {
   await cp(path.join(here, "briefs", brief, "src"), path.join(directory, "src"), { recursive: true });
   const config = path.join(directory, "vite.config.ts");
   await writeFile(config, (await readFile(config, "utf8")).replace("port: 5173", `port: ${await freePort()}`));
-  const skills = path.join(directory, ".claude", "skills");
-  await mkdir(skills, { recursive: true });
-  execFileSync("tar", ["x", "-C", skills], { input: execFileSync("git", ["-C", repo, "archive", versions[skill], "chiaroscuro"]) });
+  if (skill !== NO_SKILL) {
+    const skills = path.join(directory, ".claude", "skills");
+    await mkdir(skills, { recursive: true });
+    execFileSync("tar", ["x", "-C", skills], { input: execFileSync("git", ["-C", repo, "archive", skill, "chiaroscuro"]) });
+  }
   execFileSync("pnpm", ["install", "--frozen-lockfile", "--ignore-workspace"], { cwd: directory, stdio: "ignore" });
   execFileSync("git", ["init", "-q"], { cwd: directory });
   execFileSync("git", ["add", "-A"], { cwd: directory });
@@ -58,10 +65,10 @@ async function prepare({ id, brief, skill }) {
   return directory;
 }
 
-function build(directory, request) {
+function build(directory, prompt) {
   return new Promise((resolve, reject) => {
     const child = spawn("claude", [
-      "-p", `/chiaroscuro ${request}`,
+      "-p", prompt,
       "--model", values.model,
       "--setting-sources", "project",
       "--strict-mcp-config",
@@ -102,7 +109,7 @@ function stopLeftovers(directory) {
 }
 
 const runs = Array.from({ length: Number(values.runs) }, (_, index) => index + 1);
-const builds = briefs.flatMap((brief) => runs.flatMap((run) => ["old", "new"].map((skill) => ({ id: randomBytes(3).toString("hex"), brief, run, skill }))));
+const builds = briefs.flatMap((brief) => runs.flatMap((run) => versions.map((skill) => ({ id: randomBytes(3).toString("hex"), brief, run, skill }))));
 // Random order, so neither version always gets the quieter end of the run.
 for (let i = builds.length - 1; i > 0; i -= 1) {
   const j = randomInt(i + 1);
@@ -114,7 +121,7 @@ async function runOne(item) {
   const { request } = JSON.parse(await readFile(path.join(here, "briefs", item.brief, "brief.json"), "utf8"));
   const started = Date.now();
   try {
-    const result = await build(directory, request);
+    const result = await build(directory, item.skill === NO_SKILL ? request : `/chiaroscuro ${request}`);
     Object.assign(item, { listCostUsd: result.total_cost_usd, turns: result.num_turns, denials: result.permission_denials?.length ?? 0, report: result.result });
     execFileSync("pnpm", ["build"], { cwd: directory, stdio: "pipe" });
     item.ok = !result.is_error;
@@ -128,7 +135,20 @@ async function runOne(item) {
   console.log(`${item.brief} ${item.id}: ${item.ok ? "built" : `FAILED ${item.error}`} in ${item.minutes} min`);
 }
 
-const queue = [...builds];
+// Builds another run already made of the same brief, run and version are copied in rather than built again.
+if (values.reuse) {
+  const earlier = JSON.parse(await readFile(path.join(values.reuse, "run.json"), "utf8"));
+  if (earlier.model !== values.model) throw new Error(`${values.reuse} was built with ${earlier.model}, not ${values.model}`);
+  for (const item of builds) {
+    const match = earlier.builds.find(({ ok, brief, run, skill }) => ok && brief === item.brief && run === item.run && skill === item.skill);
+    if (!match) continue;
+    Object.assign(item, match);
+    await cp(path.join(values.reuse, match.id), path.join(runDirectory, match.id), { recursive: true });
+  }
+}
+
+const queue = builds.filter(({ ok }) => !ok);
+console.log(`${queue.length} to build, ${builds.length - queue.length} reused`);
 await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
   while (queue.length > 0) await runOne(queue.shift());
 }));
