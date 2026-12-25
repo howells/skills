@@ -1,0 +1,12 @@
+{
+  "request": "Build the notification settings page for Keyring in src/app.tsx. Keyring is what letting agents use to run their rental properties. The settings and the save function are in src/data.ts.",
+  "mainContent": "New repair",
+  "mustShow": {
+    "why gas safety reminders can't be turned off": "legal|law|required|must",
+    "urgent repairs ignore quiet hours": "urgent|emergenc"
+  },
+  "names": [
+    "Gas safety certificate due",
+    "Energy certificate due"
+  ]
+}

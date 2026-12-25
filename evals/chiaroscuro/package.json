@@ -1,0 +1,14 @@
+{
+  "name": "chiaroscuro-evals",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build-screens": "node run.mjs",
+    "measure": "node measure.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright": "1.66.1",
+    "vite": "8.4.6"
+  }
+}
