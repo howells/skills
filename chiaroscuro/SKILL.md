@@ -17,9 +17,9 @@ These hold everywhere, including work handed to a helper. Styling the product al
 
 1. **No small caps, tracked uppercase or decorative mono.** No eyebrows, kickers, section labels, chips or table headings in capitals. Mono is for literal code, identifiers and values whose characters need inspecting, never for labels or headings. Proper acronyms keep their capitals.
 2. **No numbered items, and no dot or stripe as ornament.** Options, categories, features, cards, sections and steps go by name alone: no `01`, `1.`, `#1`, `Step 1` or numbered circle in front, beside or above. A numeral appears only as data (a rank, a count, a position such as `2 of 4`) or in an ordered list inside running text. A label, heading or list item starts with its own words, with no coloured dot or bullet before it; a dot marks real live state. A card or tile shows selection, status or category with a fill, a ring or an icon, never a stripe down one side.
-3. **No prose where interface belongs.** A paragraph explaining a screen means the screen has failed. Replace it with a label, a control, a value or nothing. In product UI, headings name things; they don't headline them or introduce a section. Keep only consent, constraints and error recovery.
+3. **Too much writing is a defect.** Start with no supporting text and add a line only where someone would get stuck or make a mistake without it. No sentence under a heading, no sublabel under a field, option, row or setting, no caption for what is already visible, and each fact once per screen. A paragraph explaining a screen means the screen has failed: replace it with a label, a control, a value or nothing. In product UI, headings name things; they don't headline them or introduce a section. Keep only consent, constraints people can't guess, and error recovery. On a marketing page the copy is the content, but the same cut applies to every line of it.
 4. **Four to six type styles, in chosen faces.** Use the product's named roles. A new size or weight needs a job no existing role does. Serif is for content people read, such as article titles and body; labels, controls and screen headings are sans. Never use Instrument Serif, Playfair Display, Poppins, Montserrat, Roboto or Arial for a new face. Before choosing one, read [references/font-guidance.md](references/font-guidance.md) and choose from its recommendations.
-5. **Reuse before you build.** Find the existing component, shell, header or control that does the job, in this product and in any package or project the user pointed to, and use it. A second version of an existing control is a defect.
+5. **Reuse before you build.** Find the existing component, shell, header or control that does the job, in this product and in any package or project the user pointed to, and use it. A second version of an existing control is a defect. A change to one screen goes to its sibling screens inside the scope too.
 6. **One of each.** One corner-radius scale with concentric nesting, one icon family at one stroke weight, one control height per density.
 7. **Touch targets at least 44 by 44 CSS pixels**, reached with invisible padding rather than bulky visuals.
 8. **Look at it before calling it done**, in a real browser at desktop width and at 390px (step 4).
@@ -32,9 +32,10 @@ Every flourish, border, gradient, animation or label earns its place by orientin
 - Decorative gradients, purple or multicolour gradients, glows, blurs beyond `blur-xl`, grain or noise laid over the page.
 - Second-order "tasteful AI" overcorrection: dodging generic indigo/purple by reaching for warm oatmeal or cream paper (`#FBF9F5`), a high-contrast editorial serif paired with mono, terracotta, clay or sage accents, and `//` heading prefixes—or its "technical" twin, tinted near-black with an acid-green or neon accent. Indigo as the accent by reflex. Match the design language to the actual medium and domain; an inventory tracker is not a 19th-century apothecary catalogue.
 - A headline where a name belongs ("Your week, at a glance"), one word of it picked out in colour or italic, a filler sentence under every heading, performative startup copy ("Elevate", "Supercharge", "Unleash", "It's not just X — it's Y"), or slogan-stuffed sign-in screens.
-- Word-dash labels (`Fast - built for teams`), dotted metadata strings (`Design · 4 min · Updated today`), `→` appended to links and buttons.
+- Words joined by a separator: word-dash labels (`Fast - built for teams`), dotted or piped metadata (`Design · 4 min · Updated today`, `Draft | Private`). Use columns, spacing or separate lines, and drop what nobody needs. `→` appended to links and buttons.
+- Data nobody acts on: KPI tiles, share bars, counts and timestamps added to fill a header or a row.
 - Ornamental pills, fake telemetry (`ACTIVE`, `LIVE`, `SYNCED`, `VERIFIED` on normal or static states), pulsing status dots with no in-flight process, version stamps, city and local-time strips, scroll prompts, hairlines and grid lines drawn for atmosphere.
-- A fake product preview built from styled divs, a hero built around one oversized metric, emoji as icons or heading, nav and bullet prefixes, placeholder copy.
+- A fake product preview built from styled divs, a hero built around one oversized metric, emoji as icons or heading, nav and bullet prefixes, placeholder copy. A sparkles or magic-wand icon for anything AI; use an icon for what the action does.
 - Hero, features, testimonials, CTA by reflex; everything centred.
 - Emphasis everywhere: most things bold, coloured, badged or raised, so nothing leads.
 - A sheet over a modal over a scrim.
@@ -87,8 +88,10 @@ Run the real app at the exact route and exercise the changed path on desktop and
 
 At 390px, check every changed screen for sideways overflow, edges that should align and don't, cropped subjects, and display type that dominates the screen. Fix what you find before anyone sees it, then show the screenshots with the result.
 
+Then cut the words. Read every string on the screen as a list, take each one away, and put it back only if someone would get stuck without it. Expect to delete some; a first draft always says too much.
+
 Then zoom out, after the first full composition and after any material change. Look at the whole viewport and successive states together. What draws the eye first: the user's subject, or the controls around it? Is the next action apparent? Fix the biggest compositional problem before polishing details, and recompose when local fixes have left the whole incoherent. Before refining, read [references/critique.md](references/critique.md) and run its lenses against your own screen.
 
 ### 5. Clean up and report
 
-Remove temporary wrappers, hidden branches, suppressions and unused imports the work introduced. Report what changed, what you exercised and what you looked at, and any limitation. Never claim the browser pass when only static checks ran.
+Remove temporary wrappers, hidden branches, suppressions and unused imports the work introduced. When you delete interface, delete the props, state, queries and strings that only fed it. Report what changed, what you exercised and what you looked at, and any limitation. Never claim the browser pass when only static checks ran.

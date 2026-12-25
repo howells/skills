@@ -56,7 +56,7 @@ Cite them by number in findings, so a reviewer sees the pattern rather than the 
 24. **Clerical and courtroom register.** `States`, `attests`, `cites`, `is recorded as`, `per the source`, `Source ·`. Use `has`, `says`, `from`, `is`.
 25. **Hedges and accounting qualifiers.** `Four of the six returned`, `where available`, `in most cases`, `nothing is guessed silently`. A qualifier stays only when it changes what the reader does next.
 26. **A line under a heading that repeats it.** Cut it or make it say the next thing.
-27. **A placeholder that repeats its label.** Show a format or a real example (`name@example.com`), or nothing. Helper text says why something is asked, not what the field is.
+27. **A placeholder that repeats its label.** Show a format or a real example (`name@example.com`), or nothing. Leave helper text out unless someone would get the answer wrong without it.
 
 ## Strings with a job
 

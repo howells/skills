@@ -8,7 +8,7 @@ Contents: buttons · tables · dashboards · navigation · description lists · 
 - Weight matches consequence. Forward progress is strongest; a destructive action is serious, set apart, paired with words rather than colour alone, and never the default.
 - Everything pressable looks pressable, and nothing static does.
 - Only the control heights the product needs. Horizontal padding follows the height (`px-3`, `px-4`, `px-5`), not pill padding by default. Modest radius unless the product has a reason for pills.
-- `font-medium` or `font-semibold`, body face, sentence case, one line, short verbs from the user's domain. `tabular-nums` for counts.
+- `font-medium` or `font-semibold`, body face, sentence case, one line, short verbs from the user's domain. Name the exact action: "Create project", not "Submit". `tabular-nums` for counts.
 - Loading never shrinks or relabels the button. Name the action on the button itself rather than explaining it in adjacent helper text ("Add a known value", not "Add a benchmark" plus a sentence). Never relabel a disabled button with an instruction ("Select items to import"); keep the verb and state why it is disabled beside it when the reason isn't obvious.
 - Shadows, if any, are subtle; no gradients faking hierarchy.
 
@@ -17,6 +17,7 @@ Contents: buttons · tables · dashboards · navigation · description lists · 
 - Sentence-case headings that never wrap (`whitespace-nowrap`). Hide headings with `sr-only` when two or three self-explanatory columns don't need them.
 - Tables sit directly on the background, never in a card. Horizontal row dividers only: no vertical lines, no outer border. `w-full`.
 - Right-align numeric columns and their headings; one decimal precision per column.
+- When a row opens something, the whole row is the target, with a cue visible before hover, such as a chevron or a link-coloured name.
 - The record name gets its width first; secondary columns truncate first.
 - Row checkboxes only when selection enables a bulk action, and a selected row looks different from a hovered or focused one.
 - One status per row: a badge or a tag, not both.
@@ -34,6 +35,7 @@ Contents: buttons · tables · dashboards · navigation · description lists · 
 
 ## Dashboards
 
+- A number earns a place when someone acts on it. Cut the rest instead of building a row of tiles.
 - Stat titles never wrap (`truncate`). No icons in stat cards: label and value only.
 - Widgets adapt with container queries.
 - Filters are visible, not buried in menus.
@@ -67,6 +69,7 @@ Contents: buttons · tables · dashboards · navigation · description lists · 
 ## Icons
 
 - One family from the project, one stroke style. A custom SVG only for a mark the family can't supply.
+- Brands, integrations and dependencies show their real logo, with the name beside it or as its accessible name.
 - Match rendered stroke to the adjacent text: about 1.5px beside regular text, 2px beside medium or semibold. A 24px-grid icon drawn at 16px thins its stroke, so use the library's absolute stroke option (Lucide's `absoluteStrokeWidth`) or `vector-effect: non-scaling-stroke`.
 - Outline for the default state, fill for selected or active. Never use the two interchangeably.
 - Draw with `currentColor` and take state from CSS colour; strip hardcoded fills.
@@ -87,7 +90,7 @@ Contents: buttons · tables · dashboards · navigation · description lists · 
 
 ## Charts
 
-- Establish whether values are discrete, ordered or continuous. A smooth curve implies intermediate values; use marks, steps or bands when those match the data.
+- Establish whether values are discrete, ordered or continuous. A smooth curve implies intermediate values; use marks, straight segments, steps or bands when those match the data. A point with no neighbours still gets a visible mark; a line alone would drop it.
 - Keep units, domains, denominators and baselines honest. When scales differ between charts, make it visible.
 - Sample data shows the encoding's range: gaps, extremes, mixed signs.
 - Trace one value from source to mark to tooltip and back.
