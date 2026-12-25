@@ -1,0 +1,10 @@
+{
+  "request": "The appointment page for Paddock in src/app.tsx looks messy and unfinished. Fix it. Paddock is what a vet has open during an appointment. The data is in src/data.ts.",
+  "mainContent": "Biscuit",
+  "names": ["Follow-up on front left leg"],
+  "mustShow": {
+    "the penicillin allergy": "penicillin",
+    "the current medicine and dose": "meloxicam",
+    "why the animal is here": "limp|leg"
+  }
+}

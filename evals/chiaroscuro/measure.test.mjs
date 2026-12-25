@@ -58,7 +58,8 @@ test("padding from a pseudo-element or a label counts towards a touch target", a
   const { phone } = await measure(browser, page(`
     <style>.big{border:0;padding:0;position:relative;min-height:0;min-width:0;width:20px;height:20px}.big::after{content:"";position:absolute;inset:-12px}</style>
     <div style="padding:40px"><button class="big" aria-label="Close"></button></div>
-    <label style="display:flex;height:48px;align-items:center"><input type="checkbox" style="min-height:0;min-width:0">Email</label>`), brief);
+    <label style="display:flex;height:48px;align-items:center"><input type="checkbox" style="min-height:0;min-width:0">Email</label>
+    <div style="border:1px solid;height:44px;box-sizing:border-box;display:flex"><input aria-label="Name" style="min-height:0;border:0;padding:0"></div>`), brief);
   assert.deepEqual(phone.smallTargets, []);
 });
 });

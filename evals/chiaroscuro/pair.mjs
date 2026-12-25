@@ -8,23 +8,31 @@ import { DESKTOP, PHONE } from "./viewports.mjs";
 
 const image = async (runDirectory, id, name) => `data:image/png;base64,${(await readFile(path.join(runDirectory, id, `${name}.png`))).toString("base64")}`;
 
+// Each version gets side A half the time, in random order, so a habit of picking one side can't favour a version.
+function dealSides(names) {
+  const sides = names.map((_, index) => (index % 2 ? { A: "old", B: "new" } : { A: "new", B: "old" }));
+  for (let i = sides.length - 1; i > 0; i -= 1) {
+    const j = randomInt(i + 1);
+    [sides[i], sides[j]] = [sides[j], sides[i]];
+  }
+  return Object.fromEntries(names.map((name, index) => [name, sides[index]]));
+}
+
 export async function pairRun(runDirectory, run) {
+  const pairs = Object.entries(Object.groupBy(run.builds.filter(({ ok }) => ok), ({ brief, run: number }) => `${brief}-${number}`)).filter(([, pair]) => pair.length === 2);
   // Measuring again keeps the sides it had, so earlier picks still count.
   const keyFile = path.join(runDirectory, "key.json");
-  const key = existsSync(keyFile) ? JSON.parse(await readFile(keyFile, "utf8")) : {};
+  const key = existsSync(keyFile) ? JSON.parse(await readFile(keyFile, "utf8")) : dealSides(pairs.map(([name]) => name));
   const browser = await chromium.launch();
   try {
-    for (const brief of new Set(run.builds.map((build) => build.brief))) {
-      const pair = run.builds.filter((build) => build.brief === brief && build.ok);
-      if (pair.length !== 2) continue;
-      key[brief] ??= randomInt(2) ? { A: "old", B: "new" } : { A: "new", B: "old" };
-      pair.sort((a) => (a.skill === key[brief].A ? -1 : 1));
-      for (const [name, { width }] of Object.entries({ desktop: DESKTOP, phone: PHONE })) {
-        const [a, b] = await Promise.all(pair.map(({ id }) => image(runDirectory, id, name)));
+    for (const [name, pair] of pairs) {
+      pair.sort((a) => (a.skill === key[name].A ? -1 : 1));
+      for (const [size, { width }] of Object.entries({ desktop: DESKTOP, phone: PHONE })) {
+        const [a, b] = await Promise.all(pair.map(({ id }) => image(runDirectory, id, size)));
         const page = await browser.newPage({ viewport: { width: width * 2 + 120, height: 900 } });
         await page.setContent(`<style>body{margin:0;padding:40px;background:#777;display:flex;gap:40px;align-items:flex-start;font:600 32px system-ui;color:#fff}figure{margin:0}figcaption{margin-bottom:16px}img{display:block;width:${width}px}</style>
           <figure><figcaption>A</figcaption><img src="${a}"></figure><figure><figcaption>B</figcaption><img src="${b}"></figure>`);
-        await page.screenshot({ path: path.join(runDirectory, `${brief}-${name}.png`), fullPage: true });
+        await page.screenshot({ path: path.join(runDirectory, `${name}-${size}.png`), fullPage: true });
         await page.close();
       }
     }
