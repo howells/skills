@@ -42,10 +42,11 @@ Design every state an element has; keyboard users never see hover.
 ## Overlays, menus and tooltips
 
 - Use a modal only when the task must interrupt or needs protected focus. Otherwise: a side sheet for details or filters, a bottom sheet on phones, a popover for small click-triggered content, a hover card for passive previews.
+- Never open a modal from a modal. Add a step inside the first, expand in place, or give the task its own page.
 - Prefer `<dialog>` with `showModal()`, which makes the background inert and handles Escape. Move focus in on open and return it to the trigger on close. Every dialog, sheet and drawer has a title, `sr-only` when the design shows none.
 - The native `popover` attribute gives top-layer stacking and light dismiss, not semantics, focus policy or keyboard model; add those for the actual pattern.
 - Menus open on `mousedown`. Submenus stay open while the pointer travels diagonally toward them; use the primitive's own handling.
-- Tooltips delay before the first one opens, then open instantly while traversing a toolbar. No interactive content inside a tooltip, and no tooltip on a natively disabled control (it can't receive focus); put the reason beside it, or use `aria-disabled` so it stays focusable. Prefer inline help to tooltips.
+- Tooltips delay before the first one opens, then open instantly while traversing a toolbar. No interactive content inside a tooltip, and no tooltip on a natively disabled control (it can't receive focus); put the reason beside it, or use `aria-disabled` so it stays focusable. What someone needs in order to act stays visible. Help that is only useful goes in a tooltip, or a popover opened by a button where touch matters, or is cut; it never becomes a line under the control.
 
 ## Focus and keyboard
 

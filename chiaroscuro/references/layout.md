@@ -8,6 +8,7 @@ Contents: grouping and spacing · alignment · long content and overflow · surf
 - The gap between groups is at least twice the gap within one. A heading sits closer to its body than to the content above it.
 - Start generous and remove space only for a stated reason ("these must read as one group"), never because it feels empty. Wide screens don't oblige wide content.
 - Use Tailwind's spacing scale; no `p-[13px]`. Larger screens get more absolute space between sections, stepped through the scale rather than scaled proportionally.
+- Put each control next to the thing it changes.
 - Labels are a last resort. An email address, price or phone number explains itself.
 - Keep density consistent within a screen: sparse for onboarding, dense for working views.
 - A card is for a repeated object, an interactive cluster or a bounded tool, not for filling space. No card inside a card unless the inner one has its own state or action.
@@ -29,6 +30,7 @@ Contents: grouping and spacing · alignment · long content and overflow · surf
 - `min-w-0` on flex children that must shrink below their content, `minmax(0,1fr)` on grid tracks that must, and `shrink-0` on icons, avatars, logos and fixed controls.
 - Wrap URLs, emails and long tokens with `wrap-anywhere`, never `break-all`. Truncate filenames, paths and hashes in the middle so the distinguishing end survives. Never truncate numbers, amounts or dates. A truncated value the user needs has a way to the full text.
 - Text boxes get `min-h-*`, never a fixed height. Translated strings grow, short labels most, so let rows wrap.
+- Show the summary first and cap a long secondary list with "Show more".
 - Hidden content always shows a cue: the next item peeks 16-32px past a scroll edge, or a disclosure control is visible. Fade an edge only when it can actually scroll, and toggle the fade with scroll position.
 - An unexpected scrollbar has a source; find it. `overflow-clip` clips without creating a scroll container; use `overflow-hidden` only when you want one.
 - Reusable components adapt with `@container`, not viewport breakpoints. `container-type` on a shrink-to-fit box (a flex item, inline-block or absolute element without a width) collapses it to zero; give it a width.
@@ -55,7 +57,8 @@ Contents: grouping and spacing · alignment · long content and overflow · surf
 ## App UI
 
 - Add navigation only when there is somewhere to go. Keep the current location visible and placement consistent, so every screen answers where am I, where can I go and how do I get out. Name items for what they hold ("Library") rather than umbrellas ("Home"), and mirror the user's domain, not the code's modules.
-- Empty states teach the product and offer the first action. Skeletons are for first load and mirror the final geometry. On refresh, keep loaded values on screen and update their freshness. A block that fails to load fails alone, keeps its neighbours usable and shows its last good update. Every error, blocked or finished state offers a way forward.
+- The main content starts above the fold on a 14-inch laptop (about 1512 by 860 in the browser); headers, filters and stats don't push it down.
+- Hide a section that doesn't apply. Show an empty state only where the user can add what's missing: name what goes there and offer that action, without a paragraph. Skeletons are for first load: one per view, mirroring the final geometry, never a chain of them and never a flash of the empty state while data loads. On refresh, keep loaded values on screen and update their freshness. A block that fails to load fails alone, keeps its neighbours usable and shows its last good update. Every error, blocked or finished state offers a way forward.
 - Give numbers context: what's good, what changed. Colour a change by whether it's good, not by its sign; rising latency is bad. Never show percentage growth from zero; show the absolute change, marked new.
 - Body text 14-16px. No display sizes in app chrome.
 - Someone should be able to use it for eight hours without fatigue: quiet layer contrast, soft borders, clear resting places for the eye.

@@ -5,6 +5,7 @@ Contents: labels and inputs · choosing controls · styling · control markup ·
 ## Labels and inputs
 
 - Labels sit above inputs, in the body face at a legible size, sentence case. Every control has a `<label>` (wrapping or `for`) or an `aria-label`, and label and control share one hit target with no dead zone.
+- One label per field and nothing under it. Add a hint only for a constraint the person can't guess and would otherwise get wrong, such as a password rule; the error takes its place when there is one. The same goes for switches, radio options and settings rows: if a label needs a sentence, rewrite the label.
 - A placeholder never repeats or replaces the label. Show a format or an example ending in `…` (`sk-012345…`), or leave it empty.
 - The right `type` and `inputmode`; `autocomplete` and a meaningful `name` on login, address and payment fields; `autocomplete="off"` and `data-1p-ignore` on fields a password manager shouldn't touch.
 - `spellcheck="false"`, `autocapitalize="none"` and `autocorrect="off"` for emails, codes and usernames. One-time codes take `autocomplete="one-time-code"` and `inputmode="numeric"`.

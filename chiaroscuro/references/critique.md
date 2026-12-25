@@ -61,6 +61,6 @@ These catch what feels off before anyone can say why. The rule and its fix live 
 
 **Imagery.** Does each image do real work? Do icons share one size, stroke and style? Do highlights and shadows agree on one light source? (`components.md`)
 
-**Copy.** Does the title say what happens and the button name the action? Does helper text explain why? Does the placeholder repeat the label? Use `signage` for the full pass.
+**Copy.** Does the title say what happens and the button name the action? Which strings could go without anyone getting stuck? Is any fact on the screen twice? Is there a sublabel where a better label would do? Does the placeholder repeat the label? Use `signage` for the full pass.
 
 **Motion.** Does each animation explain a change of state, where something came from or where it went? Is anything frequent animated at all? Does it still make sense with motion reduced? (`motion.md`)
