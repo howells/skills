@@ -1,13 +1,15 @@
 # Chiaroscuro evals
 
-Builds the same screens with two versions of `chiaroscuro`, measures them and pairs them up blind.
+Builds the same screens with two versions of `chiaroscuro`, or with and without it, measures them and pairs them up blind.
 
 ```sh
 pnpm install
-node run.mjs <old ref> <new ref>                  # every brief, both versions
+node run.mjs main~1 main                          # every brief, both versions
 node run.mjs main~1 main --briefs signup --runs 2 # one brief, built twice per version
+node run.mjs none main --reuse <run directory>    # against no skill, reusing builds already made
 node measure.mjs <run directory>                  # measure again without rebuilding
-node --test                                       # check the measuring script
+node rules.mjs                                    # how much of the skill is tested
+node --test                                       # check the scripts and the rule list
 ```
 
 Each build is a fresh headless Claude session that sees only the pinned skill: no global instructions, other skills or MCP servers. It uses your Claude plan. Results go to `/Volumes/Scratch/tmp/skills-eval/<time>/`, never into the repo:
@@ -19,3 +21,5 @@ Each build is a fresh headless Claude session that sees only the pinned skill: n
 One run per version is a hint, not a result: the same skill gives different screens each time.
 
 To add a brief, make `briefs/<name>/` with the files that go into the starter's `src/` and a `brief.json`: the request, a piece of text that belongs to the main content, long names in the data that shouldn't count as writing, and `mustShow`, the things a person would get stuck without. Never mention the skill's rules in the request.
+
+`rules.tsv` lists every rule in the skill: how it can be tested (`page` for the rendered page, `source` for the code, `use` for driving the screen, `judge` for a person or model looking, `log` for the session), whether it is tested, and whether any brief uses it. When you add, reword or remove a rule, change its row too; `node --test` fails until they match.

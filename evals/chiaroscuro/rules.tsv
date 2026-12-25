@@ -1,0 +1,324 @@
+file	section	rule	how	tested	brief
+SKILL	Hard rules	No small caps, tracked uppercase or decorative mono. No eyebrows, kickers, section labels,	page	yes	yes
+SKILL	Hard rules	No numbered items, and no dot or stripe as ornament. Options, categories, features, cards,	page	partly	yes
+SKILL	Hard rules	Too much writing is a defect. Start with no supporting text and add a line only where some	page	partly	yes
+SKILL	Hard rules	Four to six type styles, in chosen faces. Use the product's named roles. A new size or wei	page	partly	yes
+SKILL	Hard rules	Reuse before you build. Find the existing component, shell, header or control that does th	source	no	yes
+SKILL	Hard rules	One of each. One corner-radius scale with concentric nesting, one icon family at one strok	page	no	yes
+SKILL	Hard rules	Touch targets at least 44 by 44 CSS pixels, reached with invisible padding rather than bul	page	yes	yes
+SKILL	Hard rules	Look at it before calling it done, in a real browser at desktop width and at 390px (step 4	log	no	yes
+SKILL	Machine-made tells	Stacked rounded cards; notched or protruding "fingernail" pill tabs on card edges; the sam	page	partly	yes
+SKILL	Machine-made tells	Decorative gradients, purple or multicolour gradients, glows, blurs beyond blur-xl, grain	page	no	yes
+SKILL	Machine-made tells	Second-order "tasteful AI" overcorrection: dodging generic indigo/purple by reaching for w	judge	no	yes
+SKILL	Machine-made tells	A headline where a name belongs ("Your week, at a glance"), one word of it picked out in c	judge	no	yes
+SKILL	Machine-made tells	Words joined by a separator: word-dash labels (Fast - built for teams), dotted or piped me	page	partly	yes
+SKILL	Machine-made tells	Data nobody acts on: KPI tiles, share bars, counts and timestamps added to fill a header o	judge	no	yes
+SKILL	Machine-made tells	Ornamental pills, fake telemetry (ACTIVE, LIVE, SYNCED, VERIFIED on normal or static state	page	partly	yes
+SKILL	Machine-made tells	A fake product preview built from styled divs, a hero built around one oversized metric, e	source	no	yes
+SKILL	Machine-made tells	Hero, features, testimonials, CTA by reflex; everything centred.	judge	no	no
+SKILL	Machine-made tells	Emphasis everywhere: most things bold, coloured, badged or raised, so nothing leads.	judge	no	yes
+SKILL	Machine-made tells	A sheet over a modal over a scrim.	use	no	yes
+SKILL	Steps	Inspect the product and the task	log	no	yes
+SKILL	Steps	Decide the look	judge	no	yes
+SKILL	Steps	Build in Tailwind v4	source	no	yes
+SKILL	Steps	Look, then refine	log	no	yes
+SKILL	Steps	Clean up and report	log	no	yes
+color	System	Reuse the project's tokens and notation; a consistent hex system beats hex with stray oklc	source	no	yes
+color	System	One neutral ramp, one accent ramp, and only the status ramps the product renders. A second	source	no	yes
+color	System	Two tiers. Primitives are named by hue (--color-brand-600) and never used in components; s	source	no	yes
+color	System	Never borrow a token because its value is right today. A border token used as text colour	source	no	yes
+color	System	Follow the project's neutral family. Never mix gray, slate, zinc and neutral.	source	no	yes
+color	System	Two shades that are almost the same are one token used twice, or drift. Pick one.	source	no	yes
+color	System	Never invent colours on the fly.	source	no	yes
+color	Ramps	Hold the hue and move lightness. Chroma peaks mid-ramp and falls toward both ends; high ch	source	no	no
+color	Ramps	Step the light end more finely, about 0.04-0.05 in lightness per step from 50 to 200.	source	no	no
+color	Ramps	Across hues, match lightness step for step and set chroma as the same proportion of each h	source	no	no
+color	Ramps	Tint neutrals toward the brand hue at chroma 0.005-0.015, warm or cool but never both. Pur	source	no	no
+color	Ramps	Choose the page ground deliberately: pure white for crisp product and form screens, a fain	source	no	no
+color	Ramps	Declare a vivid P3 colour after its sRGB value, inside @media (color-gamut: p3).	source	no	no
+color	Ramps	Gradients interpolate in oklab by default; use in oklch when a two-hue gradient greys out	source	no	no
+color	Meaning	One colour, one meaning across the interface. Hues within about 15° read as the same colou	judge	no	yes
+color	Meaning	Colour draws attention, so spend it: one accent per view, mostly on the primary action. Fi	judge	no	yes
+color	Meaning	Action colours stay interactive. Nothing static wears them.	page	no	yes
+color	Meaning	Never colour alone: pair it with an icon, label or position. The screen still reads in gre	judge	no	yes
+color	Meaning	Grey text on a coloured ground looks washed out; use a darker shade of that ground's hue.	page	no	yes
+color	Meaning	Alpha is fine for hairline rings and deliberate overlay steps (ring-black/5, bg-white/10).	source	no	yes
+color	Contrast	WCAG AA is the floor: 4.5:1 for text, 3:1 for large text (24px, or 18.67px bold), 3:1 for	page	no	yes
+color	Contrast	Within the floor, contrast sets depth. Primary text 12-21:1 dark on light (7-12:1 light on	page	no	yes
+color	Contrast	Measure the rendered pair against what is actually behind it: alpha, color-mix(), a transl	log	no	yes
+color	Contrast	text-white on a Tailwind 500 fill usually fails 4.5:1; move the fill to 600.	page	no	yes
+color	Contrast	Hover, active and focus states are at least as legible as rest.	use	no	yes
+color	Contrast	To fix a failing pair, change lightness; hue barely moves contrast.	log	no	yes
+color	Dark mode	A second design, not an inversion. Keep the contrast relationships and hierarchy and re-de	judge	no	no
+color	Dark mode	Swap semantic tokens in one block, with one switching mechanism. Default to Tailwind's dar	source	no	no
+color	Dark mode	Cards sit slightly lighter than the page (dark:bg-gray-900 on gray-950) with dark:inset-ri	page	no	no
+color	Dark mode	Give light text on dark a little more line height.	page	no	no
+color	Dark mode	color-scheme: dark (scheme-only-dark on <html> for dark-only sites) so scrollbars and nati	source	no	no
+color	Dark mode	Prevent a flash of the wrong theme with server-provided state or an early bootstrap, and d	use	no	no
+color	Dark mode	Inline SVG takes dark:fill- and dark:stroke-. External SVGs and raster images that don't h	source	no	no
+color	Dark mode	Make ornaments such as quote marks very faint (dark:text-white/5).	page	no	no
+color	Dark mode	Under prefers-contrast: more, give each appearance its own stronger value.	page	no	no
+components	Buttons	One primary per view or action cluster; two or three tiers in a view. A fourth tier means	page	partly	yes
+components	Buttons	Weight matches consequence. Forward progress is strongest; a destructive action is serious	judge	no	yes
+components	Buttons	Everything pressable looks pressable, and nothing static does.	judge	no	yes
+components	Buttons	Only the control heights the product needs. Horizontal padding follows the height (px-3, p	page	no	yes
+components	Buttons	font-medium or font-semibold, body face, sentence case, one line, short verbs from the use	page	no	yes
+components	Buttons	Loading never shrinks or relabels the button. Name the action on the button itself rather	use	no	yes
+components	Buttons	Shadows, if any, are subtle; no gradients faking hierarchy.	page	no	yes
+components	Tables	Sentence-case headings that never wrap (whitespace-nowrap). Hide headings with sr-only whe	page	no	yes
+components	Tables	Tables sit directly on the background, never in a card. Horizontal row dividers only: no v	page	no	yes
+components	Tables	Right-align numeric columns and their headings; one decimal precision per column.	page	no	yes
+components	Tables	When a row opens something, the whole row is the target, with a cue visible before hover,	use	no	yes
+components	Tables	The record name gets its width first; secondary columns truncate first.	page	no	yes
+components	Tables	Row checkboxes only when selection enables a bulk action, and a selected row looks differe	use	no	no
+components	Tables	One status per row: a badge or a tag, not both.	page	no	yes
+components	Tables	A real zero shows 0. Missing or inapplicable values get a muted mark with an accessible na	page	no	yes
+components	Tables	Sort by column when people compare or locate records; keep a deliberate order when the seq	judge	no	yes
+components	Tables	When columns won't fit, scroll horizontally with two wrappers whose margins and padding ma	page	no	yes
+components	Dashboards	A number earns a place when someone acts on it. Cut the rest instead of building a row of	judge	no	yes
+components	Dashboards	Stat titles never wrap (truncate). No icons in stat cards: label and value only.	page	no	yes
+components	Dashboards	Widgets adapt with container queries.	source	no	yes
+components	Dashboards	Filters are visible, not buried in menus.	judge	no	yes
+components	Navigation	Every destination stays reachable on small screens; how it adapts (tab bar, sheet, disclos	use	no	yes
+components	Navigation	The active item gets darker text, a soft background or both, never a high-contrast or prim	page	no	yes
+components	Navigation	Horizontal tab and pill navs never overflow their parent; they scroll.	page	no	yes
+components	Navigation	No icons in top header links.	page	no	yes
+components	Navigation	To centre links on the page, not between the side items: left and right sections each flex	page	no	no
+components	Navigation	Hide page numbers on phones when pagination also has previous and next.	page	no	no
+components	Navigation	Breadcrumbs from three levels deep.	page	no	no
+components	Badges	Reserve badges for exceptional or changing state (Disconnected, Error, Syncing). Omit a ba	page	partly	yes
+components	Badges	Static information only. A chip that selects, filters or removes is a real button or check	use	no	yes
+components	Badges	Never wrap: whitespace-nowrap shrink-0; decide which sibling yields.	page	no	yes
+components	Badges	With an icon, the icon side's padding equals the vertical padding: py-1 pr-2 pl-1 for a le	page	no	yes
+components	Avatars	outline-1 -outline-offset-1 outline-black/5 on light, outline-white/10 on dark. Overlappin	source	no	no
+components	Avatars	object-cover; fall back to initials when the image fails, built from the first grapheme of	use	no	no
+components	Icons	One family from the project, one stroke style. A custom SVG only for a mark the family can	source	no	yes
+components	Icons	Brands, integrations and dependencies show their real logo, with the name beside it or as	judge	no	no
+components	Icons	Match rendered stroke to the adjacent text: about 1.5px beside regular text, 2px beside me	page	no	yes
+components	Icons	Outline for the default state, fill for selected or active. Never use the two interchangea	judge	no	yes
+components	Icons	Draw with currentColor and take state from CSS colour; strip hardcoded fills.	source	no	yes
+components	Icons	No decorative container around an icon unless it marks a control boundary, state, category	page	no	yes
+components	Icons	Beside a label and supporting text, align to the first line (items-start or items-baseline	page	no	yes
+components	Icons	Under dir="rtl", mirror only icons whose meaning follows reading direction: back and forwa	use	no	no
+components	Images and SVG	Choose a set that agrees in light, colour temperature, ratio and crop, and look at it toge	judge	no	no
+components	Images and SVG	No borders on photos. A visible edge is outline-1 -outline-offset-1 outline-black/10 (outl	page	no	no
+components	Images and SVG	Ratio from the source and the layout role; stable to prevent shift; consistent in a repeat	page	no	no
+components	Images and SVG	Explicit dimensions; lazy-load below the fold; prioritise the real largest image.	page	no	no
+components	Images and SVG	Where images come from users or a feed, check the layout with an all-white image, an all-b	use	no	no
+components	Images and SVG	Large media radii can shrink on narrow screens.	page	no	no
+components	Images and SVG	Inline <svg> omits xmlns and takes colour from fill-, stroke- or currentColor. A class ove	source	no	yes
+components	Images and SVG	Inline autoplaying video needs muted, playsinline, a poster and a reduced-motion plan; pau	use	no	no
+components	Charts	Establish whether values are discrete, ordered or continuous. A smooth curve implies inter	judge	no	no
+components	Charts	Keep units, domains, denominators and baselines honest. When scales differ between charts,	judge	no	no
+components	Charts	Sample data shows the encoding's range: gaps, extremes, mixed signs.	judge	no	no
+components	Charts	Trace one value from source to mark to tooltip and back.	use	no	no
+components	Charts	A forecast is a dashed continuation with a labelled projected endpoint.	judge	no	no
+components	Charts	No legend for a single series the title already names.	page	no	no
+components	Charts	One entity, one hue across every chart in a collection.	page	no	no
+components	Charts	Show uncertainty where the data has it, and give each chart a text or table alternative.	judge	no	no
+components	Charts	Across a collection, share the grammar (type roles, axes, grids, palette roles, line weigh	judge	no	no
+critique	Method	Name the screen's job. Give its one job and its primary action in a line, and judge everyt	judge	no	no
+critique	Method	Look at the system before the style. Most "something feels off" comes from drifting type s	judge	no	no
+critique	Method	Give findings and judgement. Something visible that breaks a rule in this skill is a findi	judge	no	no
+critique	Method	Report only what's there. A finding cites the screen element, a rendered measurement or fi	judge	no	no
+critique	Method	Pick what matters most. Run every lens below silently. Report at most five findings and th	judge	no	no
+critique	Method	Suggest one experiment. One change small enough to try in ten minutes that tests the bigge	judge	no	no
+forms	Labels and inputs	Labels sit above inputs, in the body face at a legible size, sentence case. Every control	page	no	yes
+forms	Labels and inputs	One label per field and nothing under it. Add a hint only for a constraint the person can'	page	partly	yes
+forms	Labels and inputs	A placeholder never repeats or replaces the label. Show a format or an example ending in …	page	no	yes
+forms	Labels and inputs	The right type and inputmode; autocomplete and a meaningful name on login, address and pay	page	no	yes
+forms	Labels and inputs	spellcheck="false", autocapitalize="none" and autocorrect="off" for emails, codes and user	page	no	yes
+forms	Labels and inputs	enterkeyhint (search, send, next, done) so the phone's action key says what happens.	page	no	yes
+forms	Labels and inputs	Password fields get a show-and-hide toggle. Never block paste.	use	no	yes
+forms	Labels and inputs	Autofocus the primary input on desktop only; on touch it throws up the keyboard.	use	no	yes
+forms	Labels and inputs	Prefill what you know, and reuse what the person entered earlier in the flow.	judge	no	yes
+forms	Choosing controls	Two to seven mutually exclusive options: a segmented control. More: a radio list or select	judge	no	yes
+forms	Choosing controls	A switch applies immediately; a checkbox is submitted with the form.	use	no	yes
+forms	Choosing controls	One save model per settings view: everything saves on change, or there is an explicit Save	use	no	yes
+forms	Choosing controls	A setting whose effect is easier to see than describe (an email, a notification, an invoic	judge	no	yes
+forms	Styling	Never a shadow with a solid grey border on a control; use a ring: ring-1 ring-black/10 sha	page	no	yes
+forms	Styling	Custom focus outlines on <input> and <textarea> sit inside: -outline-offset-1 with a 2px o	use	no	yes
+forms	Styling	No conjoined input and button sharing a border. Leave a gap, or nest the button visually i	page	no	yes
+forms	Styling	Compact single-purpose forms (sign-in, one field) are max-w-xs.	page	no	no
+forms	Styling	Touch controls scale down on larger screens: checkboxes size-5 sm:size-4, toggles w-11 sm:	page	no	yes
+forms	Styling	Icons inside an input sit absolutely with padding to clear them; a clickable one focuses t	page	no	no
+forms	Behaviour and validation	Keep native submission: Enter submits from single-line fields and inserts a newline in a <	use	no	yes
+forms	Behaviour and validation	Submit stays enabled until the request starts, then disables, shows a spinner and keeps it	use	no	yes
+forms	Behaviour and validation	Accept free text and validate afterwards; never block typing. Submission reveals a complet	use	no	yes
+forms	Behaviour and validation	Each error sits below its field, joined with aria-describedby, the field marked aria-inval	use	no	yes
+forms	Behaviour and validation	Normalise whitespace only where it means nothing; passwords, code and prose keep theirs.	use	no	yes
+forms	Behaviour and validation	Inputs survive hydration without losing focus or value, and work with password managers an	use	no	no
+forms	Behaviour and validation	Warn before abandoning meaningful unsaved work, not trivial or recoverable state.	use	no	yes
+interaction	States	Hover only enhances. Nothing works by hover alone, and nothing static gets a hover: state.	use	no	yes
+interaction	States	Static rows, cards and surfaces swap hover colour instantly. Controls may use transition-c	source	no	yes
+interaction	States	No dead zones: anything that looks clickable is, across its whole row. Menu items use py-,	use	no	yes
+interaction	States	select-none on buttons and tabs; pointer-events-none on decorative overlays.	source	no	yes
+interaction	Touch and pointer	Expand a small visual control's hit area to 44px without overlapping its neighbours:	page	yes	yes
+interaction	Touch and pointer	Show press feedback on pointer-down and commit on pointer-up. Dragging off the target befo	use	no	yes
+interaction	Touch and pointer	Require about 10px of movement before committing a drag to a direction. Pay the double-tap	use	no	no
+interaction	Touch and pointer	touch-manipulation on controls; -webkit-tap-highlight-color: transparent where a control d	source	no	yes
+interaction	Touch and pointer	Use interactive-widget=resizes-content in the viewport meta as progressive enhancement; Sa	source	no	yes
+interaction	Touch and pointer	Carousels are native scrolling tracks with scroll-snap. Set touch-action: pan-y pinch-zoom	use	no	no
+interaction	Touch and pointer	Every drag (reordering, resizing) has a single-pointer alternative and a keyboard path. Sw	use	no	no
+interaction	Touch and pointer	overscroll-contain on scrolling dialogs, drawers, menus and side panels.	source	no	no
+interaction	Overlays, menus and tooltips	Use a modal only when the task must interrupt or needs protected focus. Otherwise: a side	judge	no	yes
+interaction	Overlays, menus and tooltips	Never open a modal from a modal. Add a step inside the first, expand in place, or give the	use	no	yes
+interaction	Overlays, menus and tooltips	Prefer <dialog> with showModal(), which makes the background inert and handles Escape. Mov	use	no	yes
+interaction	Overlays, menus and tooltips	The native popover attribute gives top-layer stacking and light dismiss, not semantics, fo	use	no	no
+interaction	Overlays, menus and tooltips	Menus open on mousedown. Submenus stay open while the pointer travels diagonally toward th	use	no	no
+interaction	Overlays, menus and tooltips	Tooltips delay before the first one opens, then open instantly while traversing a toolbar.	use	no	no
+interaction	Focus and keyboard	Never remove an outline without a replacement. Rings are 2-3px, offset, consistent, and re	use	no	yes
+interaction	Focus and keyboard	A focused element is never hidden under sticky chrome. Prefer native focus scrolling; use	use	no	yes
+interaction	Focus and keyboard	Native elements first: <button> for actions, <a href> for navigation (so Cmd-click and mid	source	no	yes
+interaction	Focus and keyboard	Composite widgets (tabs, menus, listboxes, radio groups) use roving tabindex: one item at	use	no	yes
+interaction	Focus and keyboard	Client-side route changes reset nothing. Update document.title and move focus to the new v	use	no	no
+interaction	Focus and keyboard	A skip link first when navigation precedes <main>; scroll-margin-top on anchored headings.	page	no	yes
+interaction	Names and announcements	Icon-only buttons get an aria-label, and a visible label's text starts the accessible name	page	no	yes
+interaction	Names and announcements	An HTML illustration that carries meaning gets role="img" and a name; otherwise its raw DO	page	no	yes
+interaction	Names and announcements	Alt text by purpose: alt="" when decorative or named by adjacent text, the meaning when in	page	no	no
+interaction	Names and announcements	aria-describedby carries field errors. role="status" carries non-urgent updates such as to	use	no	yes
+interaction	Names and announcements	Announce a changing count with its context ("3 items in cart") in one atomic message.	use	no	no
+interaction	Names and announcements	Anything moving or updating on its own for more than five seconds has a pause control. Toa	use	no	no
+interaction	Feedback and state	Acknowledge input immediately. Delay a spinner or skeleton by 150-300ms, and once shown ke	use	no	yes
+interaction	Feedback and state	Optimistic updates only when failure can be reversed and pending state stays visible.	use	no	yes
+interaction	Feedback and state	Prefer undo to confirmation: remove at once, show an undo toast, delete when it expires. C	use	no	no
+interaction	Feedback and state	Toggles take effect immediately.	use	no	yes
+interaction	Feedback and state	Shareable state (filters, tabs, pagination, open panels) lives in the URL, through the pro	use	no	yes
+interaction	Feedback and state	Persist only state that should survive; not every accordion belongs in storage.	source	no	yes
+interaction	Feedback and state	Keyboard shortcuts for frequent actions, shown in tooltips (Save (⌘S)).	use	no	yes
+layout	Grouping and spacing	Group with space first, then shared type, then a quiet divider, and a container last. If s	judge	no	yes
+layout	Grouping and spacing	The gap between groups is at least twice the gap within one. A heading sits closer to its	page	no	yes
+layout	Grouping and spacing	Start generous and remove space only for a stated reason ("these must read as one group"),	judge	no	yes
+layout	Grouping and spacing	Use Tailwind's spacing scale; no p-[13px]. Larger screens get more absolute space between	source	no	yes
+layout	Grouping and spacing	Put each control next to the thing it changes.	judge	no	yes
+layout	Grouping and spacing	Labels are a last resort. An email address, price or phone number explains itself.	judge	no	yes
+layout	Grouping and spacing	Keep density consistent within a screen: sparse for onboarding, dense for working views.	judge	no	yes
+layout	Grouping and spacing	A card is for a repeated object, an interactive cluster or a bounded tool, not for filling	page	partly	yes
+layout	Grouping and spacing	Borderless text and icon controls need about 24px between their glyphs; bordered or filled	page	no	yes
+layout	Grouping and spacing	Squint at it. You should still name the first and second thing and see the groups. Strong	judge	no	yes
+layout	Alignment	Pick a few edges and put everything on them. Edges that almost line up and gaps that are a	page	no	yes
+layout	Alignment	Siblings align their shared parts on one line: titles, descriptions, prices, CTAs. Pin a c	page	no	yes
+layout	Alignment	Correct optically where geometry looks wrong: a play triangle shifts toward its point, a b	judge	no	yes
+layout	Alignment	Constrained sections use two elements: the outer one carries the background and vertical p	source	no	yes
+layout	Alignment	A bento grid has exactly as many cells as items. Reshape it rather than pad it, and prefer	page	no	no
+layout	Alignment	Visual order matches DOM order. Never reorder content with order, flex-row-reverse or grid	page	no	yes
+layout	Alignment	Use logical utilities (ms-, pe-, text-start, inset-s-) so the layout mirrors in right-to-l	source	no	yes
+layout	Long content and overflow	min-w-0 on flex children that must shrink below their content, minmax(0,1fr) on grid track	use	no	yes
+layout	Long content and overflow	Wrap URLs, emails and long tokens with wrap-anywhere, never break-all. Truncate filenames,	use	no	yes
+layout	Long content and overflow	Text boxes get min-h-, never a fixed height. Translated strings grow, short labels most, s	use	no	yes
+layout	Long content and overflow	Show the summary first and cap a long secondary list with "Show more".	judge	no	yes
+layout	Long content and overflow	Hidden content always shows a cue: the next item peeks 16-32px past a scroll edge, or a di	judge	no	yes
+layout	Long content and overflow	An unexpected scrollbar has a source; find it. overflow-clip clips without creating a scro	page	partly	yes
+layout	Long content and overflow	Reusable components adapt with @container, not viewport breakpoints. container-type on a s	source	no	yes
+layout	Long content and overflow	Keep reading text to 45-75 characters, constrained on the text element (max-w-[65ch]), not	page	no	yes
+layout	Surfaces and depth	The default is content on the canvas. Keep a short ladder (canvas, surface, raised, overla	page	partly	yes
+layout	Surfaces and depth	Choose one depth strategy per product: borders only (technical, dense tools), subtle shado	page	no	yes
+layout	Surfaces and depth	One light source, from above. Highlights, inner edges and shadows agree with it.	judge	no	yes
+layout	Surfaces and depth	Draw edges that change with hover, focus or selection as rings (ring-1 ring-black/5, an in	use	no	yes
+layout	Surfaces and depth	Concentric radii: outer = inner + padding (+ border). Past about 24px of padding, treat th	page	no	yes
+layout	Surfaces and depth	An accent edge has two jobs: severity on an alert and the current navigation item. Everyth	page	yes	yes
+layout	Surfaces and depth	Translucent chrome is for chrome that moving content passes behind; otherwise use a solid	source	no	no
+layout	Surfaces and depth	A modal task gets a scrim; a parallel, non-blocking panel does not.	use	no	yes
+layout	Surfaces and depth	Decorative layers get pointer-events-none.	source	no	no
+layout	Surfaces and depth	No orphan dark band in a light page or the reverse. Step within the page's own palette; a	page	no	no
+layout	App UI	Add navigation only when there is somewhere to go. Keep the current location visible and p	judge	no	yes
+layout	App UI	The main content starts above the fold on a 14-inch laptop (about 1512 by 860 in the brows	page	yes	yes
+layout	App UI	Hide a section that doesn't apply. Show an empty state only where the user can add what's	use	no	yes
+layout	App UI	Give numbers context: what's good, what changed. Colour a change by whether it's good, not	judge	no	yes
+layout	App UI	Body text 14-16px. No display sizes in app chrome.	page	partly	yes
+layout	App UI	Someone should be able to use it for eight hours without fatigue: quiet layer contrast, so	judge	no	yes
+layout	Viewport and stacking	h-dvh and min-h-dvh, never h-screen; w-full, never w-screen (100vw includes the scrollbar)	source	no	yes
+layout	Viewport and stacking	env(safe-area-inset-) is zero unless the viewport meta includes viewport-fit=cover.	source	no	yes
+layout	Viewport and stacking	Set scroll-padding-top to the sticky header's height so anchors and focused elements never	use	no	no
+layout	Viewport and stacking	Use a small fixed z-index scale; no z-[999]. isolate creates a stacking context without a	source	no	yes
+marketing	Composition	The page is a narrative. Each section has one purpose and advances the decision; cut to th	judge	no	no
+marketing	Composition	Section rhythm matters more than any single section. Alternate weight: dense then spacious	judge	no	no
+marketing	Composition	Transitions between sections come from pacing, a shift in surface or a change of content,	judge	no	no
+marketing	Composition	The hero says the value in one sentence, has one dominant action and at most one clearly s	judge	no	no
+marketing	Composition	Over full-bleed media, anchor the copy low or to a deliberate edge so the image keeps its	judge	no	no
+marketing	Composition	Social proof: real names, photos and companies; specific outcomes ("Cut deploy time from 4	judge	no	no
+marketing	Composition	Motion may run longer than in product UI, but no scroll-triggered fade-ups, parallax or sc	use	no	no
+marketing	Furniture	Gradient blobs, floating shapes, accent badges, background effects filling space.	judge	no	no
+marketing	Furniture	A bento grid with an empty or filler cell.	judge	no	no
+marketing	Furniture	Tags laid over photos; invented photo credits or plate numbers as captions. Credit a real	judge	no	no
+marketing	Furniture	Image pagination labels (01 / 4).	judge	no	no
+marketing	Furniture	Logos built from HTML or icons; use the real asset or a placeholder image.	judge	no	no
+marketing	Furniture	Auto-playing video without consent.	use	no	no
+marketing	Consistency	One primary and one secondary button style across the page. If the hero's secondary is a t	page	no	no
+marketing	Consistency	The same idea in the same type treatment everywhere it recurs.	judge	no	no
+marketing	Consistency	One container style and one radius for containers at the same level.	page	no	no
+marketing	Consistency	One column gap for every multi-column section; match what exists before adding a section.	page	no	no
+marketing	Consistency	No centred layout directly below a left-aligned one, unless a full-width element, a backgr	page	no	no
+marketing	Consistency	Header actions keep the page's hierarchy: quieter than the hero's primary on a conversion	judge	no	no
+marketing	Sections and components	Header: the logo links home (<a href="/" aria-label="Homepage">).	page	no	no
+marketing	Sections and components	Footer: logo h-5 to h-7, links font-normal, social icons no lighter than text-gray-600.	page	no	no
+marketing	Sections and components	Features: list several features as <dl>, <dt>, <dd>.	page	no	no
+marketing	Sections and components	Testimonials: hanging quote marks with relative before:absolute before:-translate-x-full b	page	no	no
+marketing	Sections and components	Team: portrait or square photos, never landscape; muted role text; a <ul> of people; alt="	page	no	no
+marketing	Sections and components	Logo clouds: balance wrapped rows (3 and 3, not 5 and 1). Beneath a hero, match its alignm	page	no	no
+marketing	Sections and components	Login: a solid white or dark ground, not a light grey tint, unless the form sits in a dist	page	no	no
+marketing	Sections and components	Docs: a copy button on every code snippet.	page	no	no
+marketing	Pricing	Emphasise a plan with its button and an optional "Popular" label, never a different card b	page	no	no
+marketing	Pricing	Align buttons across cards: flex flex-col justify-between on each card with everything abo	page	no	no
+marketing	Pricing	To let the emphasised card poke out, use grid rows, never negative margins:	page	no	no
+marketing	Pricing	Feature checkmarks follow the icon rules: size-4 h-lh.	page	no	no
+motion	Defaults	Enter and exit with ease-out, move on screen with ease-in-out, run constant motion linearl	source	no	no
+motion	Defaults	UI motion stays under 300ms: press 100-160ms, tooltips 125-200ms, dropdowns 150-250ms, mod	source	no	no
+motion	Defaults	Never scale from 0. Enter from about scale(0.95) with opacity.	source	no	no
+motion	Defaults	Popovers and menus grow from their trigger (transform-origin at the trigger, such as Base	source	no	no
+motion	Defaults	Things leave the way they came: a panel that enters from the right exits right.	use	no	no
+motion	Defaults	Interactive state uses transitions, which retarget mid-flight; keyframes restart from zero	source	no	no
+motion	Defaults	Skip state animations on first render (initial={false} on an AnimatePresence around a stat	source	no	no
+motion	Defaults	Stagger only rare, staged entrances, a short step apart, never routine lists.	source	no	no
+motion	Defaults	When a cross-fade looks like two objects swapping, a 2px blur during the transition blends	source	no	no
+motion	Defaults	Use @starting-style for enter transitions where support allows.	source	no	no
+motion	Defaults	Name the properties you transition; never transition-all.	source	no	no
+motion	Performance	Animate transform and opacity by default and profile anything else. Large blurs, filters a	use	no	no
+motion	Performance	will-change only after seeing first-frame stutter, naming the property, and never all.	source	no	no
+motion	Performance	Avoid high-frequency updates to inherited CSS variables across large subtrees.	use	no	no
+motion	Performance	Fix unstable geometry rather than animating over it.	use	no	no
+tailwind	Markup	text- and leading- go on block-level text containers, not inline tags, unless the inline e	source	no	yes
+tailwind	Markup	No redundant display classes (block on a <div>), and no conflicting classes for one proper	source	no	yes
+tailwind	Markup	A list stays a <ul> or <ol>; add role="list" when its list styling is removed.	source	no	yes
+tailwind	Markup	antialiased on the app root; isolate on the main app shell.	source	no	yes
+tailwind	Markup	A wrapper with only visual styling that can go without losing clarity goes.	source	no	yes
+tailwind	Class preferences	gap- on the parent over margins between flex or grid children.	source	no	yes
+tailwind	Class preferences	size- over matching h- and w-; p-6 over matching axis classes. Split axes only when they d	source	no	yes
+tailwind	Class preferences	Scale values over arbitrary ones; z-50 over z-[50]; slash opacity (bg-neutral-950/5).	source	no	yes
+tailwind	Class preferences	Arbitrary radii, spacing and colours reference tokens, not raw pixels. Arbitrary font size	source	no	yes
+tailwind	Class preferences	not- variants over a base class immediately overridden; named variants (data-closed:) over	source	no	yes
+tailwind	Class preferences	v4 names: bg-linear- not bg-gradient-, shrink- and grow- not flex-shrink-.	source	no	yes
+tailwind	Class preferences	No named line heights (leading-tight) in product UI; scale-backed values (leading-6) or te	source	no	yes
+tailwind	Class preferences	Readable whole-number ratios in arbitrary grid tracks.	source	no	yes
+tailwind	Variables and custom CSS	--spacing(n) rather than calc(var(--spacing) n).	source	no	yes
+tailwind	Variables and custom CSS	CSS variables for arbitrary colours; never theme() in authored UI code.	source	no	yes
+tailwind	Variables and custom CSS	Dynamic values through an inline variable read by a class: class="w-(--progress)" style="-	source	no	yes
+tailwind	Variables and custom CSS	@utility rather than ad hoc class selectors; parameterise repeated patterns with --value()	source	no	yes
+tailwind	Variables and custom CSS	@custom-variant only for genuinely new conditions.	source	no	yes
+tailwind	Variables and custom CSS	Remote @import URLs come before @import "tailwindcss".	source	no	no
+tailwind	Variables and custom CSS	content-visibility: auto can defer long off-screen sections; give it a realistic contain-i	source	no	no
+type	Roles and hierarchy	Each piece of text has one role (title, body, label, value, action, metadata) and looks th	page	partly	yes
+type	Roles and hierarchy	Headings at 500-600; no font-bold in product UI. Body at least 400.	page	partly	yes
+type	Roles and hierarchy	No weight change on hover, selection or the active navigation item; it shifts layout.	use	no	yes
+type	Roles and hierarchy	Heavy elements (bold icons, large text) sit at lower contrast so they don't overpower what	judge	no	yes
+type	Roles and hierarchy	Visual and document hierarchy are separate. An <h2> can look quiet; heading levels still r	page	no	yes
+type	Roles and hierarchy	Labels at 12-13px in the body face, sentence case. No text-xs body copy. Inputs on phones	page	partly	yes
+type	Roles and hierarchy	Inspect inherited styles as well as new classes. A shared component can reintroduce mono,	page	yes	yes
+type	Roles and hierarchy	Large display text tightens its tracking slightly; body stays near zero. This is never lic	page	no	yes
+type	Wrapping and measure	text-balance on short headings, text-pretty on paragraphs and long editorial titles, trunc	source	no	yes
+type	Wrapping and measure	Leave leading- off headings unless an edge case needs it, and check italic display descend	source	no	yes
+type	Wrapping and measure	Fix an awkward display wrap by reconsidering copy, measure and size together, not only by	judge	no	yes
+type	Wrapping and measure	Style ::selection from the accent at low opacity with color: inherit.	source	no	yes
+type	Detail	… not ..., curly quotes, and an ellipsis on actions that ask a follow-up and on progress (	page	no	yes
+type	Detail	Non-breaking spaces glue units and shortcuts: 10 MB, ⌘ K.	page	no	yes
+type	Detail	tabular-nums wherever numbers change or line up, in the body face.	page	no	yes
+type	Detail	Dates, numbers and currency through Intl; plurals through Intl.PluralRules, never "1 membe	page	no	yes
+type	Detail	translate="no" on brand names, code and identifiers so page translation leaves them intact	page	no	yes
+type	Detail	No emoji in interface text.	page	no	yes
+type	Rich text	Use the project's rich-text treatment when it is coherent. A local .prose class built from	page	no	no
+type	Rich text	Body at var(--text-base) unless the project already uses larger body text, with line heigh	page	no	no
+type	Rich text	Never set max-width inside .prose; constrain it in markup alongside the class (prose max-w	page	no	no
+type	Rich text	Article titles take text-pretty, not text-balance, which makes long titles top-heavy.	page	no	no
+type	Rich text	A sans-serif article title means sans-serif subheadings too.	page	no	no
+type	Custom fonts	Load fonts through the framework's font path or self-host them with preload; avoid CSS @im	source	no	no
+type	Custom fonts	Register fonts in @theme: --font-sans for body and UI, --font-display for faces used only	source	no	no
