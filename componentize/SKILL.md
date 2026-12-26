@@ -67,7 +67,7 @@ For many charts, cards or examples moving onto one kit: capture a baseline befor
 
 ## Checking
 
-Check changed exports in their consumers. When shared UI moved, open the affected pages (or Storybook) and compare against before; exercise keyboard and focus on interactive primitives.
+Check changed exports in their consumers. When a shared export gains a heavy dependency, [check a small consumer](references/package-extraction.md#check-a-small-consumer). When shared UI moved, open the affected pages (or Storybook) and compare against before. Exercise keyboard and focus on interactive primitives.
 
 ## Audit output
 
