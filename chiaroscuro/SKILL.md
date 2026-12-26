@@ -26,7 +26,7 @@ These hold everywhere, including work handed to a helper. Styling the product al
 
 ## Machine-made tells
 
-Every flourish, border, gradient, animation or label earns its place by orienting the user, communicating state, or guiding the next action; if a choice only exists to look designed, delete it. These tells make an interface look generated rather than designed—leave them out unless the brief genuinely asks for one.
+These tells make an interface look generated rather than designed. Leave them out unless the brief genuinely asks for one. Clearing them is half the job: a page with no tells and nothing to look at is boring, and boring is as much a defect as busy (step 2).
 
 - Stacked rounded cards; notched or protruding "fingernail" pill tabs on card edges; the same padding, radius and shadow on every container; cards inside cards; uniform auto-fit card grids where one primary subject should lead; white cards on a white or `gray-50` ground.
 - Decorative gradients, purple or multicolour gradients, glows, blurs beyond `blur-xl`, grain or noise laid over the page.
@@ -37,7 +37,8 @@ Every flourish, border, gradient, animation or label earns its place by orientin
 - Ornamental pills, fake telemetry (`ACTIVE`, `LIVE`, `SYNCED`, `VERIFIED` on normal or static states), pulsing status dots with no in-flight process, version stamps, city and local-time strips, scroll prompts, hairlines and grid lines drawn for atmosphere.
 - A fake product preview built from styled divs, a hero built around one oversized metric, emoji as icons or heading, nav and bullet prefixes, placeholder copy. A sparkles or magic-wand icon for anything AI; use an icon for what the action does.
 - Hero, features, testimonials, CTA by reflex; everything centred.
-- Emphasis everywhere: most things bold, coloured, badged or raised, so nothing leads.
+- Emphasis everywhere: most things bold, coloured, badged or raised, so nothing leads. Emphasis nowhere: everything about the same size on a pale ground, so nothing leads either.
+- Tilted cards, pictures or type.
 - A sheet over a modal over a scrim.
 
 ## Work end to end
@@ -48,11 +49,19 @@ Read the project instructions, brand documents, the route, its components and to
 
 For a flow, walk one concrete scenario before drawing screens: what the person supplies, what stays unchanged, what they choose, what they leave with. Keep inputs with different meanings distinct. For a contained edit, check its place in the existing path rather than reopening the whole product.
 
-### 2. Decide the look
+### 2. Find the look
+
+For anything new, or anything that should stop looking generic, read [references/direction.md](references/direction.md) and settle these before writing code:
+
+- **Examples.** Open real interfaces as images, keep three, and name the one thing borrowed from each. A look made up from memory comes out as the average of everything.
+- **The lead.** Name the one thing that gets the size: a picture, the material itself, words set huge, or something drawn from the real data. If nothing supplied is strong enough, find or make it. Everything else goes small and quiet.
+- **Site, app or reading page.** They are designed differently; follow that section of the file.
+
+This step is done when the three examples are on screen beside a sentence saying what leads and how big it is. When a product is keeping its look, stay inside it and choose only the lead.
 
 Settle the shape before the styling. A focused, single-purpose experience, such as a picker, a checkout or a viewer, puts its subject on screen with no header, navigation or title by default. A persistent shell earns its place only when people move between places or work across panes.
 
-Then state the look in a sentence or two: hierarchy, typography, colour behaviour, density and interaction temperament, specific enough to constrain the code. Test each choice by swapping it: if the alternative wouldn't change the meaning (the same grey-with-blue SaaS default, or the same oatmeal-serif-terracotta "tasteful" counter-template), it is a default, not a choice. With the product name removed, the design should still say what it's for.
+Test each choice by swapping it: if the alternative wouldn't change the meaning (the same grey-with-blue SaaS default, or the same oatmeal-serif-terracotta "tasteful" counter-template), it is a default, not a choice. With the product name removed, the design should still say what it's for.
 
 Compose the phone as its own design, not the desktop squeezed down: the primary action within thumb reach, sheets rather than centred modals, media full-bleed, fewer controls at once and a smaller display size.
 
@@ -60,7 +69,7 @@ Carry the defining decisions of a supplied design or accepted review into the co
 
 Hide the machinery and the brief. Labels, navigation, statuses, empty states and errors describe the user's work: `sync failed` becomes `Updates are paused`, `agent step running` becomes `Checking the next section`. Implementation details, tech stack, database field names, prompt scaffolds, client-brief slogans ("100% client-side", "One campus. One app."), agent steps, model names, queue states and raw diagnostics stay out of the primary UI unless they are the product's own objects; put diagnostics behind "View details" or "Copy error".
 
-Emphasise by quietening the rest: there is a ceiling on how loud something can get and no floor on how quiet the rest can go. Use the product's own imagery as one coherent set, consistent in light, ratio and crop; no image is better than stock filler or the wrong object.
+Emphasise by quietening the rest: there is a ceiling on how loud something can get and no floor on how quiet the rest can go. Use imagery as one coherent set, consistent in light, ratio and crop, and never stock filler or the wrong object.
 
 Before building, read the reference file for each part the work touches:
 
@@ -92,7 +101,7 @@ At 390px, check every changed screen for sideways overflow, edges that should al
 
 Then cut the words. Read every string on the screen as a list, take each one away, and put it back only if someone would get stuck without it. Expect to delete some; a first draft always says too much.
 
-Then zoom out, after the first full composition and after any material change. Look at the whole viewport and successive states together. What draws the eye first: the user's subject, or the controls around it? Is the next action apparent? Fix the biggest compositional problem before polishing details, and recompose when local fixes have left the whole incoherent. Before refining, read [references/critique.md](references/critique.md) and run its lenses against your own screen.
+Then zoom out, after the first full composition and after any material change. Look at the whole viewport and successive states together. What draws the eye first: the lead, or the controls around it? Is the next action apparent? Put your screenshot beside the three examples at the same size. If yours is the one nobody would open, the lead is too weak: go back to step 2 and recompose. Fix the biggest compositional problem before polishing details. Before refining, read [references/critique.md](references/critique.md) and run its lenses against your own screen.
 
 ### 5. Clean up and report
 

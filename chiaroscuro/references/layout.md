@@ -6,7 +6,7 @@ Contents: grouping and spacing · alignment · long content and overflow · surf
 
 - Group with space first, then shared type, then a quiet divider, and a container last. If space already groups it, a border or card around it is furniture.
 - The gap between groups is at least twice the gap within one. A heading sits closer to its body than to the content above it.
-- Start generous and remove space only for a stated reason ("these must read as one group"), never because it feels empty. Wide screens don't oblige wide content.
+- Start generous and remove space only for a stated reason ("these must read as one group"), never because it feels empty. Reading text stays narrow on a wide screen; tables, canvases and pictures use the width.
 - Use Tailwind's spacing scale; no `p-[13px]`. Larger screens get more absolute space between sections, stepped through the scale rather than scaled proportionally.
 - Put each control next to the thing it changes.
 - Labels are a last resort. An email address, price or phone number explains itself.
@@ -60,7 +60,7 @@ Contents: grouping and spacing · alignment · long content and overflow · surf
 - The main content starts above the fold on a 14-inch laptop (about 1512 by 860 in the browser); headers, filters and stats don't push it down.
 - Hide a section that doesn't apply. Show an empty state only where the user can add what's missing: name what goes there and offer that action, without a paragraph. Skeletons are for first load: one per view, mirroring the final geometry, never a chain of them and never a flash of the empty state while data loads. On refresh, keep loaded values on screen and update their freshness. A block that fails to load fails alone, keeps its neighbours usable and shows its last good update. Every error, blocked or finished state offers a way forward.
 - Give numbers context: what's good, what changed. Colour a change by whether it's good, not by its sign; rising latency is bad. Never show percentage growth from zero; show the absolute change, marked new.
-- Body text 14-16px. No display sizes in app chrome.
+- Body text 13-14px in a dense tool, 14-16px elsewhere. No display sizes in app chrome.
 - Someone should be able to use it for eight hours without fatigue: quiet layer contrast, soft borders, clear resting places for the eye.
 
 ## Viewport and stacking

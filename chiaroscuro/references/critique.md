@@ -43,6 +43,8 @@ These catch what feels off before anyone can say why. The rule and its fix live 
 
 **Clarity.** Can you name the screen's job and its one primary action within seconds? Would the purpose still read with the styling stripped back? Is it built for someone hunting for one thing or someone browsing, and does the layout match? Does anything show the system rather than the user's work?
 
+**Lead.** What would you remember tomorrow: one picture, one drawing, one line of type? Is it big enough, and is everything else quiet enough? If nothing comes to mind the screen is boring, and that is the first finding. (`direction.md`)
+
 **Order.** Is the most important thing ranked first, or is something less important just louder? Is there a one-off colour, size, gap, stroke or radius that should match an existing value? Could you explain every value in a sentence? (`layout.md`)
 
 **Type.** Three sizes or fewer per section? Could weight, colour, space or position have done the job of the extra size? Does each piece of text have one role, styled the same way every time? Any caps, tracking or decorative mono? Is long text a comfortable measure? (`type.md`)

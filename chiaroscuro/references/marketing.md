@@ -8,7 +8,7 @@ Contents: composition · furniture · consistency · heading groups · sections 
 - Section rhythm matters more than any single section. Alternate weight: dense then spacious, text then visual. Never three-column cards three times running.
 - Transitions between sections come from pacing, a shift in surface or a change of content, not ornamental rules, gradient dividers or patterned strips. After a strong background change, the next section visibly resets the rhythm.
 - The hero says the value in one sentence, has one dominant action and at most one clearly secondary one, and picks one pattern: text-led, split with a real visual, full-bleed media or a live demo.
-- Over full-bleed media, anchor the copy low or to a deliberate edge so the image keeps its dominance. Use a directional wash (`bg-linear-to-t from-black/60 via-black/20 to-transparent`), not a flat scrim, and keep supporting blocks low-fill so they sit on the image instead of boxing it.
+- Over full-bleed media, anchor the copy low or to a deliberate edge, where the picture is already quiet, so it reads without a wash and the image keeps its dominance. When no crop gives it a quiet place, move the copy off the picture.
 - Social proof: real names, photos and companies; specific outcomes ("Cut deploy time from 45 minutes to 2"); monochrome logos at consistent size; a testimonial placed after the claim it supports. No invented testimonials, context-free star ratings or auto-advancing carousels.
 - Motion may run longer than in product UI, but no scroll-triggered fade-ups, parallax or scroll hijacking.
 

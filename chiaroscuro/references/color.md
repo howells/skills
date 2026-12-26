@@ -18,7 +18,7 @@ Contents: system · ramps · meaning · contrast · dark mode.
 - Step the light end more finely, about 0.04-0.05 in lightness per step from 50 to 200.
 - Across hues, match lightness step for step and set chroma as the same proportion of each hue's own maximum. Copying one chroma number across hues leaves yellows weak beside reds.
 - Tint neutrals toward the brand hue at chroma 0.005-0.015, warm or cool but never both. Pure grey looks dead. No pure black text; use something like `oklch(0.15 0.01 h)`.
-- Choose the page ground deliberately: pure white for crisp product and form screens, a faint tint such as `oklch(0.98 0.005 h)` for long reading.
+- Choose the page ground deliberately: pure white, black, or one colour used with conviction. A barely tinted off-white reads as undecided.
 
 ```css
 @theme {
