@@ -82,6 +82,8 @@ When the project has nothing for the job, default to these rather than hand-roll
 
 Build stable states, not just a stable first frame. Reserve room for labels and controls that arrive late, draw state-dependent edges as rings or inset shadows rather than borders, keep controls in a row at one height, and give images a fixed ratio. Keep native form semantics; focus stays visible and moves into view; clipping never creates an accidental scroll container.
 
+When navigation comes before `<main>`, make a skip link the first thing Tab reaches: hidden until focused, pointing at `<main>`. If the shared shell has none, add it there.
+
 ### 4. Look, then refine
 
 Run the real app at the exact route and exercise the changed path on desktop and phone, including the states, content and input methods the change affects. Search the changed files for `uppercase`, `tracking-`, `font-mono`, `font-serif`, `border-l-`, `border-s-`, `rounded-full`, `list-decimal`, `padStart` and `index + 1`, and clear every hit against rules 1, 2 and 4.

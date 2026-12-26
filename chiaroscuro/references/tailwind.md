@@ -5,7 +5,7 @@
 - `text-*` and `leading-*` go on block-level text containers, not inline tags, unless the inline element is acting as one.
 - No redundant display classes (`block` on a `<div>`), and no conflicting classes for one property unless a variant separates them.
 - A list stays a `<ul>` or `<ol>`; add `role="list"` when its list styling is removed.
-- `antialiased` on the app root; `isolate` on the main app shell.
+- `isolate` on the main app shell.
 - A wrapper with only visual styling that can go without losing clarity goes.
 
 ## Class preferences

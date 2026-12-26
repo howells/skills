@@ -47,7 +47,6 @@ export function checkSource(code, css) {
   for (const [match] of code.matchAll(/["'`(\s](#[\da-f]{6}|#[\da-f]{3})\b/gi)) add("color: raw palette colours instead of tokens", match.trim());
   for (const [match] of css.matchAll(/transition:\s*all[^;]*/g)) add("motion: transition-all", match);
   if (/\b(?:animate-(?!none)|transition-(?:transform|\[[^\]]*(?:transform|translate|scale))|slide-|@keyframes|<motion\.|animate\()/.test(code + css) && !/motion-safe|motion-reduce|prefers-reduced-motion|[rR]educedMotion/.test(code + css)) add("motion: ignores the reduced motion setting", "no reduced motion rule");
-  if (!/::selection|selection:/.test(css + code)) add("type: selection colour not set", "no ::selection");
   return faults;
 }
 

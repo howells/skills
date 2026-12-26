@@ -37,7 +37,7 @@ Contents: system · ramps · meaning · contrast · dark mode.
 
 - One colour, one meaning across the interface. Hues within about 15° read as the same colour, so status hues sit at least 15° from the accent.
 - Colour draws attention, so spend it: one accent per view, mostly on the primary action. Fill the primary action's background; accent-coloured text on a neutral button reads as a link.
-- Action colours stay interactive. Nothing static wears them.
+- Action colours stay interactive, with one exception: they also mark the one item that is chosen or best, such as the selected row or the plan most people buy. Use the accent for that before adding a new hue.
 - Never colour alone: pair it with an icon, label or position. The screen still reads in greyscale.
 - Grey text on a coloured ground looks washed out; use a darker shade of that ground's hue.
 - Alpha is fine for hairline rings and deliberate overlay steps (`ring-black/5`, `bg-white/10`). As a stand-in for missing palette shades it gives unpredictable contrast.

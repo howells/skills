@@ -64,7 +64,7 @@ Design every state an element has; keyboard users never see hover.
 - Native elements first: `<button>` for actions, `<a href>` for navigation (so Cmd-click and middle-click work), never `<div onClick>`. Native controls already handle keys; adding handlers can double-fire.
 - Composite widgets (tabs, menus, listboxes, radio groups) use roving tabindex: one item at `tabindex="0"`, arrows move within, Tab leaves. Where focus must stay in an input, as in a combobox, use `aria-activedescendant`. Never a positive tabindex.
 - Client-side route changes reset nothing. Update `document.title` and move focus to the new view's `<h1>` or `<main>`.
-- A skip link first when navigation precedes `<main>`; `scroll-margin-top` on anchored headings.
+- `scroll-margin-top` on anchored headings.
 
 ## Names and announcements
 

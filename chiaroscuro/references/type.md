@@ -18,7 +18,6 @@ The type ramp, pairing and OpenType features belong to `typecase`. These are the
 - `text-balance` on short headings, `text-pretty` on paragraphs and long editorial titles, `truncate` or `line-clamp-*` in dense UI.
 - Leave `leading-*` off headings unless an edge case needs it, and check italic display descenders (`g j p q y`) aren't clipped by tight leading.
 - Fix an awkward display wrap by reconsidering copy, measure and size together, not only by shrinking the font.
-- Style `::selection` from the accent at low opacity with `color: inherit`.
 
 ## Detail
 
@@ -34,7 +33,7 @@ The type ramp, pairing and OpenType features belong to `typecase`. These are the
 For rendered markdown, CMS or database HTML where classes can't go on each element:
 
 - Use the project's rich-text treatment when it is coherent. A local `.prose` class built from theme variables gives precise control; `@tailwindcss/typography` is fine when already accepted and themed deliberately.
-- Body at `var(--text-base)` unless the project already uses larger body text, with line height at least 1.75 (`--spacing(7)` at 16px).
+- Text people come to read, such as an article, is about 18px (`var(--text-lg)`) on phone and desktop. Help and notes inside a product stay at `var(--text-base)`. Line height is at least 1.75 for both.
 - Never set `max-width` inside `.prose`; constrain it in markup alongside the class (`prose max-w-[65ch]`), matched to the site's content widths.
 - Article titles take `text-pretty`, not `text-balance`, which makes long titles top-heavy.
 - A sans-serif article title means sans-serif subheadings too.

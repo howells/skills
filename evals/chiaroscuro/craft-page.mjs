@@ -31,12 +31,13 @@ function look() {
   probe.style.color = "var(--color-brand)";
   const brand = getComputedStyle(probe).color;
   probe.remove();
+  const staticBrand = new Set();
   const interactive = "a[href], button, input, select, textarea, label, summary, [role=button], [role=tab], [role=option], [role=radio], [role=switch], [role=checkbox]";
 
   for (const el of texts) {
     const style = getComputedStyle(el);
     const text = ownText(el);
-    if (style.color === brand && !el.closest(interactive)) add("color: action colour on something static", name(el));
+    if (style.color === brand && !el.closest(interactive)) staticBrand.add(text);
     if (/\.\.\./.test(text) || /\w'\w|"\w/.test(text)) add("type: straight quotes or three dots", text.slice(0, 50));
     if (/\d/.test(text) && /^[\d\s:.,£$€%+-]+(?:[a-z]{1,3})?$/i.test(text) && el.closest("td, dd, time, li, [role=cell]") && !style.fontVariantNumeric.includes("tabular-nums")) add("type: figures that don't line up", text);
     if (text.length > 90 && el.getBoundingClientRect().width / (parseFloat(style.fontSize) * 0.48) > 85 && lines(el) > 1) add("layout: lines too long to read", text.slice(0, 50));
@@ -115,14 +116,16 @@ function look() {
     .map((style) => [style.backgroundColor, style.color, style.boxShadow, style.borderTopWidth].join()));
   if (buttonLooks.size > 3) add("marketing: too many kinds of button", `${buttonLooks.size} looks`);
 
+  // Marking the one chosen or best item is allowed.
+  if (staticBrand.size > 1) add("color: action colour on something static", [...staticBrand].join(", "));
+
   for (const text of elements.filter((el) => el.matches("article p, main p") && el.innerText.length > 250)) {
     const style = getComputedStyle(text);
     if (parseFloat(style.lineHeight) / parseFloat(style.fontSize) < 1.55) add("type: long text set too tight", text.innerText.slice(0, 40));
-    if (parseFloat(style.fontSize) < 16) add("type: long text too small", text.innerText.slice(0, 40));
+    if (parseFloat(style.fontSize) < (text.closest("article") ? 17 : 16)) add("type: long text too small", text.innerText.slice(0, 40));
   }
 
   for (const list of elements.filter((el) => el.matches("ul, ol"))) if (getComputedStyle(list).listStyleType === "none" && list.getAttribute("role") !== "list") add("tailwind: list loses its meaning in Safari", name(list).slice(0, 30));
-  if (getComputedStyle(document.body).webkitFontSmoothing !== "antialiased" && getComputedStyle(document.querySelector("main") ?? document.body).webkitFontSmoothing !== "antialiased") add("tailwind: antialiased not set on the root", "body");
   return faults;
 }
 
