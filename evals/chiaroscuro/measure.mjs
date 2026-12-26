@@ -165,12 +165,22 @@ export async function measure(browser, url, brief, screenshots) {
       const missing = Object.entries(brief.mustShow).filter(([, pattern]) => !new RegExp(pattern, "i").test(text)).map(([what]) => what);
       result[name] = { ...seen, mainContentTop, missing };
       if (screenshots) {
-        // A window as tall as the page, so sticky bars sit where they end up instead of over the content.
-        await page.setViewportSize({ width: viewport.width, height: Math.max(viewport.height, seen.pageHeight) });
-        // Photos further down load only once they are on screen.
+        // The window keeps its size, because a photo set to fill it would grow with the page.
+        // Sticky bars go where they end up, instead of over the content.
+        await page.evaluate(async () => {
+          for (const el of document.body.querySelectorAll("*")) {
+            if (getComputedStyle(el).position === "sticky") Object.assign(el.style, { position: "relative", top: "auto", bottom: "auto" });
+          }
+          // Photos further down load only once they are near the screen.
+          for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) {
+            scrollTo({ top: y, behavior: "instant" });
+            await new Promise((resolve) => setTimeout(resolve, 100));
+          }
+          scrollTo({ top: 0, behavior: "instant" });
+        });
         await page.waitForLoadState("networkidle");
-        await page.waitForTimeout(500);
-        await page.screenshot({ path: path.join(screenshots, `${name}.png`) });
+        await page.waitForTimeout(300);
+        await page.screenshot({ path: path.join(screenshots, `${name}.png`), fullPage: true });
       }
     } finally {
       await context.close();
