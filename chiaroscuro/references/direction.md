@@ -7,7 +7,7 @@ Contents: examples · the lead · three openings · sites · apps · reading pag
 ## Examples
 
 - Start with what the user names and the other products they have made.
-- For a site, siteinspire comes first and Mobbin second. Its search finds sites by how they look and needs no sign-in: open `https://www.siteinspire.com/search?query=huge+mountain+photograph` in a browser and screenshot the results. Search for the look ("one huge word", "map as background"), not only the industry, then open the best results themselves.
+- For a site, siteinspire comes first and Mobbin second. Its search finds sites by how they look: use `search_sites` when its MCP server is connected, otherwise open `https://www.siteinspire.com/search?query=huge+mountain+photograph` in a browser, which needs no sign-in, and screenshot the results. Search for the look ("one huge word", "map as background"), not only the industry, then open the best results themselves.
 - For an app, use Mobbin's `search_screens` when connected, otherwise the product shots on the sites of the best-made tools in any field.
 - Look with your eyes. Open each one as an image at desktop width; a page's text, a description or a memory of it says nothing about how it looks. Skim about ten, keep three.
 - Choose for composition, not industry. At least one comes from outside the product's field, and none could be swapped for a template.
