@@ -30,9 +30,9 @@ The first idea is the one anybody would have had. For a new page or a new look, 
 - Each is led by a different kind of thing: one by a picture, one by words set huge, one by something drawn from the data or the material itself. Three layouts of the same picture are one opening.
 - They also differ in where the words sit, the ground and the shape of the page. Each takes its composition from a different example.
 - Each is real code with the real content, at desktop width and 390px, and only the first screen.
-- Put the three screenshots beside the examples and choose the one you would open. The one closest to what you would have made without looking loses a tie. Being safe is not a reason to win.
-- Delete the other two, then build the page from the winner. The report gives each loser one line.
-- When the user wants to choose, stop at the three, show them full size and wait.
+- Show the user the three full size, with your recommendation, and wait for their choice. A mix is a normal answer ("A with some B"): the first one named still leads, and one thing comes across from the other, such as its scale of type.
+- When nobody is there to answer, put the three beside the examples and choose the one you would open. On a site a strong picture beats a clever drawing; in an app the drawing usually wins. Being safe is not a reason to win.
+- Delete the ones not chosen, then build the page from the winner. The report gives each loser one line.
 
 ## Sites
 
