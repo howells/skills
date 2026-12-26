@@ -15,6 +15,8 @@ function inspect(names) {
   const hiddenFromSight = (el) => {
     if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return true;
     for (let node = el; node && node !== document.body; node = node.parentElement) {
+      // An element laid out as its contents has no box of its own.
+      if (getComputedStyle(node).display === "contents") continue;
       const box = node.getBoundingClientRect();
       if (box.width <= 1 && box.height <= 1) return true;
     }

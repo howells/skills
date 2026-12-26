@@ -12,7 +12,7 @@ after(() => browser.close());
 
 describe("measure", { concurrency: true }, () => {
 test("a clean page has nothing to report", async () => {
-  const { desktop, phone, errors } = await measure(browser, page(`<h1>Main content</h1><p>At least twelve characters</p><button style="background:#05505c;color:#fff;border:0">Create project</button>`), brief);
+  const { desktop, phone, errors } = await measure(browser, page(`<h1>Main content</h1><article style="display:contents"><p>At least twelve characters</p></article><button style="background:#05505c;color:#fff;border:0">Create project</button>`), brief);
   assert.deepEqual(errors, []);
   for (const seen of [desktop, phone]) {
     assert.equal(seen.words, 8);
