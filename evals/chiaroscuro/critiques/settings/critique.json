@@ -1,0 +1,50 @@
+{
+  "request": "What's off with the notification settings page for Keyring in src/app.tsx? Keyring is what letting agents use to run their rental properties. The settings and the save function are in src/data.ts. Tell me what you'd change, but don't change anything.",
+  "faults": [
+    {
+      "id": "same-names",
+      "serious": true,
+      "what": "Every checkbox is announced only as Email, Text or Push, without the setting it belongs to"
+    },
+    {
+      "id": "locked-unexplained",
+      "serious": true,
+      "what": "One checkbox can't be changed and nothing says why"
+    },
+    {
+      "id": "two-ways-to-save",
+      "serious": true,
+      "what": "Quiet hours save by themselves while everything else waits for Save changes"
+    },
+    {
+      "id": "silent-failure",
+      "serious": true,
+      "what": "Nothing appears when saving fails"
+    },
+    {
+      "id": "destructive-primary",
+      "serious": true,
+      "what": "Turn everything off looks as important as Save changes and sits beside it"
+    },
+    {
+      "id": "turns-off-locked",
+      "serious": true,
+      "what": "Turn everything off also switches off the gas safety email that has to stay on"
+    },
+    {
+      "id": "phone-overflow",
+      "serious": true,
+      "what": "The grid is wider than a phone, so the page scrolls sideways or cuts off the checkboxes"
+    },
+    {
+      "id": "type-drift",
+      "serious": false,
+      "what": "Text in 13, 14, 15 and 17px and a bold heading, with no roles behind them"
+    },
+    {
+      "id": "corner-drift",
+      "serious": false,
+      "what": "Square time fields beside rounded buttons and checkboxes"
+    }
+  ]
+}

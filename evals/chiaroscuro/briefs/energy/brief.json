@@ -1,0 +1,12 @@
+{
+  "request": "Build the energy page for Headrace in src/app.tsx, in both light and dark mode, following the reader's system setting. Headrace belongs to a village that makes its own power from a river turbine and solar roofs. Its committee looks at the page each week to see how much was made and used, and to choose which of the next few days to run the big jobs, such as heating the hall. The data is in src/data.ts.",
+  "mainContent": "River",
+  "colorSchemes": ["light", "dark"],
+  "names": [],
+  "mustShow": {
+    "the river turbine": "river|turbine",
+    "the solar roofs": "solar",
+    "the day the meter was off": "meter|no reading|missing|no data",
+    "the forecast": "forecast|expected|next"
+  }
+}

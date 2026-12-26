@@ -1,0 +1,10 @@
+{
+  "request": "Build the landing page for Cairn in src/app.tsx. Cairn plans self-guided walking trips in the mountains: it books the huts, moves your bags and gives you the route. The page should get someone who likes walking to choose a trip. The facts, prices, quotes, photos and logo are in src/content.ts.",
+  "mainContent": "Cairn",
+  "names": [],
+  "mustShow": {
+    "what a trip costs": "£(640|890|1,?240)",
+    "what is included": "bags|luggage",
+    "a trip to choose": "Larch Path|Green Ridge|High Peaks"
+  }
+}

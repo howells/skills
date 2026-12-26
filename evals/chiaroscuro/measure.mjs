@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { preview } from "vite";
 import { pairRun } from "./pair.mjs";
-import { DESKTOP, PHONE } from "./viewports.mjs";
+import { views } from "./viewports.mjs";
 
 // Runs in the page, so it can't use anything outside its own body.
 function inspect(names) {
@@ -150,8 +150,8 @@ async function firstTop(page, text) {
 
 export async function measure(browser, url, brief, screenshots) {
   const result = { errors: [] };
-  await Promise.all(Object.entries({ desktop: DESKTOP, phone: PHONE }).map(async ([name, viewport]) => {
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 2, ...(name === "phone" && { isMobile: true, hasTouch: true }) });
+  await Promise.all(views(brief).map(async ({ name, viewport, colorScheme, touch }) => {
+    const context = await browser.newContext({ viewport, colorScheme, deviceScaleFactor: 2, isMobile: touch, hasTouch: touch });
     try {
       const page = await context.newPage();
       page.on("pageerror", (error) => result.errors.push(`${name}: ${error.message}`));
@@ -167,7 +167,9 @@ export async function measure(browser, url, brief, screenshots) {
       if (screenshots) {
         // A window as tall as the page, so sticky bars sit where they end up instead of over the content.
         await page.setViewportSize({ width: viewport.width, height: Math.max(viewport.height, seen.pageHeight) });
-        await page.waitForTimeout(300);
+        // Photos further down load only once they are on screen.
+        await page.waitForLoadState("networkidle");
+        await page.waitForTimeout(500);
         await page.screenshot({ path: path.join(screenshots, `${name}.png`) });
       }
     } finally {

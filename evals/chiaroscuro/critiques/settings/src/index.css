@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --color-canvas: oklch(0.985 0.003 230);
+  --color-surface: oklch(1 0 0);
+  --color-ink: oklch(0.24 0.02 235);
+  --color-muted: oklch(0.5 0.02 235);
+  --color-line: oklch(0.9 0.008 230);
+  --color-control: oklch(0.6 0.015 235);
+  --color-brand: oklch(0.45 0.09 200);
+  --color-danger: oklch(0.52 0.18 27);
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
