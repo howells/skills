@@ -1,6 +1,6 @@
-// Builds each brief with two versions of the chiaroscuro skill, measures the results and pairs them up blind.
+// Builds each brief with one or two versions of the chiaroscuro skill and measures the results. Two versions are paired up blind.
 // A version is a git ref, or "none" to build without the skill.
-// Usage: node run.mjs <version> <version> [--briefs settings,signup] [--runs 2] [--reuse <run directory>] [--model opus] [--out <directory>]
+// Usage: node run.mjs <version> [<version>] [--briefs settings,signup] [--runs 2] [--reuse <run directory>] [--model opus] [--out <directory>]
 import { randomInt, randomBytes } from "node:crypto";
 import { cp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -22,7 +22,7 @@ const { values, positionals } = parseArgs({
     out: { type: "string", default: "/Volumes/Scratch/tmp/skills-eval" },
   },
 });
-if (positionals.length !== 2) throw new Error("Usage: node run.mjs <version> <version> [--briefs a,b] [--runs 2] [--reuse <run directory>] [--model opus] [--out <directory>]");
+if (positionals.length !== 1 && positionals.length !== 2) throw new Error("Usage: node run.mjs <version> [<version>] [--briefs a,b] [--runs 2] [--reuse <run directory>] [--model opus] [--out <directory>]");
 
 const versions = positionals.map(resolveVersion);
 if (versions[0] === versions[1]) throw new Error(`Both versions are ${versions[0]}`);
@@ -39,8 +39,8 @@ for (let i = builds.length - 1; i > 0; i -= 1) {
 
 async function runOne(item) {
   const directory = path.join(runDirectory, item.id);
-  await prepare(directory, path.join(here, "briefs", item.brief, "src"), item.skill);
-  const { request } = JSON.parse(await readFile(path.join(here, "briefs", item.brief, "brief.json"), "utf8"));
+  const { request, newProduct } = JSON.parse(await readFile(path.join(here, "briefs", item.brief, "brief.json"), "utf8"));
+  await prepare(directory, path.join(here, "briefs", item.brief, "src"), item.skill, { newProduct });
   const started = Date.now();
   try {
     const result = await ask(directory, item.skill === NO_SKILL ? request : `/chiaroscuro ${request}`, values.model);

@@ -1,3 +1,5 @@
+export const sections = ["Today", "Orders", "Recipes", "Stock"];
+
 export const now = "2026-12-15T04:10:00Z";
 
 export const summary = {

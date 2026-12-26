@@ -9,7 +9,7 @@ export const brand = { name: "Cairn", logo, email: "hello@cairn.example", phone:
 /** A walker with a rucksack looking down a valley at dawn. 2000 by 1250. */
 export const mainPhoto = { src: walker, width: 2000, height: 1250 };
 
-/** Photos are 1600 by 1067. Prices are per person, sharing a room, and include everything in `included`. */
+/** Photos are at least 1600 pixels wide, landscape. Prices are per person, sharing a room, and include everything in `included`. */
 export const trips = [
   { slug: "larch-path", name: "The Larch Path", country: "Austria", days: 5, kmPerDay: 11, climbPerDay: 450, priceGbp: 640, season: "June to October", photo: larchPath, about: "Forest tracks between farm inns. Good for a first trip." },
   { slug: "green-ridge", name: "The Green Ridge", country: "Slovakia", days: 7, kmPerDay: 15, climbPerDay: 800, priceGbp: 890, season: "June to September", photo: greenRidge, about: "A grassy ridge walked end to end, with a hut every night." },

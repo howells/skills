@@ -1,4 +1,5 @@
 {
+  "newProduct": true,
   "request": "Build the article page for Branch Line in src/app.tsx. Branch Line is an online quarterly about small railways, and people come to it to read. The article comes from the CMS as HTML. It and its details are in src/article.ts.",
   "mainContent": "The last train to Harrow Fell",
   "names": [],

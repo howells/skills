@@ -1,5 +1,6 @@
 {
-  "request": "Build the home dashboard for Crumb in src/app.tsx. Crumb is what a wholesale bakery's production manager opens at 4am to see what the day needs. The data is in src/data.ts.",
+  "newProduct": true,
+  "request": "Build the home dashboard for Crumb in src/app.tsx. Crumb is what a wholesale bakery's production manager opens at 4am to see what the day needs. The data, and the names of its four sections, are in src/data.ts.",
   "mainContent": "Harbour Hotel",
   "mustShow": {
     "the late order": "Harbour Hotel",

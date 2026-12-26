@@ -1,7 +1,7 @@
 // Runs one fresh headless Claude session in its own copy of the starter app.
 import { execFile, execFileSync, spawn } from "node:child_process";
 import { createWriteStream } from "node:fs";
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,9 +38,19 @@ const freePort = () => new Promise((resolve, reject) => {
 // Leaves the parent session's own variables out, so each build is a fresh session.
 const environment = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CLAUDECODE$|CLAUDE_)/.test(key)));
 
+// The starter has a style of its own, which a build has to keep. A new product starts without one, so the build has to find it.
+async function removeStyle(directory) {
+  await rm(path.join(directory, "src/components"), { recursive: true });
+  await writeFile(path.join(directory, "src/index.css"), '@import "tailwindcss";\n');
+  const notes = path.join(directory, "CLAUDE.md");
+  await writeFile(notes, (await readFile(notes, "utf8")).replace(" Tokens are in `src/index.css`, shared components in `src/components`.", " It is a new product with no design yet."));
+  execFileSync("pnpm", ["remove", "--ignore-workspace", "@fontsource-variable/figtree"], { cwd: directory, stdio: "ignore" });
+}
+
 // A copy of the starter with the given files over its src, committed, and the pinned skill if there is one.
-export async function prepare(directory, source, skill) {
+export async function prepare(directory, source, skill, { newProduct = false } = {}) {
   await cp(path.join(here, "starter"), directory, { recursive: true, filter: (file) => !/\/(node_modules|dist)$/.test(file) });
+  if (newProduct) await removeStyle(directory);
   await cp(source, path.join(directory, "src"), { recursive: true });
   const config = path.join(directory, "vite.config.ts");
   await writeFile(config, (await readFile(config, "utf8")).replace("port: 5173", `port: ${await freePort()}`));
@@ -62,10 +72,10 @@ export function ask(directory, prompt, model) {
       "-p", prompt,
       "--model", model,
       "--setting-sources", "project",
-      "--strict-mcp-config",
+      "--strict-mcp-config", "--mcp-config", path.join(here, "galleries.json"),
       "--permission-mode", "acceptEdits",
-      "--allowedTools", "Bash", "Read", "Edit", "Write", "Glob", "Grep",
-      "--disallowedTools", "Skill", "Agent", "Workflow", "Artifact", "WebFetch", "WebSearch", "AskUserQuestion",
+      "--allowedTools", "Bash", "Read", "Edit", "Write", "Glob", "Grep", "WebFetch", "WebSearch", "mcp__mobbin__search_screens", "mcp__mobbin__search_sections",
+      "--disallowedTools", "Skill", "Agent", "Workflow", "Artifact", "AskUserQuestion",
       "--output-format", "stream-json", "--verbose",
     ], { cwd: directory, env: environment, detached: true, stdio: ["ignore", "pipe", "pipe"] });
     const log = createWriteStream(path.join(directory, "transcript.jsonl"));

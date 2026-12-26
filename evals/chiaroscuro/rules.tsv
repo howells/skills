@@ -16,10 +16,14 @@ SKILL	Machine-made tells	Data nobody acts on: KPI tiles, share bars, counts and 
 SKILL	Machine-made tells	Ornamental pills, fake telemetry (ACTIVE, LIVE, SYNCED, VERIFIED on normal or static state	page	partly	yes
 SKILL	Machine-made tells	A fake product preview built from styled divs, a hero built around one oversized metric, e	source	no	yes
 SKILL	Machine-made tells	Hero, features, testimonials, CTA by reflex; everything centred.	judge	no	yes
-SKILL	Machine-made tells	Emphasis everywhere: most things bold, coloured, badged or raised, so nothing leads.	judge	no	yes
+SKILL	Machine-made tells	Emphasis everywhere: most things bold, coloured, badged or raised, so nothing leads. Empha	judge	no	yes
+SKILL	Machine-made tells	Tilted cards, pictures or type.	page	no	yes
 SKILL	Machine-made tells	A sheet over a modal over a scrim.	use	no	yes
 SKILL	Steps	Inspect the product and the task	log	no	yes
-SKILL	Steps	Decide the look	judge	no	yes
+SKILL	Steps	Find the look	judge	no	yes
+SKILL	2. Find the look	Examples. Open real interfaces as images, keep three, and name the one thing borrowed fr	log	no	yes
+SKILL	2. Find the look	The lead. Name the one thing that gets the size: a picture, the material itself, words set	judge	no	yes
+SKILL	2. Find the look	Site, app or reading page. They are designed differently; follow that section of the file.	judge	no	yes
 SKILL	Steps	Build in Tailwind v4	source	no	yes
 SKILL	Steps	Look, then refine	log	no	yes
 SKILL	Steps	Clean up and report	log	no	yes
@@ -34,7 +38,7 @@ color	Ramps	Hold the hue and move lightness. Chroma peaks mid-ramp and falls tow
 color	Ramps	Step the light end more finely, about 0.04-0.05 in lightness per step from 50 to 200.	source	no	no
 color	Ramps	Across hues, match lightness step for step and set chroma as the same proportion of each h	source	no	no
 color	Ramps	Tint neutrals toward the brand hue at chroma 0.005-0.015, warm or cool but never both. Pur	source	no	no
-color	Ramps	Choose the page ground deliberately: pure white for crisp product and form screens, a fain	source	no	yes
+color	Ramps	Choose the page ground deliberately: pure white, black, or one colour used with conviction	source	no	yes
 color	Ramps	Declare a vivid P3 colour after its sRGB value, inside @media (color-gamut: p3).	source	no	no
 color	Ramps	Gradients interpolate in oklab by default; use in oklch when a two-hue gradient greys out	source	no	no
 color	Meaning	One colour, one meaning across the interface. Hues within about 15° read as the same colou	judge	no	yes
@@ -123,6 +127,30 @@ critique	Method	Give findings and judgement. Something visible that breaks a rul
 critique	Method	Report only what's there. A finding cites the screen element, a rendered measurement or fi	judge	partly	yes
 critique	Method	Pick what matters most. Run every lens below silently. Report at most five findings and th	judge	partly	yes
 critique	Method	Suggest one experiment. One change small enough to try in ten minutes that tests the bigge	judge	no	yes
+direction	Examples	Start with what the user names and the other products they have made. Then, for a site, si	log	no	yes
+direction	Examples	Look with your eyes. Open each one as an image at desktop width; a page's text, a descript	log	no	yes
+direction	Examples	Choose for composition, not industry. At least one comes from outside the product's field,	judge	no	yes
+direction	Examples	Beside each one kept, write the one thing to borrow and its measure: "the picture takes th	log	no	yes
+direction	Examples	When nothing can be opened, say so in the report.	log	no	yes
+direction	The lead	One thing leads each view, and it is big: at least half the first screen on a site, the la	judge	no	yes
+direction	The lead	Everything else goes small and quiet: 13 to 16px, one or two weights, hardly any colour. T	judge	no	yes
+direction	The lead	One bold thing per view. A second bold thing makes neither lead, and boldness everywhere i	judge	no	yes
+direction	The lead	Judge a supplied picture before leaning on it: light, sharpness, subject, colour. When the	judge	no	yes
+direction	The lead	Crop so the whole subject is in frame at 390px and at desktop width, then set words where	judge	no	yes
+direction	The lead	Shrink a screenshot to 300px wide. The lead should still be the first thing seen, and nobo	judge	no	yes
+direction	Sites	One big moment, then calm. The first screen is the lead edge to edge with a few words; the	judge	no	yes
+direction	Sites	Compose each section for its content instead of repeating one centred container with a hea	judge	no	yes
+direction	Sites	Sans for most sites. A serif gets one short line in a view, at most.	judge	no	yes
+direction	Sites	Colour comes from the picture or the material. Buttons are black or white unless the brand	judge	no	yes
+direction	Sites	Navigation is small and few: a name, two to four links, one action.	judge	no	yes
+direction	Apps	It is an app, not a web page. It fills the window, panes run to the edges, and lists, tabl	judge	no	yes
+direction	Apps	Text is 13px, with 12px for metadata and 15px for the few titles. Rows are 32 to 40px. Whi	page	no	yes
+direction	Apps	The user's material leads: the timeline, the drawing, the photograph, the table. It gets t	judge	no	yes
+direction	Apps	Draw the thing when the data has a shape. Times belong on a timeline against now, places o	judge	no	yes
+direction	Apps	Detail opens beside the material in a pane, and the material stays in view.	judge	no	yes
+direction	Reading pages	The opening is the moment: the picture edge to edge, or the title set huge. After it, one	judge	no	yes
+direction	Reading pages	Pictures break out of the column at more than one width, so the page has a rhythm to scrol	judge	no	yes
+direction	Reading pages	One reading face, serif or sans, and small sans for everything around it.	judge	no	yes
 forms	Labels and inputs	Labels sit above inputs, in the body face at a legible size, sentence case. Every control	page	partly	yes
 forms	Labels and inputs	One label per field and nothing under it. Add a hint only for a constraint the person can'	page	partly	yes
 forms	Labels and inputs	A placeholder never repeats or replaces the label. Show a format or an example ending in …	page	yes	yes
@@ -225,7 +253,7 @@ layout	App UI	Add navigation only when there is somewhere to go. Keep the curren
 layout	App UI	The main content starts above the fold on a 14-inch laptop (about 1512 by 860 in the brows	page	yes	yes
 layout	App UI	Hide a section that doesn't apply. Show an empty state only where the user can add what's	use	no	yes
 layout	App UI	Give numbers context: what's good, what changed. Colour a change by whether it's good, not	judge	no	yes
-layout	App UI	Body text 14-16px. No display sizes in app chrome.	page	partly	yes
+layout	App UI	Body text 13-14px in a dense tool, 14-16px elsewhere. No display sizes in app chrome.	page	partly	yes
 layout	App UI	Someone should be able to use it for eight hours without fatigue: quiet layer contrast, so	judge	no	yes
 layout	Viewport and stacking	h-dvh and min-h-dvh, never h-screen; w-full, never w-screen (100vw includes the scrollbar)	source	partly	yes
 layout	Viewport and stacking	env(safe-area-inset-) is zero unless the viewport meta includes viewport-fit=cover.	source	no	yes
@@ -235,7 +263,7 @@ marketing	Composition	The page is a narrative. Each section has one purpose and 
 marketing	Composition	Section rhythm matters more than any single section. Alternate weight: dense then spacious	judge	no	yes
 marketing	Composition	Transitions between sections come from pacing, a shift in surface or a change of content,	judge	no	yes
 marketing	Composition	The hero says the value in one sentence, has one dominant action and at most one clearly s	judge	no	yes
-marketing	Composition	Over full-bleed media, anchor the copy low or to a deliberate edge so the image keeps its	judge	no	yes
+marketing	Composition	Over full-bleed media, anchor the copy low or to a deliberate edge, where the picture is a	judge	no	yes
 marketing	Composition	Social proof: real names, photos and companies; specific outcomes ("Cut deploy time from 4	judge	no	yes
 marketing	Composition	Motion may run longer than in product UI, but no scroll-triggered fade-ups, parallax or sc	use	partly	yes
 marketing	Furniture	Gradient blobs, floating shapes, accent badges, background effects filling space.	judge	no	yes

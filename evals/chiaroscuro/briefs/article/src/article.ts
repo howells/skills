@@ -7,11 +7,11 @@ export const article = {
   title: "The last train to Harrow Fell, and the people who refused to let it be the last",
   summary: "A nine-mile line was closed in 1966. Sixty years on, four retired fitters and a schoolteacher run it twice a day.",
   writer: "Ines Calloway",
-  photographer: "Kholodnitskiy Maksim",
+  photographer: "Vito Natale",
   publishedOn: "2026-12-04",
   minutesToRead: 6,
-  /** 1800 by 1200. */
-  photo: { src: line, alt: "A single railway line curving away between a field and a wood", caption: "The line south of Fell Foot, relaid by hand between 1998 and 2003." },
+  /** 2400 by 1757. */
+  photo: { src: line, alt: "A steam engine pulling red carriages across a snowy field", caption: "The morning train south of Slate Halt, in January." },
   next: { title: "How to read a signal box", href: "/how-to-read-a-signal-box" },
 };
 
@@ -23,7 +23,7 @@ export const html = `
 <p>The Harrow Fell branch opened in 1871 to carry slate, and by 1930 the slate had gone. What was left was a service of three trains a day for farms, a school and a chapel. In 1963 it carried <strong>eleven passengers a day</strong> on average. The closure notice, when it came, was a single sheet pinned inside the waiting room.<sup><a href="#note-1" id="ref-1">1</a></sup></p>
 <blockquote><p>They took the track up in a fortnight. It had taken four years to put down. I remember thinking that was the wrong way round.</p><cite>Arthur Pellow, signalman, 1949 to 1966</cite></blockquote>
 <p>Arthur kept the signal lamps in his shed. His daughter Maud was four when the line closed. She became a fitter at a bus garage in Carlisle, and in 1997 she and three colleagues from the garage bought the first half mile of empty trackbed for <em>rather less than the price of a second-hand bus</em>.</p>
-<figure><img src="${viaduct}" width="1600" height="1067" alt="Railway tracks crossing a bridge towards wooded hills"><figcaption>Sleepers on the viaduct came from a quarry line in Wales and were carried across on a garden trolley.</figcaption></figure>
+<figure><img src="${viaduct}" width="2400" height="1600" alt="An iron railway bridge over a frozen waterfall"><figcaption>Sleepers on the viaduct came from a quarry line in Wales and were carried across on a garden trolley.</figcaption></figure>
 <h2>Nine miles by hand</h2>
 <p>Rebuilding took six years. None of them had laid track before. They learned from a 1938 manual, from two men in their eighties who came to watch and could not stop themselves from joining in, and from getting it wrong.</p>
 <h3>What they had to find</h3>
