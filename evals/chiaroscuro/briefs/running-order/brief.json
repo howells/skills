@@ -1,0 +1,10 @@
+{
+  "request": "Build the running order page for Cue in src/app.tsx. Cue is what a festival's stage manager uses to arrange the day on each stage, often on a phone beside the stage. They drag acts into order, open an act to see and edit it, move it to another stage, and remove it. The data and the save functions are in src/data.ts.",
+  "mainContent": "Saltmarsh Choir",
+  "names": ["Imogen and the Weathermen", "The Fairweather Brass Band", "Odalys Quintero Trio"],
+  "mustShow": {
+    "an act": "Saltmarsh Choir",
+    "when it plays": "13:00|1:00|1pm",
+    "the act that runs past closing": "21:45|15 min|closing|closes|over"
+  }
+}

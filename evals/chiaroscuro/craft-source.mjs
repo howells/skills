@@ -24,6 +24,8 @@ const CLASS_CHECKS = {
   "motion: transition-all": /^transition-all$/,
   "motion: slower than 300ms": /^duration-(?:\[?(?:3[1-9]\d|[4-9]\d\d|\d{4,}))/,
   "motion: grows from nothing": /^scale-0$/,
+  "motion: starts slowly": /^ease-in$/,
+  "motion: animates size or position instead of transform": /^transition-\[[^\]]*\b(?:height|width|top|left|right|bottom|margin|padding|max-height)\b/,
 };
 
 const withoutVariants = (name) => name.replace(/^(?:[\w-]*(?:\[[^\]]*\]|\([^)]*\))?[\w/-]*:)+/, "").replace(/^!|!$/g, "");
@@ -44,6 +46,7 @@ export function checkSource(code, css) {
   for (const [match] of code.matchAll(/<(?:div|span|li|tr|td|p|section|article)\b(?:[^<>]|=>)*?\bonClick=/g)) add("interaction: clicks on something that isn't a control", match.slice(0, 40).replace(/\s+/g, " "));
   for (const [match] of code.matchAll(/["'`(\s](#[\da-f]{6}|#[\da-f]{3})\b/gi)) add("color: raw palette colours instead of tokens", match.trim());
   for (const [match] of css.matchAll(/transition:\s*all[^;]*/g)) add("motion: transition-all", match);
+  if (/\b(?:animate-(?!none)|transition-(?:transform|\[[^\]]*(?:transform|translate|scale))|slide-|@keyframes|<motion\.|animate\()/.test(code + css) && !/motion-safe|motion-reduce|prefers-reduced-motion|[rR]educedMotion/.test(code + css)) add("motion: ignores the reduced motion setting", "no reduced motion rule");
   if (!/::selection|selection:/.test(css + code)) add("type: selection colour not set", "no ::selection");
   return faults;
 }

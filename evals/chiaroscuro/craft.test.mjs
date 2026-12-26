@@ -21,6 +21,11 @@ const FAULTY = `<style>:root{--color-brand:#05505c}body{margin:16px;font:400 16p
   <svg width="24" height="24" viewBox="0 0 24 24" stroke="black" stroke-width="1"><path d="M0 0h9"/></svg><svg width="24" height="24" viewBox="0 0 24 24" stroke="black" stroke-width="3"><path d="M0 0h9"/></svg>
   <div style="border:1px solid #000;border-radius:8px"><table><thead><tr><th>Item<th>Weight</thead><tbody><tr><td>Rye<td>12 kg<tr><td>Oats<td>9 kg</tbody></table></div>
   <ul><li>One</ul>
+  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'/%3E" style="width:300px;height:100px">
+  <section style="opacity:0">Waiting to fade in</section>
+  <p style="font-size:15px;line-height:1.3;width:500px">${"Ordinary words that carry on for a good while. ".repeat(8)}</p>
+  ${["red", "green", "blue", "black"].map((color) => `<a href="/" style="background:${color};color:#fff;padding:8px 12px">Go</a>`).join("")}
+  <div style="height:2500px"></div><img alt="" width="300" height="200" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'/%3E">
   <form novalidate onsubmit="event.preventDefault()"><label>Email <input name="email" placeholder="Email"></label><input type="password" name="password"><button>Send</button></form></main>`;
 
 let browser;
@@ -38,8 +43,11 @@ describe("craft", { concurrency: true }, () => {
   test("a clean page has no faults", async () => assert.deepEqual(await checkPage(browser, `${url}/clean`), {}));
 
   test("each planted fault is found", async () => {
-    assert.deepEqual(Object.keys(await checkPage(browser, `${url}/faulty`)).sort(), [
+    assert.deepEqual(Object.keys(await checkPage(browser, `${url}/faulty`, { colorSchemes: ["light", "dark"] })).sort(), [
       "color: action colour on something static", "color: contrast below the minimum", "color: gradients and glows",
+      "color: browser bar doesn't follow the theme", "color: contrast below the minimum in dark mode", "color: no dark mode", "color: scrollbars and controls stay light in dark mode",
+      "components: photo stretched", "components: photo with no set size, so the page jumps", "components: photo without a description", "components: photos far down load straight away",
+      "marketing: hidden until you scroll", "marketing: too many kinds of button", "type: long text set too tight", "type: long text too small",
       "components: button label wraps", "components: icons drawn at different weights", "components: numbers not right-aligned",
       "components: table inside a card", "components: too many control heights", "components: too many corner sizes",
       "forms: browser can't fill it in", "forms: email gets spellchecked or capitalised", "forms: empty form shows no error", "forms: field without a label",
@@ -53,7 +61,7 @@ describe("craft", { concurrency: true }, () => {
 
   test("clean classes pass and faulty ones don't", () => {
     assert.deepEqual(checkSource(`<button className="size-4 ps-2 sm:gap-3 bg-brand duration-200 z-10 text-start" onClick={go}>`, "::selection{color:inherit}"), {});
-    const faulty = `<div className="p-[13px] sm:text-[15px] bg-gradient-to-r leading-tight space-y-2 z-[99] hover:ml-2 h-screen order-2 bg-red-50 transition-all duration-500 data-closed:scale-0 h-4 w-4" onClick={() => go()}>`;
-    assert.equal(Object.keys(checkSource(faulty, "")).length, 16);
+    const faulty = `<div className="p-[13px] sm:text-[15px] bg-gradient-to-r leading-tight space-y-2 z-[99] hover:ml-2 h-screen order-2 bg-red-50 transition-all duration-500 data-closed:scale-0 h-4 w-4 ease-in transition-[height] animate-spin" onClick={() => go()}>`;
+    assert.equal(Object.keys(checkSource(faulty, "")).length, 19);
   });
 });

@@ -3,8 +3,11 @@ import { randomInt } from "node:crypto";
 import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { DESKTOP, PHONE } from "./viewports.mjs";
+import { views } from "./viewports.mjs";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
 
 const image = async (runDirectory, id, name) => `data:image/png;base64,${(await readFile(path.join(runDirectory, id, `${name}.png`))).toString("base64")}`;
 
@@ -27,7 +30,8 @@ export async function pairRun(runDirectory, run) {
   try {
     for (const [name, pair] of pairs) {
       pair.sort((a) => (a.skill === key[name].A ? -1 : 1));
-      for (const [size, { width }] of Object.entries({ desktop: DESKTOP, phone: PHONE })) {
+      const brief = JSON.parse(await readFile(path.join(here, "briefs", pair[0].brief, "brief.json"), "utf8"));
+      for (const { name: size, viewport: { width } } of views(brief)) {
         const [a, b] = await Promise.all(pair.map(({ id }) => image(runDirectory, id, size)));
         const page = await browser.newPage({ viewport: { width: width * 2 + 120, height: 900 } });
         await page.setContent(`<style>body{margin:0;padding:40px;background:#777;display:flex;gap:40px;align-items:flex-start;font:600 32px system-ui;color:#fff}figure{margin:0}figcaption{margin-bottom:16px}img{display:block;width:${width}px}</style>

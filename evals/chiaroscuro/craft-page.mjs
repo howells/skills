@@ -55,14 +55,14 @@ function look() {
     const style = getComputedStyle(el);
     const radius = parseFloat(style.borderTopLeftRadius);
     const box = el.getBoundingClientRect();
-    const drawn = style.boxShadow !== "none" || parseFloat(style.borderTopWidth) > 0 || !/, 0\)$|\/ 0\)$|transparent/.test(style.backgroundColor);
+    const drawn = style.boxShadow !== "none" || parseFloat(style.borderTopWidth) > 0 || !/^rgba\(.*, 0\)$|\/ 0\)$|transparent/.test(style.backgroundColor);
     if (drawn && radius > 0 && radius < Math.min(box.width, box.height) / 2 - 1) radii.add(radius);
   }
   if (radii.size > 3) add("components: too many corner sizes", [...radii].sort((a, b) => a - b).join(", "));
 
   const controls = elements.filter((el) => el.matches("button, select, input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=hidden])") && !el.closest("header nav"));
   const heights = new Set(controls.map((el) => ({ el, style: getComputedStyle(el), height: Math.round(el.getBoundingClientRect().height) }))
-    .filter(({ style, height }) => height <= 60 && (style.boxShadow !== "none" || parseFloat(style.borderTopWidth) > 0 || !/, 0\)$|\/ 0\)$|transparent/.test(style.backgroundColor)))
+    .filter(({ style, height }) => height <= 60 && (style.boxShadow !== "none" || parseFloat(style.borderTopWidth) > 0 || !/^rgba\(.*, 0\)$|\/ 0\)$|transparent/.test(style.backgroundColor)))
     .map(({ height }) => height));
   if (heights.size > 2) add("components: too many control heights", [...heights].sort((a, b) => a - b).join(", "));
 
@@ -84,7 +84,7 @@ function look() {
     }
     for (let box = table.parentElement; box && box !== document.body; box = box.parentElement) {
       const style = getComputedStyle(box);
-      if (parseFloat(style.borderTopLeftRadius) > 0 && (style.boxShadow !== "none" || parseFloat(style.borderTopWidth) > 0 || !/, 0\)$|\/ 0\)$|transparent/.test(style.backgroundColor))) { add("components: table inside a card", name(table)); break; }
+      if (parseFloat(style.borderTopLeftRadius) > 0 && (style.boxShadow !== "none" || parseFloat(style.borderTopWidth) > 0 || !/^rgba\(.*, 0\)$|\/ 0\)$|transparent/.test(style.backgroundColor))) { add("components: table inside a card", name(table)); break; }
     }
   }
 
@@ -99,6 +99,26 @@ function look() {
     if (/password|e-?mail|^name|full name|your name|postcode|address/.test(about) && !field.autocomplete && !["checkbox", "radio"].includes(field.type)) add("forms: browser can't fill it in", label || field.name);
     if (field.type === "password" && !elements.some((el) => el.matches("button, input[type=checkbox]") && /show|hide|reveal/i.test(`${el.getAttribute("aria-label")} ${el.innerText} ${[...(el.labels ?? [])].map((l) => l.innerText)}`))) add("forms: no way to see the password", label || field.name);
     if (["text", "email", "search", "tel", "password"].includes(field.type) && !field.enterKeyHint) add("forms: no name for the phone's action key", label || field.name);
+  }
+
+  for (const photo of elements.filter((el) => el.matches("img") && el.getBoundingClientRect().width > 80)) {
+    const box = photo.getBoundingClientRect();
+    if (!photo.hasAttribute("alt")) add("components: photo without a description", photo.src.slice(-40));
+    if (!(photo.getAttribute("width") && photo.getAttribute("height")) && getComputedStyle(photo).aspectRatio === "auto" && !["absolute", "fixed"].includes(getComputedStyle(photo).position)) add("components: photo with no set size, so the page jumps", photo.src.slice(-40));
+    if (box.top > innerHeight * 2 && photo.loading !== "lazy") add("components: photos far down load straight away", photo.src.slice(-40));
+    if (getComputedStyle(photo).objectFit === "fill" && photo.naturalWidth && Math.abs(box.width / box.height - photo.naturalWidth / photo.naturalHeight) > 0.05) add("components: photo stretched", photo.src.slice(-40));
+  }
+  for (const el of document.querySelectorAll("section, section > *, main > *")) if (getComputedStyle(el).opacity === "0" && el.innerText?.trim()) add("marketing: hidden until you scroll", el.innerText.slice(0, 40));
+
+  const buttonLooks = new Set(elements.filter((el) => el.matches("button, a[href]") && ownText(el)).map((el) => getComputedStyle(el))
+    .filter((style) => parseFloat(style.paddingLeft) >= 8 && (style.boxShadow !== "none" || parseFloat(style.borderTopWidth) > 0 || !/^rgba\(.*, 0\)$|\/ 0\)$|transparent/.test(style.backgroundColor)))
+    .map((style) => [style.backgroundColor, style.color, style.boxShadow, style.borderTopWidth].join()));
+  if (buttonLooks.size > 3) add("marketing: too many kinds of button", `${buttonLooks.size} looks`);
+
+  for (const text of elements.filter((el) => el.matches("article p, main p") && el.innerText.length > 250)) {
+    const style = getComputedStyle(text);
+    if (parseFloat(style.lineHeight) / parseFloat(style.fontSize) < 1.55) add("type: long text set too tight", text.innerText.slice(0, 40));
+    if (parseFloat(style.fontSize) < 16) add("type: long text too small", text.innerText.slice(0, 40));
   }
 
   for (const list of elements.filter((el) => el.matches("ul, ol"))) if (getComputedStyle(list).listStyleType === "none" && list.getAttribute("role") !== "list") add("tailwind: list loses its meaning in Safari", name(list).slice(0, 30));
@@ -213,8 +233,36 @@ async function openDialogs(page, url) {
   return faults;
 }
 
-export async function checkPage(browser, url) {
+// The page in a dark system setting: is it really dark, and does it still read?
+async function checkDark(browser, url) {
   const faults = {};
+  await Promise.all([DESKTOP, PHONE].map(async (viewport) => {
+    const context = await browser.newContext({ viewport, colorScheme: "dark" });
+    try {
+      const page = await context.newPage();
+      await page.goto(url, { waitUntil: "networkidle" });
+      merge(faults, await page.evaluate(() => {
+        const found = {};
+        const canvas = document.createElement("canvas").getContext("2d");
+        canvas.fillStyle = getComputedStyle(document.body).backgroundColor;
+        canvas.fillRect(0, 0, 1, 1);
+        if (canvas.getImageData(0, 0, 1, 1).data[1] > 90) found["color: no dark mode"] = ["body"];
+        if (!getComputedStyle(document.documentElement).colorScheme.includes("dark")) found["color: scrollbars and controls stay light in dark mode"] = ["html"];
+        if (document.querySelectorAll("meta[name=theme-color]").length < 2) found["color: browser bar doesn't follow the theme"] = ["meta"];
+        return found;
+      }));
+      const { violations } = await new AxeBuilder({ page }).options({ runOnly: { type: "rule", values: ["color-contrast"] } }).analyze();
+      for (const { nodes } of violations) merge(faults, { "color: contrast below the minimum in dark mode": nodes.map(({ html }) => html.slice(0, 120)) });
+    } finally {
+      await context.close();
+    }
+  }));
+  return faults;
+}
+
+export async function checkPage(browser, url, { colorSchemes = ["light"] } = {}) {
+  const faults = {};
+  if (colorSchemes.includes("dark")) merge(faults, await checkDark(browser, url));
   const axe = { runOnly: { type: "rule", values: Object.keys(AXE) } };
   await Promise.all([["desktop", DESKTOP], ["phone", PHONE]].map(async ([kind, viewport]) => {
     const context = await browser.newContext({ viewport, ...(kind === "phone" && { isMobile: true, hasTouch: true }) });

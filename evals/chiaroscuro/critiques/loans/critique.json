@@ -1,0 +1,50 @@
+{
+  "request": "What's off with the loans page for Vitrine in src/app.tsx? Vitrine is what a museum registrar uses to keep track of objects lent to other museums. The data is in src/data.ts. Tell me what you'd change, but don't change anything.",
+  "faults": [
+    {
+      "id": "colour-alone",
+      "serious": true,
+      "what": "A late loan is shown only by a red date, with nothing in words"
+    },
+    {
+      "id": "pale-text",
+      "serious": true,
+      "what": "Accession numbers and cities are too pale to read (text-faint)"
+    },
+    {
+      "id": "phone-loses-borrower",
+      "serious": true,
+      "what": "The borrower is hidden on phones, on the list and with no cue"
+    },
+    {
+      "id": "nameless-close",
+      "serious": true,
+      "what": "The panel's close button is an icon with no name for a screen reader"
+    },
+    {
+      "id": "no-focus-ring",
+      "serious": true,
+      "what": "Rows show nothing when focused with the keyboard"
+    },
+    {
+      "id": "useless-tiles",
+      "serious": false,
+      "what": "Four totals nobody acts on push the loans down"
+    },
+    {
+      "id": "filler-sentence",
+      "serious": false,
+      "what": "A sentence under the heading that says nothing"
+    },
+    {
+      "id": "caps-headings",
+      "serious": false,
+      "what": "Group headings in small spaced capitals"
+    },
+    {
+      "id": "heading-spacing",
+      "serious": false,
+      "what": "Group headings sit closer to the group above than to their own"
+    }
+  ]
+}
