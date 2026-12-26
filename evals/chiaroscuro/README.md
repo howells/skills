@@ -24,6 +24,8 @@ Each build is a fresh headless Claude session that sees only the pinned skill: n
 - `ratings.json`: the love, fine or hate given to each page in `view.mjs`. A win over the other version only means less bad, so rate the pages too.
 - `summary.json`: the counts for each build. Full lists, such as every supporting line, are in `<build>/measurements.json`.
 
+Builds run with nobody to answer, so the skill chooses between its three openings itself. To choose yourself, stop it there with `--add "Stop at the three openings."`.
+
 One run per version is a hint, not a result: the same skill gives different screens each time.
 
 To add a brief, make `briefs/<name>/` with the files that go into the starter's `src/` and a `brief.json`: the request, a piece of text that belongs to the main content, long names in the data that shouldn't count as writing, and `mustShow`, the things a person would get stuck without. Add `"colorSchemes": ["light", "dark"]` when the screen has both, and `"newProduct": true` when the build has to find the look: it starts with no colours, fonts or components, where the others inherit the starter's and are asked to keep them. Never mention the skill's rules in the request.
