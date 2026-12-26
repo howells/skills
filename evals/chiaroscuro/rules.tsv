@@ -21,7 +21,7 @@ SKILL	Machine-made tells	Tilted cards, pictures or type.	page	no	yes
 SKILL	Machine-made tells	A sheet over a modal over a scrim.	use	no	yes
 SKILL	Steps	Inspect the product and the task	log	no	yes
 SKILL	Steps	Find the look	judge	no	yes
-SKILL	2. Find the look	Examples. Open real interfaces as images, keep three, and name the one thing borrowed fr	log	no	yes
+SKILL	2. Find the look	Examples. Open real interfaces as images, keep three, and name the one thing borrowed from	judge	no	yes
 SKILL	2. Find the look	The lead. Name the one thing that gets the size: a picture, the material itself, words set	judge	no	yes
 SKILL	2. Find the look	Site, app or reading page. They are designed differently; follow that section of the file.	judge	no	yes
 SKILL	Steps	Build in Tailwind v4	source	no	yes
