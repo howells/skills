@@ -3,6 +3,10 @@
     "mobbin": {
       "type": "http",
       "url": "https://api.mobbin.com/mcp"
+    },
+    "siteinspire": {
+      "type": "http",
+      "url": "https://siteinspire.com/mcp"
     }
   }
 }

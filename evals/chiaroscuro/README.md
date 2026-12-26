@@ -16,7 +16,7 @@ node rules.mjs                                    # how much of the skill is tes
 node --test                                       # check the scripts and the rule list
 ```
 
-Each build is a fresh headless Claude session that sees only the pinned skill: no global instructions or other skills, including the ones built into Claude Code. It can use the web and, when this machine is signed in to it, Mobbin, so it can look at real designs. It uses your Claude plan. Results go to `/Volumes/Scratch/tmp/skills-eval/<time>/`, never into the repo:
+Each build is a fresh headless Claude session that sees only the pinned skill: no global instructions or other skills, including the ones built into Claude Code. It can use the web and, when Claude Code on this machine is signed in to them, siteinspire and Mobbin, so it can look at real designs. It uses your Claude plan. Results go to `/Volumes/Scratch/tmp/skills-eval/<time>/`, never into the repo:
 
 - `<brief>-<run>-desktop.png` and `<brief>-<run>-phone.png`: the two versions side by side in random order. Pick before opening anything else.
 - `key.json`: which side was which. A brief with dark mode also gets `-desktop-dark.png` and `-phone-dark.png`.

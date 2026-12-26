@@ -74,7 +74,7 @@ export function ask(directory, prompt, model) {
       "--setting-sources", "project",
       "--strict-mcp-config", "--mcp-config", path.join(here, "galleries.json"),
       "--permission-mode", "acceptEdits",
-      "--allowedTools", "Bash", "Read", "Edit", "Write", "Glob", "Grep", "WebFetch", "WebSearch", "mcp__mobbin__search_screens", "mcp__mobbin__search_sections",
+      "--allowedTools", "Bash", "Read", "Edit", "Write", "Glob", "Grep", "WebFetch", "WebSearch", "mcp__mobbin__search_screens", "mcp__mobbin__search_sections", "mcp__siteinspire",
       "--disallowedTools", "Skill", "Agent", "Workflow", "Artifact", "AskUserQuestion",
       "--output-format", "stream-json", "--verbose",
     ], { cwd: directory, env: environment, detached: true, stdio: ["ignore", "pipe", "pipe"] });
