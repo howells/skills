@@ -13,6 +13,12 @@
 - `npm pack --dry-run`, then import and build it from the intended consumer.
 - No imports left from the original app (`@/lib/*`).
 
+## Check a small consumer
+
+When a package includes a heavy optional feature, build a tiny consumer of one lightweight public export. Assert the result so the optimiser keeps the call. Check that the optional code and data stay out of the initial bundle or startup trace. A new re-export can still load the same dependencies.
+
+Exercise the optional feature separately. Check that it still works, including any required styles or registration. Trace unexpected work to the import that caused it. Only declare a whole package free of side effects if every module qualifies.
+
 ## Common failures
 
 - CSS variables or global styles left behind in the app.

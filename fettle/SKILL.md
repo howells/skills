@@ -13,6 +13,7 @@ A demanding review of structure. The question is not "could this be a bit cleane
 - `fettle`: uncommitted changes, else the branch against the default branch. Trace callers and affected paths beyond the changed lines. No changes: say so; don't fall back to the whole repo.
 - `fettle whole codebase`: every authored source root, skipping dependencies, generated and vendored code. Look first where git churn is highest.
 - `in <path>` narrows either. A named focus (`security`, `performance`, `state machines`) limits the report to that concern within the scope; anything Critical or High outside it still gets one line. `with scores` adds a scorecard: read [references/scorecard.md](references/scorecard.md) before scoring.
+- For a performance focus, e.g. `fettle whole codebase performance`, read [references/performance.md](references/performance.md). In other reviews use it only to investigate a specific performance concern.
 - Report first, then fix what the user picks (see Fix).
 
 ## What to push for
@@ -76,6 +77,7 @@ Per cluster:
 
 - Where the fix rewrites branching or state and nothing tests that path, first write a characterisation test with the repo's existing runner, and keep it. No runner: exercise the path before and after instead. Moves, deletions and type-only changes need neither.
 - Make the change, run the smallest check that exercises the changed path, and fix what it breaks.
+- For a performance fix, repeat the original measurement and the behaviour check. Report any trade-off, including a slower cold start.
 - A cluster that can't be done without changing behaviour or a contract: revert it, skip it, carry on.
 - Tree clean when the review started: commit each cluster on its own. Otherwise leave the fixes uncommitted.
 
