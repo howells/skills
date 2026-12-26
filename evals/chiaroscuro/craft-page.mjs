@@ -47,7 +47,7 @@ function look() {
     if (/blur\((?:2[5-9]|[3-9]\d|\d{3})/.test(style.filter)) add("color: gradients and glows", name(el));
   }
   for (const el of elements.filter((node) => node.matches("button, [role=button], [role=tab]") && (node.innerText ?? "").trim().split(/\s+/).length <= 4)) {
-    if (!el.querySelector("p, div, br, svg") && lines(el) > 1) add("components: button label wraps", name(el));
+    if (el.children.length < 2 && !el.querySelector("p, div, br, svg") && lines(el) > 1) add("components: button label wraps", name(el));
   }
 
   const radii = new Set();
@@ -105,7 +105,7 @@ function look() {
     const box = photo.getBoundingClientRect();
     if (!photo.hasAttribute("alt")) add("components: photo without a description", photo.src.slice(-40));
     if (!(photo.getAttribute("width") && photo.getAttribute("height")) && getComputedStyle(photo).aspectRatio === "auto" && !["absolute", "fixed"].includes(getComputedStyle(photo).position)) add("components: photo with no set size, so the page jumps", photo.src.slice(-40));
-    if (box.top > innerHeight * 2 && photo.loading !== "lazy") add("components: photos far down load straight away", photo.src.slice(-40));
+    if (box.top > innerHeight * 2 && !photo.src.startsWith("data:") && photo.loading !== "lazy") add("components: photos far down load straight away", photo.src.slice(-40));
     if (getComputedStyle(photo).objectFit === "fill" && photo.naturalWidth && Math.abs(box.width / box.height - photo.naturalWidth / photo.naturalHeight) > 0.05) add("components: photo stretched", photo.src.slice(-40));
   }
   for (const el of document.querySelectorAll("section, section > *, main > *")) if (getComputedStyle(el).opacity === "0" && el.innerText?.trim()) add("marketing: hidden until you scroll", el.innerText.slice(0, 40));
@@ -144,6 +144,8 @@ const merge = (into, faults) => { for (const [check, what] of Object.entries(fau
 async function tabThrough(page) {
   const faults = {};
   const add = (check, what) => (faults[check] ??= []).push(what);
+  // Smooth scrolling would still be on its way when we look.
+  await page.addStyleTag({ content: "html { scroll-behavior: auto !important }" });
   await page.evaluate(() => { document.activeElement?.blur(); scrollTo(0, 0); });
   const visited = new Set();
   for (let step = 0; step < 40; step += 1) {

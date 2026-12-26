@@ -25,7 +25,7 @@ const FAULTY = `<style>:root{--color-brand:#05505c}body{margin:16px;font:400 16p
   <section style="opacity:0">Waiting to fade in</section>
   <p style="font-size:15px;line-height:1.3;width:500px">${"Ordinary words that carry on for a good while. ".repeat(8)}</p>
   ${["red", "green", "blue", "black"].map((color) => `<a href="/" style="background:${color};color:#fff;padding:8px 12px">Go</a>`).join("")}
-  <div style="height:2500px"></div><img alt="" width="300" height="200" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'/%3E">
+  <div style="height:2500px"></div><img alt="" width="300" height="200" src="/photo.svg">
   <form novalidate onsubmit="event.preventDefault()"><label>Email <input name="email" placeholder="Email"></label><input type="password" name="password"><button>Send</button></form></main>`;
 
 let browser;
@@ -33,7 +33,7 @@ let server;
 let url;
 before(async () => {
   browser = await chromium.launch();
-  server = createServer((request, response) => response.setHeader("content-type", "text/html").end(`<!doctype html><html lang="en"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width"><title>Test</title>${request.url === "/faulty" ? FAULTY : CLEAN}`));
+  server = createServer((request, response) => request.url === "/photo.svg" ? response.setHeader("content-type", "image/svg+xml").end(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"/>`) : response.setHeader("content-type", "text/html").end(`<!doctype html><html lang="en"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width"><title>Test</title>${request.url === "/faulty" ? FAULTY : CLEAN}`));
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   url = `http://127.0.0.1:${server.address().port}`;
 });

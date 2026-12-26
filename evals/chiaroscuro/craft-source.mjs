@@ -19,7 +19,7 @@ const CLASS_CHECKS = {
   "layout: one-off z-index": /^z-\[/,
   "layout: left and right that won't mirror": /^-?(?:ml|mr|pl|pr|left|right|border-l|border-r|rounded-l|rounded-r|rounded-tl|rounded-tr|rounded-bl|rounded-br|scroll-ml|scroll-mr)-|^text-(?:left|right)$/,
   "layout: screen units": /^(?:min-|max-)?(?:h|w)-screen$/,
-  "layout: visual order differs from the page order": /^(?:flex-(?:row|col)-reverse|-?order-)/,
+  "layout: visual order differs from the page order": /^(?:flex-(?:row|col)-reverse|-?order-(?:\d|first|last|\[))/,
   "color: raw palette colours instead of tokens": new RegExp(`^(?:bg|text|border|ring|inset-ring|outline|fill|stroke|divide|from|to|via|shadow|accent)-(?:${PALETTE}-\\d+|\\[(?:#|rgb|hsl|oklch))`),
   "motion: transition-all": /^transition-all$/,
   "motion: slower than 300ms": /^duration-(?:\[?(?:3[1-9]\d|[4-9]\d\d|\d{4,}))/,
