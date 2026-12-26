@@ -56,8 +56,9 @@ For anything new, or anything that should stop looking generic, read [references
 - **Examples.** Open real interfaces as images, keep three, and name the one thing borrowed from each. A look made up from memory comes out as the average of everything.
 - **The lead.** Name the one thing that gets the size: a picture, the material itself, words set huge, or something drawn from the real data. If nothing supplied is strong enough, find or make it. Everything else goes small and quiet.
 - **Site, app or reading page.** They are designed differently; follow that section of the file.
+- **Three openings.** Build three first screens, each led by a different kind of thing, and compare them as images before choosing one.
 
-This step is done when the three examples are on screen beside a sentence saying what leads and how big it is. When a product is keeping its look, stay inside it and choose only the lead.
+This step is done when one opening has won beside the three examples and the other two are deleted. When a product is keeping its look, stay inside it and choose only the lead.
 
 Settle the shape before the styling. A focused, single-purpose experience, such as a picker, a checkout or a viewer, puts its subject on screen with no header, navigation or title by default. A persistent shell earns its place only when people move between places or work across panes.
 

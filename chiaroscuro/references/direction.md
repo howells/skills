@@ -2,11 +2,13 @@
 
 How to find a look worth building. For a new product, a page with no settled look, or an interface that should stop looking generic. A product keeping its look skips the examples and still needs a lead.
 
-Contents: examples · the lead · sites · apps · reading pages · boring.
+Contents: examples · the lead · three openings · sites · apps · reading pages · boring.
 
 ## Examples
 
-- Start with what the user names and the other products they have made. Then, for a site, [siteinspire](https://www.siteinspire.com/websites): `search_sites` when its MCP server is connected, otherwise its category pages in a browser (`/websites/category/photography`, `/typographic`, `/e-commerce`). For an app, Mobbin's `search_screens` when connected, otherwise the product shots on the sites of the best-made tools in any field.
+- Start with what the user names and the other products they have made.
+- For a site, siteinspire comes first and Mobbin second. Its search finds sites by how they look and needs no sign-in: open `https://www.siteinspire.com/search?query=huge+mountain+photograph` in a browser and screenshot the results. Search for the look ("one huge word", "map as background"), not only the industry, then open the best results themselves.
+- For an app, use Mobbin's `search_screens` when connected, otherwise the product shots on the sites of the best-made tools in any field.
 - Look with your eyes. Open each one as an image at desktop width; a page's text, a description or a memory of it says nothing about how it looks. Skim about ten, keep three.
 - Choose for composition, not industry. At least one comes from outside the product's field, and none could be swapped for a template.
 - Beside each one kept, write the one thing to borrow and its measure: "the picture takes the whole first screen and the name sits at 14px in the corner", "rows are 32px with 13px text and no fills". Borrow structure, scale and restraint, never artwork, words or a brand.
@@ -20,6 +22,17 @@ Contents: examples · the lead · sites · apps · reading pages · boring.
 - Judge a supplied picture before leaning on it: light, sharpness, subject, colour. When the pictures are weak or missing, get a better one in this order: crop or regrade what's there; find one with an open licence (museum collections such as the Met and the Rijksmuseum, Unsplash); make one with an image tool, or draw it from the data. Compare several at full size, and record the source and licence in the report.
 - Crop so the whole subject is in frame at 390px and at desktop width, then set words where the picture is already quiet: sky, shadow, a plain wall. When there is no quiet place, put the words beside or below the picture.
 - Shrink a screenshot to 300px wide. The lead should still be the first thing seen, and nobody could mistake the page for another company's.
+
+## Three openings
+
+The first idea is the one anybody would have had. For a new page or a new look, build three first screens before building any page.
+
+- Each is led by a different kind of thing: one by a picture, one by words set huge, one by something drawn from the data or the material itself. Three layouts of the same picture are one opening.
+- They also differ in where the words sit, the ground and the shape of the page. Each takes its composition from a different example.
+- Each is real code with the real content, at desktop width and 390px, and only the first screen.
+- Put the three screenshots beside the examples and choose the one you would open. The one closest to what you would have made without looking loses a tie. Being safe is not a reason to win.
+- Delete the other two, then build the page from the winner. The report gives each loser one line.
+- When the user wants to choose, stop at the three, show them full size and wait.
 
 ## Sites
 
