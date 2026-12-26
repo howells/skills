@@ -1,6 +1,7 @@
 // Builds each brief with one or two versions of the chiaroscuro skill and measures the results. Two versions are paired up blind.
 // A version is a git ref, or "none" to build without the skill.
-// Usage: node run.mjs <version> [<version>] [--briefs settings,signup] [--runs 2] [--reuse <run directory>] [--model opus] [--out <directory>]
+// --add puts a sentence after every request.
+// Usage: node run.mjs <version> [<version>] [--briefs settings,signup] [--add "Stop at the three openings."] [--runs 2] [--reuse <run directory>] [--model opus] [--out <directory>]
 import { randomInt, randomBytes } from "node:crypto";
 import { cp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -15,6 +16,7 @@ const CONCURRENCY = 3;
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
+    add: { type: "string" },
     briefs: { type: "string" },
     model: { type: "string", default: "opus" },
     reuse: { type: "string" },
@@ -22,7 +24,7 @@ const { values, positionals } = parseArgs({
     out: { type: "string", default: "/Volumes/Scratch/tmp/skills-eval" },
   },
 });
-if (positionals.length !== 1 && positionals.length !== 2) throw new Error("Usage: node run.mjs <version> [<version>] [--briefs a,b] [--runs 2] [--reuse <run directory>] [--model opus] [--out <directory>]");
+if (positionals.length !== 1 && positionals.length !== 2) throw new Error("Usage: node run.mjs <version> [<version>] [--briefs a,b] [--add <sentence>] [--runs 2] [--reuse <run directory>] [--model opus] [--out <directory>]");
 
 const versions = positionals.map(resolveVersion);
 if (versions[0] === versions[1]) throw new Error(`Both versions are ${versions[0]}`);
@@ -43,7 +45,7 @@ async function runOne(item) {
   await prepare(directory, path.join(here, "briefs", item.brief, "src"), item.skill, { newProduct });
   const started = Date.now();
   try {
-    const result = await ask(directory, item.skill === NO_SKILL ? request : `/chiaroscuro ${request}`, values.model);
+    const result = await ask(directory, [item.skill === NO_SKILL ? request : `/chiaroscuro ${request}`, values.add].filter(Boolean).join(" "), values.model);
     Object.assign(item, { listCostUsd: result.total_cost_usd, turns: result.num_turns, denials: result.permission_denials?.length ?? 0, report: result.result });
     await buildApp(directory);
     item.ok = !result.is_error;

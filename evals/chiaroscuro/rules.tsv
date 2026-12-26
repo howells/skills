@@ -24,6 +24,7 @@ SKILL	Steps	Find the look	judge	no	yes
 SKILL	2. Find the look	Examples. Open real interfaces as images, keep three, and name the one thing borrowed from	judge	no	yes
 SKILL	2. Find the look	The lead. Name the one thing that gets the size: a picture, the material itself, words set	judge	no	yes
 SKILL	2. Find the look	Site, app or reading page. They are designed differently; follow that section of the file.	judge	no	yes
+SKILL	2. Find the look	Three openings. Build three first screens, each led by a different kind of thing, and comp	judge	no	yes
 SKILL	Steps	Build in Tailwind v4	source	no	yes
 SKILL	Steps	Look, then refine	log	no	yes
 SKILL	Steps	Clean up and report	log	no	yes
@@ -127,7 +128,9 @@ critique	Method	Give findings and judgement. Something visible that breaks a rul
 critique	Method	Report only what's there. A finding cites the screen element, a rendered measurement or fi	judge	partly	yes
 critique	Method	Pick what matters most. Run every lens below silently. Report at most five findings and th	judge	partly	yes
 critique	Method	Suggest one experiment. One change small enough to try in ten minutes that tests the bigge	judge	no	yes
-direction	Examples	Start with what the user names and the other products they have made. Then, for a site, si	log	no	yes
+direction	Examples	Start with what the user names and the other products they have made.	log	no	yes
+direction	Examples	For a site, siteinspire comes first and Mobbin second. Its search finds sites by how they	judge	no	yes
+direction	Examples	For an app, use Mobbin's search_screens when connected, otherwise the product shots on the	judge	no	yes
 direction	Examples	Look with your eyes. Open each one as an image at desktop width; a page's text, a descript	log	no	yes
 direction	Examples	Choose for composition, not industry. At least one comes from outside the product's field,	judge	no	yes
 direction	Examples	Beside each one kept, write the one thing to borrow and its measure: "the picture takes th	log	no	yes
@@ -138,6 +141,12 @@ direction	The lead	One bold thing per view. A second bold thing makes neither le
 direction	The lead	Judge a supplied picture before leaning on it: light, sharpness, subject, colour. When the	judge	no	yes
 direction	The lead	Crop so the whole subject is in frame at 390px and at desktop width, then set words where	judge	no	yes
 direction	The lead	Shrink a screenshot to 300px wide. The lead should still be the first thing seen, and nobo	judge	no	yes
+direction	Three openings	Each is led by a different kind of thing: one by a picture, one by words set huge, one by	judge	no	yes
+direction	Three openings	They also differ in where the words sit, the ground and the shape of the page. Each takes	judge	no	yes
+direction	Three openings	Each is real code with the real content, at desktop width and 390px, and only the first sc	judge	no	yes
+direction	Three openings	Put the three screenshots beside the examples and choose the one you would open. The one c	judge	no	yes
+direction	Three openings	Delete the other two, then build the page from the winner. The report gives each loser one	judge	no	yes
+direction	Three openings	When the user wants to choose, stop at the three, show them full size and wait.	judge	no	yes
 direction	Sites	One big moment, then calm. The first screen is the lead edge to edge with a few words; the	judge	no	yes
 direction	Sites	Compose each section for its content instead of repeating one centred container with a hea	judge	no	yes
 direction	Sites	Sans for most sites. A serif gets one short line in a view, at most.	judge	no	yes
