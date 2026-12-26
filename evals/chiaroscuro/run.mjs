@@ -73,8 +73,8 @@ function build(directory, prompt) {
       "--setting-sources", "project",
       "--strict-mcp-config",
       "--permission-mode", "acceptEdits",
-      "--allowedTools", "Bash", "Read", "Edit", "Write", "Glob", "Grep", "Skill",
-      "--disallowedTools", "Agent", "Workflow", "Artifact", "WebFetch", "WebSearch", "AskUserQuestion",
+      "--allowedTools", "Bash", "Read", "Edit", "Write", "Glob", "Grep",
+      "--disallowedTools", "Skill", "Agent", "Workflow", "Artifact", "WebFetch", "WebSearch", "AskUserQuestion",
       "--output-format", "stream-json", "--verbose",
     ], { cwd: directory, env: environment, detached: true, stdio: ["ignore", "pipe", "pipe"] });
     const log = createWriteStream(path.join(directory, "transcript.jsonl"));

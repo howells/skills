@@ -8,14 +8,16 @@ node run.mjs main~1 main                          # every brief, both versions
 node run.mjs main~1 main --briefs signup --runs 2 # one brief, built twice per version
 node run.mjs none main --reuse <run directory>    # against no skill, reusing builds already made
 node measure.mjs <run directory>                  # measure again without rebuilding
+node craft.mjs <run directory>                    # colour, type, layout, forms, keyboard, motion and code
 node rules.mjs                                    # how much of the skill is tested
 node --test                                       # check the scripts and the rule list
 ```
 
-Each build is a fresh headless Claude session that sees only the pinned skill: no global instructions, other skills or MCP servers. It uses your Claude plan. Results go to `/Volumes/Scratch/tmp/skills-eval/<time>/`, never into the repo:
+Each build is a fresh headless Claude session that sees only the pinned skill: no global instructions, other skills (including the ones built into Claude Code) or MCP servers. It uses your Claude plan. Results go to `/Volumes/Scratch/tmp/skills-eval/<time>/`, never into the repo:
 
 - `<brief>-<run>-desktop.png` and `<brief>-<run>-phone.png`: the two versions side by side in random order. Pick before opening anything else.
 - `key.json`: which side was which.
+- `craft-summary.json`: from `craft.mjs`, how many builds of each version broke each rule that isn't about wording. What it found is in `<build>/craft.json`.
 - `summary.json`: the counts for each build. Full lists, such as every supporting line, are in `<build>/measurements.json`.
 
 One run per version is a hint, not a result: the same skill gives different screens each time.
