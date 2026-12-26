@@ -8,6 +8,7 @@ node run.mjs main~1 main                          # every brief, both versions
 node run.mjs main~1 main --briefs signup --runs 2 # one brief, built twice per version
 node run.mjs none main --reuse <run directory>    # against no skill, reusing builds already made
 node measure.mjs <run directory>                  # measure again without rebuilding
+node view.mjs <run directory>                     # open a pair as the real pages, full size
 node craft.mjs <run directory>                    # colour, type, layout, forms, keyboard, motion and code
 node critique.mjs none main --runs 2             # critiques of screens with faults planted in them
 node rules.mjs                                    # how much of the skill is tested
