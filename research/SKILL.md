@@ -59,7 +59,7 @@ Take the depth from the request. "Don't dwell on it" means quick; a stated budge
 
 ## Many rows
 
-Enriching or classifying many records (companies, products, fonts, paints) into JSON is a script job: write it on `@howells/fieldwork-sdk`, or post to the gateway's `/api/v1/tools/{name}`, and spend agent judgement only on the rows the script can't settle. Say so rather than fanning out one agent per row. A brief for one row is ordinary research under rule 1.
+Enriching or classifying many records (companies, products, fonts, paints) into JSON is a script job: write it on `@howells/fieldwork-sdk`, post to the gateway's `/api/v1/tools/{name}`, or use a search provider's own SDK such as Exa's or Firecrawl's, and spend agent judgement only on the rows the script can't settle. Say so rather than fanning out one agent per row. A brief for one row is ordinary research under rule 1.
 
 ## Where findings go
 

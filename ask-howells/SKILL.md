@@ -45,7 +45,7 @@ Route for a new page: `maquette` when options are wanted, otherwise `chiaroscuro
 - **Review a branch or PR against its spec and repo standards** → `code-review` where installed (from `mattpocock/skills`).
 - **Review the structure of a diff or whole codebase** → `fettle`. It reports numbered clusters, then fixes the ones you pick. A focus (`security`, `performance`, `state machines`) narrows it.
 - **Errors swallowed, fallbacks hiding failures** → `failfast`, including test-only code and mocks in production. Behaviour changes on purpose.
-- **Setting up lint** → `howells-lint` where installed (from `howells/lint`).
+- **Setting up lint** → `howells-lint` where installed (from `howells/lint`), or Ultracite directly: `npx ultracite@latest init`.
 - **Exported APIs need hover docs** → `marginalia`.
 - **Any Mastra code** → `mastraudit`, before writing and before calling it done.
 

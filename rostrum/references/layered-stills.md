@@ -15,6 +15,8 @@ motif layers hero.png --tier quality -o public/img/hero-layers/ --format json
 - Pass `-r 2K` (or `4K`) on `banana3-layers` when the camera pushes in at 1080p or 4K so no cutout is drawn past native pixels. Pass `--prompt` to name the exact separation you want (`--prompt "background wall and floor, wooden bench, ceramic vases"`).
 - Open every returned PNG and verify the background plate is clean and foreground edges sit cleanly over transparent alpha before animating. If a cutout has haloing or clipped geometry, re-split with an explicit layer prompt or cut the parallax beat.
 
+Without Motif, use any layer-splitting model or image editor that gives an inpainted background plate and full-frame transparent cutouts, and make the same checks.
+
 ## Composite in Remotion
 
 - Stack every layer identically at full frame (`position: "absolute"`, `inset: 0`, `width: "100%"`, `height: "100%"`, `objectFit: "cover"`) so pixel registration matches the original still on frame 0.
