@@ -94,7 +94,7 @@ npx skills@latest add howells/skills --skill chiaroscuro --agent codex --global
 
 ### `climb`
 
-Hill-climb an artefact across blind rounds with complementary craft and taste models until both clear a shared bar. Not for one-shot critique (`review`) or live tuning knobs (`dial`).
+Hill-climb over repeated rounds using a benchmark, blind taste comparisons or both. Keep the best verified result. Not for one-shot critique (`review`) or live tuning knobs (`dial`).
 
 Install globally for Codex:
 

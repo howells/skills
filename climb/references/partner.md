@@ -14,7 +14,7 @@ Preferred for cross-provider passes and isolated code builds. Give the user each
 2. **Pick role and isolation by pass type:**
    - **Blind taste pass:** `role: "design"`, read-only. Include `Read-only pass. Do not edit files or run state-changing commands.` in the brief and report the actual isolation.
    - **Blind craft verification:** `role: "review"`, read-only (inspects diffs, logs and rendered files; deterministic tests run in the writable checkout).
-   - **Build pass** (delegating implementation to craft): `role: "implementation"`. Use `isolation: "worktree"` for code so the champion checkout stays clean; for stills or video, pass exact versioned output paths.
+   - **Build pass** (delegating implementation to craft): `role: "implementation"`. Use the project checkout unless another writer needs the same files concurrently. For overlapping edits, use `isolation: "worktree"` and make sure the partner can reach the champion commit. For stills or video, pass exact versioned output paths.
 3. **Use a fresh `clientRequestId` every round.** Never open a top-level thread for a partner pass, and never send follow-ups to a previous `childThreadId`.
 4. **Wait for completion.** Keep the `taskId` and follow the returned `next` guidance without polling; cancel with `task_cancel` if abandoned or past 30 minutes.
 5. **Verify completion.** Count a pass only when it finishes cleanly with a non-empty answer from the target model. Report auth, quota, billing or unavailable-model failures and stop.
