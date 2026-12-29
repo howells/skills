@@ -264,7 +264,7 @@ npx skills@latest add howells/skills --skill reflow --agent codex --global
 
 ### `research`
 
-Research a question from primary sources and earlier notes and hand back one cited answer. Use to research, compare options, check docs or API facts, enrich records, or as a research sub-agent. Not for searching this codebase or browser QA (`fieldtest`).
+Answer from primary sources or test whether a proposed change would help this project. Use to research, compare options, check docs or API facts, enrich records, or as a research sub-agent. Not for code lookup, browser QA (`fieldtest`) or repeated optimisation (`climb`).
 
 Install globally for Codex:
 

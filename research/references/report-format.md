@@ -29,7 +29,7 @@ What changed: {only when extending an earlier report; one line}
 
 - Lead with the verdict. Take a position the evidence supports; don't survey.
 - Use tables wherever the data is tabular: comparisons, prices, capabilities by option.
-- Cut any claim that lacks a source URL in the notes, or move it to Open questions.
+- Support each claim with a source link or a reproducible observation. Move unsupported claims to Open questions.
 - Name disagreements in the finding where they matter, with the stronger source.
 - Date volatile facts in the text.
 - Write for the user acting on it, not for completeness: a short report with five sourced claims beats a long one with twenty unsourced.
