@@ -41,7 +41,7 @@ Cite them by number in findings, so a reviewer sees the pattern rather than the 
 
 **Typographic tells**
 
-18. **Case drift.** Sentence case is the default; where the product uses title case for an element type, hold it across every instance. `Save Changes` beside `Discard changes` reads as sloppy.
+18. **Case drift.** Use sentence case by default. If the product uses title case for a particular type of element, use it consistently. `Save Changes` beside `Discard changes` reads as sloppy.
 19. **Emoji, decorative status glyphs and box-drawing** on any user-facing surface.
 20. **Italic sprawl.** Italic emphasis covers one to three words, rarely, never a whole headline or sentence. A heading with one word picked out in italic or colour on every slide is decoration, not emphasis.
 
@@ -57,6 +57,8 @@ Cite them by number in findings, so a reviewer sees the pattern rather than the 
 25. **Hedges and accounting qualifiers.** `Four of the six returned`, `where available`, `in most cases`, `nothing is guessed silently`. A qualifier stays only when it changes what the reader does next.
 26. **A line under a heading that repeats it.** Cut it or make it say the next thing.
 27. **A placeholder that repeats its label.** Show a format or a real example (`name@example.com`), or nothing. Leave helper text out unless someone would get the answer wrong without it.
+28. **Software called `it` or `they`.** Even when the meaning is clear, write the action or result. `Give it a postcode. It finds nearby shops. They come back nearest first.` → `Enter a postcode to see nearby shops, nearest first.` `They both let you edit offline` → `Edit offline in either app.` Avoid repeating `the app` in place of each pronoun. Keep natural uses like `Choose a file and rename it` and `Ask if they need a copy.`
+29. **Vague uses of `hold`, `holds`, `held` and `holding`.** Say exactly what happens. For a sidebar heading, `This panel holds your recent files` → `Recent files`. For a storage notice, `Drafts are held on this device` → `Drafts are saved on this device.` For a booking, `Seat held for 10 minutes` → `Seat reserved for 10 minutes.` Keep literal instructions like `Hold Shift` and `Press and hold to record.`
 
 ## Strings with a job
 
@@ -80,7 +82,7 @@ Scale to the request: a few labels need direct edits and a line of explanation.
 2. **Learn the product's vocabulary.** Read any glossary first. List the noun used for each object and the verb for each action, and the case per element type, from the existing strings and locale files (`t(`, `locales/**/*.json`, `*.po`). New copy uses those words. With no glossary, judge by the test and list the unsettled terms in the report.
 3. **Read every in-scope string as a flat list**, out of layout: labels, headings, buttons, status lines, tooltips, empty states, errors and template output. Copy that survives only because the design carries it is what this pass exists to catch.
 4. **Rewrite to the shortest sayable, most literal form.** A shortened piece of jargon is still jargon. Keep every fact the user needs; long strings stay where consent, error recovery or an unambiguous action need the length. Fix templates rather than rendered instances. Change display text only: keep translation keys, IDs, stored values, interpolation placeholders and format syntax, and update tests that assert the old wording.
-5. **Read it in place** when the app runs: a label that works in a list can be wrong beside its real neighbours. If plain labels still leave objects or actions unclear, the problem is the model or layout; report it to its owner rather than renaming again.
+5. **Read neighbouring strings together** and check them in the running app when available. Watch for `it` or `they` referring to the software in one line and the results in the next. Don't turn a status into a task. `It saves your changes automatically` becomes `Changes are saved automatically`, never `Save changes`. If plain labels still leave objects or actions unclear, report the problem with the model or layout to its owner.
 6. **Report** the changes, with a before-and-after table and tell numbers for a larger pass, plus unresolved terms and anything not seen rendered.
 
 ## Where this fits
