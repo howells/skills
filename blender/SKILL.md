@@ -11,11 +11,11 @@ For visual work, establish what should catch the eye, what must stay accurate an
 
 Read only the guides that apply, each separately.
 
-- For a new shot, a visual critique or a request like “make it feel less CG”, read [Direct the image](references/art-direction.md).
+- For a new shot, matching a photograph, visual critique or “make it feel less CG”, read [Direct the image](references/art-direction.md).
 - For look development, textures, product identity or a finish that looks wrong, read [Materials](references/materials.md).
 - For a mismatch between viewport and render, bounds, instances, clearance, site lighting or asset export, read [Scene checks](references/scene-checks.md).
 - For a single animation or a film, check [animation stability](references/render-performance.md#animation-stability) before final rendering.
-- For camera moves, multiple scenes, cues, sound or delivery, use [Film production](references/film-production.md).
+- For camera moves, shot review, multiple scenes, cues, sound or delivery, use [Film production](references/film-production.md).
 - For estimates, slow or stalled renders, multiple machines and cache decisions, use [Render performance](references/render-performance.md).
 - For recolouring, comparing passes or sending linear images to a browser, use [Recolouring](references/recolouring.md).
 
@@ -30,7 +30,7 @@ Find the authoritative scene, requested output, Blender version, engine, camera,
 - Confirm the working file and who is editing it. Leave the open file, unsaved edits, viewport and originals intact. Stop using the live connection when the user takes over. `bpy.data.is_dirty` can't tell who changed what. Never save, open, revert or reload the user's file without authorisation.
 - Where the Blender Lab MCP is available, read [Live sessions](references/mcp-server.md) before use or troubleshooting. Otherwise say which saved copy you can inspect. A saved file can be behind the live scene.
 - For an authorised snapshot, use a fresh absolute path with `bpy.ops.wm.save_as_mainfile(filepath=path, copy=True)`. Check `'FINISHED'`, the saved copy and the unchanged live filepath. Don't replace a working file with a later render copy.
-- A second process can still write to shared files. Check paths beginning with `//` relative to the owning blend file, linked libraries, fonts, textures, caches, render paths and compositor File Output nodes. Remap or preserve the folder layout. Give each attempt its own outputs. Reopen a deliverable copy in a fresh process and check dependencies.
+- A second process can still write to shared files. Resolve `//` paths from the owning blend file. Check libraries, fonts, textures, sounds, caches, render paths and compositor File Output nodes. Remap or preserve the folder layout. Give each attempt its own outputs. Reopen a deliverable copy in a fresh process. Verify every required UDIM tile and image sequence frame, even when an image reports packed data.
 
 ## Headless
 

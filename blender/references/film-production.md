@@ -10,6 +10,12 @@ Watch the rough cut at speed before refining a single frame. For each shot, name
 - **Keep physical causes local.** Watch where an object starts to bend, what supports it and how motion dies away. A touch at one corner shouldn't instantly move an entire heavy cloth. If a figure serves only as a scale cue, test whether its movement helps. Respect intentional stillness, stepped animation and cuts.
 - **Separate motion errors from rendering errors.** Examine adjacent source frames at the first bad moment. Check visibility keys, clipping, geometry and simulation caches for a pop. Check fast repeated detail for aliasing. For migrating patches in shade, follow the [animation stability check](render-performance.md#animation-stability).
 
+## Before the full render
+
+Render and time one representative frame. Settle the look before applying it across a set. Then compare a still from every shot with the matching photograph, drawing or approved frame. If an independent reviewer is available and authorised, ask what looks wrong before explaining the edits. [Track defects by view](art-direction.md#decide-whether-to-keep-the-change). Resolve serious mismatches, repeat the affected stills and [test the hardest move](render-performance.md#animation-stability) before committing the sequence.
+
+When identity matters, render the actual model through the move. Keep video generated from a rough proxy for concept work. Check furniture, hardware and finishes across cuts.
+
 ## Assemble and time
 
 - Identify the current assembly, route and clock. Merge changes into that version. Review each asset under the film's lighting, visibility and moving camera. Keep its source, licence and identity. A concept or proxy needs separate approval to become a production asset.
@@ -25,6 +31,6 @@ Watch the rough cut at speed before refining a single frame. For each shot, name
 ## Sound and delivery
 
 - Respect the approved takes and permitted processing. Keep ambience continuous across connected shots where appropriate. Recheck steps and other synchronised events after retiming. Listen with picture for timing, continuity and balance.
-- For a resumable render, record the scene, assets, caches, camera, frame range and rate, timing, effective settings and audio version. Check the running job and logs before restarting. Write frames to temporary files on the destination filesystem, validate and rename atomically. Reuse only frames with matching inputs.
+- For a resumable render, record the scene, assets, caches, camera, frame range and rate, timing, effective settings, Blender build and audio version. Check the running job and logs before restarting. Write frames to temporary files on the destination filesystem, validate and rename atomically. Match hashes of the inputs and verified outputs before reusing frames.
 - Follow the delivery specification for frame rate, colour, codec, audio and alpha. H.264 in MP4 with yuv420p, fast-start and AAC is a common opaque web copy. Preserve the requested master separately. Label proxies, upscales and repeated frames.
-- Verify frame count, duration, dimensions, channels and decode. Watch the finished encode through at delivery speed on the target device where possible, with sound if present. Check cuts and any loop seam. Say which playback checks were unavailable.
+- Verify frame count, duration, dimensions, channels and decode. Watch the finished encode through at delivery speed on the target device where possible, with sound if present. Check cuts and loop seams. At every restart, play through the join and step across it for a flash, jump or repeated frame. If in doubt, render the same passage continuously and compare matching frames. Say which playback checks were unavailable.
