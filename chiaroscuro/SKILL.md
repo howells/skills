@@ -9,7 +9,7 @@ Take a web interface from request to finished, working UI with a specific point 
 
 When someone asks only for a critique of a screenshot, page, frame, code or change, read [references/critique.md](references/critique.md) first, follow it and change nothing until they ask. Read each reference file with its own command.
 
-Deeper passes live in `zoetrope` (motion), `signage` (wording), `typecase` (type ramp) and `componentize` (duplication); use them when installed. This skill works without them, and they never carry the hard rules for you.
+Deeper passes live in `zoetrope` (motion), `deslop` (wording), `typecase` (type ramp) and `componentize` (duplication); use them when installed. This skill works without them, and they never carry the hard rules for you.
 
 ## Hard rules
 

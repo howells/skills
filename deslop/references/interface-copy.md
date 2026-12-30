@@ -1,22 +1,15 @@
----
-name: signage
-description: "Rewrite interface strings into the words the audience already uses: labels, buttons, headings, errors, empty states, generated text, film captions. Use when UI copy reads as jargon or machine-made. Not for prose (`deslop`) or product names (`nomen`)."
----
+# Interface copy
 
-# Signage
-
-The words on an interface are signage: a label lets someone act without stopping to decode it. Agent-written UI fails in a repeating way. It promotes its own internal model of the system to the screen, or writes a sentence where a two-word label belongs, and the interface ends up beautiful and unreadable.
-
-**The test for every word: would you say it out loud to someone who does the audience's job, and be understood?** If you would have to explain it, it is wrong on the screen. If you would sound like a clerk reading out a record, it is also wrong: say what is true, once, the way you would across a table. The tells catch what the test misses; copy that fails the test with no tell is still wrong.
+A label should let someone act without stopping to decode it. Would the person doing the job use these words? If you have to explain a label, try the explanation. If a line adds nothing, try removing it.
 
 ## The tells
 
-Cite them by number in findings, so a reviewer sees the pattern rather than the instance.
+Use these numbers to identify patterns in UI findings.
 
 **Vocabulary the audience does not have**
 
 1. **Internal nouns on screen.** A domain term, table, service, architecture word or raw field key promoted to a label. `Entities` for customers, `Ingestion` for import, `Resolver` for search, `created_at` or `sku_status` printed as stored.
-2. **The brief's words on the screen.** The shorthand of the conversation or spec that produced the interface is not copy: a working title, a target year, a codename, a team or programme name, a concept from the design discussion. A brief that calls a background job "the gardener" gets `The gardener tidied 12 notes` on screen; a brief aiming at "next year's product" gets the year printed on a slide. Show what the shorthand stands for, in the audience's words, or leave it out.
+2. **The brief's words on the screen.** A job nicknamed `the gardener` in a spec becomes `The gardener tidied 12 notes` on screen. Say which notes changed and how. Check slide titles for project names and target years the audience won't recognise.
 3. **Invented words for ordinary things.** If the industry has a word, use it, even when it is duller. Capitalising an ordinary noun into a house term is the same tell: `the Collective` for members, `Drops` for releases, `the Vault` for saved files.
 4. **A verb nobody performs.** `Ingest`, `Surface`, `Reconcile`, `Materialise`, `Leverage`, `Unlock`. People add, save, send, check, open, compare, use.
 5. **Abstraction as a label.** `Intelligence`, `Signal`, `Context`, `Governance`, `Journey` where a concrete noun names the thing; `Seamless` and `Frictionless` where nothing is named at all. Keep a term of art the audience already uses: provenance in archives, signal in audio tools.
@@ -33,7 +26,7 @@ Cite them by number in findings, so a reviewer sees the pattern rather than the 
 
 **Sentences no human would say**
 
-13. **Template-assembled strings.** `A Running Shoe in Blue, for Road, feeling light, in a blue colourway, for Runners.` Every slot filled, no sentence, a fact said twice. Judge generated strings as strings and fix the template.
+13. **Template-assembled strings.** `A Running Shoe in Blue, for Road, feeling light, in a blue colourway, for Runners.` Every slot filled, no sentence, a fact said twice. Read a few actual examples before editing the template.
 14. **Portentous compression.** `The engine reads every ledger through one governed layer, before the view settles.` Grammatical and unsayable. Clipped compression fails the same way: `Who reorders for this?`, `Shown to 30% buyers asked`. Write the full sentence a person would say, then shorten only what stays clear.
 15. **Metaphor where a direct statement belongs.** `A dial worth turning` for `Sample size`, `Earns its keep` for `Still in use`. The figure displays the writer, makes the user decode it mid-task, and drags in connotations nobody chose. Wordplay and a knowing voice fail the same way. When a literal phrase exists, use it.
 16. **Performed voice.** Copy straining to be warm, earnest or charming: `Speak your mind` for `Record`, `How are we doing?` as a section heading, a receipt that reads `Lovingly packed by: the team`. Be relaxed and plain; warmth comes from saying the right thing, not from decoration.
@@ -57,8 +50,8 @@ Cite them by number in findings, so a reviewer sees the pattern rather than the 
 25. **Hedges and accounting qualifiers.** `Four of the six returned`, `where available`, `in most cases`, `nothing is guessed silently`. A qualifier stays only when it changes what the reader does next.
 26. **A line under a heading that repeats it.** Cut it or make it say the next thing.
 27. **A placeholder that repeats its label.** Show a format or a real example (`name@example.com`), or nothing. Leave helper text out unless someone would get the answer wrong without it.
-28. **Software called `it` or `they`.** Even when the meaning is clear, write the action or result. `Give it a postcode. It finds nearby shops. They come back nearest first.` → `Enter a postcode to see nearby shops, nearest first.` `They both let you edit offline` → `Edit offline in either app.` Avoid repeating `the app` in place of each pronoun. Keep natural uses like `Choose a file and rename it` and `Ask if they need a copy.`
-29. **Vague uses of `hold`, `holds`, `held` and `holding`.** Say exactly what happens. For a sidebar heading, `This panel holds your recent files` → `Recent files`. For a storage notice, `Drafts are held on this device` → `Drafts are saved on this device.` For a booking, `Seat held for 10 minutes` → `Seat reserved for 10 minutes.` Keep literal instructions like `Hold Shift` and `Press and hold to record.`
+28. **Software pronouns.** Apply the shared software rules to the whole sequence, from the heading and hint to the results.
+29. **Vague uses of `hold`.** Check storage notices as well as headings and bookings. `Drafts are held on this device` → `Drafts are saved on this device.`
 
 ## Strings with a job
 
@@ -76,14 +69,13 @@ These come up in every product; write them this way unless the product has its o
 
 ## Steps
 
-Scale to the request: a few labels need direct edits and a line of explanation.
+For a few labels, give direct edits and a line of explanation.
 
-1. **Name the audience by job title** (`payroll administrators`, not `end users`). Without one the test has nothing to measure against. Take it from the README or the product itself and state it; ask only if the two candidates would use different words.
+1. **Identify the audience** from the product or README. Be specific about the job or task, such as payroll administrators checking payslips. Ask only if plausible audiences would use different words.
 2. **Learn the product's vocabulary.** Read any glossary first. List the noun used for each object and the verb for each action, and the case per element type, from the existing strings and locale files (`t(`, `locales/**/*.json`, `*.po`). New copy uses those words. With no glossary, judge by the test and list the unsettled terms in the report.
-3. **Read every in-scope string as a flat list**, out of layout: labels, headings, buttons, status lines, tooltips, empty states, errors and template output. Copy that survives only because the design carries it is what this pass exists to catch.
-4. **Rewrite to the shortest sayable, most literal form.** A shortened piece of jargon is still jargon. Keep every fact the user needs; long strings stay where consent, error recovery or an unambiguous action need the length. Fix templates rather than rendered instances. Change display text only: keep translation keys, IDs, stored values, interpolation placeholders and format syntax, and update tests that assert the old wording.
-5. **Read neighbouring strings together** and check them in the running app when available. Watch for `it` or `they` referring to the software in one line and the results in the next. Don't turn a status into a task. `It saves your changes automatically` becomes `Changes are saved automatically`, never `Save changes`. If plain labels still leave objects or actions unclear, report the problem with the model or layout to its owner.
-6. **Report** the changes, with a before-and-after table and tell numbers for a larger pass, plus unresolved terms and anything not seen rendered.
+3. **Read each string on its own.** Include labels, headings, buttons, status lines, tooltips, empty states, errors, accessible names and template output. Try different counts and missing values where the template allows them.
+4. **Use the shortest wording that stays clear.** Keep the detail needed for consent, error recovery or an unambiguous action. Edit the display text in templates. Preserve translation keys, IDs, stored values, placeholders, plural forms and format syntax. Flag a change that would need code or new data.
+5. **Read neighbouring strings together** and check them in the running app when available. Verify that each status describes a state and each control names the action. If plain labels still leave the task unclear, report the problem with the layout or the way the task works.
 
 ## Where this fits
 

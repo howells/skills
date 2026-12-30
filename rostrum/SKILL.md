@@ -1,6 +1,6 @@
 ---
 name: rostrum
-description: "Make product films in Remotion, from storyboard to a cut that plays on a phone. Use for a product video, a new cut of one, or sound for it. Not for web animation (`zoetrope`) or on-screen words alone (`signage`)."
+description: "Make product films in Remotion, from storyboard to a cut that plays on a phone. Use for a product video, a new cut of one, or sound for it. Not for web animation (`zoetrope`) or on-screen words alone (`deslop`)."
 ---
 
 # Rostrum
@@ -14,7 +14,7 @@ The films are for a particular viewer (a client, a partner, a deck): usually 45 
 Each rule here is a correction that has already been given, often more than once.
 
 1. **Elegant, not dense.** One idea a shot, at most three things moving, long holds. When a cut feels busy or long, remove beats; never speed them up.
-2. **Words to a minimum.** No title plate and no end plate unless asked; when asked, one very simple line in the product's mark. No captions unless asked. When there are captions, they are quiet, sans, visibly not part of the UI, and say what is on screen, never "us vs them". No counters, eyebrows or tracked capitals. Copy is American English, with no hedging and no em dashes (run it through `signage` when installed).
+2. **Words to a minimum.** No title plate and no end plate unless asked; when asked, one very simple line in the product's mark. No captions unless asked. When there are captions, they are quiet, sans, visibly not part of the UI, and say what is on screen, never "us vs them". No counters, eyebrows or tracked capitals. Copy is American English, with no hedging and no em dashes (run it through `deslop` when installed).
 3. **Never present it as a project.** No "Introducing", agendas, feature lists, roadmaps or framing about the film itself. Show the product doing its job.
 4. **Make the case the viewer cares about.** Name the viewer and the one thing they should leave believing before anything is storyboarded. When the ask is why something works, show the principles, not a tour of features. Film the product asked for, not its neighbor.
 5. **Real product, real data.** UI comes from the product's Paper artboards, its own components or a live capture, never a lookalike. Strings, items and images come from live data; where the data has a gap, cut the beat rather than invent. Show its full range at a believable scale, with real names shown quietly for authenticity. Show the product at the strength it is meant to have; thin numbers undersell it. Never show internal metrics (scores, confidence, raw values) the product's own UI doesn't show.

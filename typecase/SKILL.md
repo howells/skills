@@ -1,6 +1,6 @@
 ---
 name: typecase
-description: "Replace scattered Tailwind font utilities with a few named type roles and a scanner that holds them, and choose the faces. Use when text sizes have multiplied or a type ramp needs designing. Not for visual direction (`chiaroscuro`) or wording (`signage`)."
+description: "Replace scattered Tailwind font utilities with a few named type roles and a scanner that checks their use, and choose the faces. Use when text sizes have multiplied or a type ramp needs designing. Not for visual direction (`chiaroscuro`) or wording (`deslop`)."
 ---
 
 # Typecase
@@ -72,5 +72,5 @@ Two hold up; a third means the case is wrong.
 ## Where this fits
 
 - Visual design, tokens, spacing and dark mode: `chiaroscuro`.
-- The words in the labels: `signage`.
+- The words in the labels: `deslop`.
 - Duplicated components behind duplicated styling: `componentize`.

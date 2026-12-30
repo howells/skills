@@ -29,16 +29,16 @@ disable-model-invocation: true
 - **The app scrolls like a document and should behave like an app** → `armature`.
 - **It breaks on laptops, tablets or phones, or works on a phone but feels like a website: safe areas, viewport units, input zoom, touch, overscroll, Safari's bars, PWA install** → `reflow`.
 - **Raw font utilities have multiplied** → `typecase`.
-- **Labels, buttons, headings or empty states read badly** → `signage`.
+- **Labels, buttons, headings or empty states read badly** → `deslop`.
 - **Duplicated components, or a file doing too many jobs** → `componentize`.
 - **Motion: should it animate, build it, review it, find where it should move, cut it back, name an effect, or diagnose stutter** → `zoetrope`. Includes preserving identity through expanding models and diagrams.
 - **See it running and find what's wrong, including the usefulness of returned images or results** → `fieldtest`. Reports only unless asked to fix.
 - **Pre-launch ship check before going live or demoing** → `launch`. Sweeps nine lanes, applies mechanical fixes directly and returns a Ship / Not yet verdict with remaining device and human checks.
 - **A deck, or a design that lives in a Paper file** → `paste-up`.
-- **A product film or video, a new cut of one, or sound for it** → `rostrum`. It sends motion, look and words to `zoetrope`, `chiaroscuro` and `signage`.
+- **A product film or video, a new cut of one, or sound for it** → `rostrum`. Use `zoetrope` for motion, `chiaroscuro` for the look and `deslop` for the words.
 - **A walkthrough recording of a real flow, or a short, looping clip of UI or motion work** → `reel`. Composes `browse`, `rostrum` and `zoetrope`.
 
-Route for a new page: `maquette` when options are wanted, otherwise `chiaroscuro`; then `armature` if it needs an app shell → `reflow` → `signage` → `fieldtest`.
+Route for a new page: `maquette` when options are wanted, otherwise `chiaroscuro`; then `armature` if it needs an app shell → `reflow` → `deslop` → `fieldtest`.
 
 ### Code quality
 
@@ -61,8 +61,7 @@ Route for a new page: `maquette` when options are wanted, otherwise `chiaroscuro
 
 ### Writing
 
-- **Prose** → `deslop`.
-- **Interface strings** → `signage`.
+- **Prose, interface copy or both on the same page** → `deslop`.
 - **A name for a product, package or feature** → `nomen`.
 
 ### Accounts and tools

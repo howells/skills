@@ -1,6 +1,6 @@
 # Lane E — Stability & states
 
-Every data-driven view has four states: loading, empty, error and full. Seeded dev accounts hide the first three. Deep polish belongs to `chiaroscuro` and `signage`.
+Every data-driven view has four states: loading, empty, error and full. Seeded dev accounts hide the first three. Deep polish belongs to `chiaroscuro` and `deslop`.
 
 - **E1. Empty states exist and teach (BLOCKER on first-run screens, SHOULD FIX elsewhere)** — Hunt: `.map()` with no `length === 0` branch; `return null` on empty data; bare "No items" / "No data". Fix: short headline, one line of explanation, primary action to create the first item, sized like the filled view so layout doesn't jump. Filtered empty states name the filter and offer to clear it. Flag missing product copy on the human list.
 - **E2. Failed requests recover cleanly (BLOCKER)** — Hunt: data hooks ignoring `error`/`isError`; `fetch` without `.ok` check; routes missing `error.tsx` / error boundary or `not-found`; bare "Something went wrong". Fix: state what failed and offer a retry or working next step.

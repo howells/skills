@@ -124,7 +124,7 @@ npx skills@latest add howells/skills --skill computer-use --agent codex --global
 
 ### `deslop`
 
-Rewrite prose that reads as machine-written or inflated: vague attribution, staged contrasts, crutch phrases, fake citations, chatbot artefacts. Use for product copy, drafts, docs, posts and PR text. Not for interface strings (`signage`) or code.
+Rewrite awkward, inflated or machine-written prose and interface copy. Use for drafts, docs, posts, PRs, product pages, decks, captions, labels, buttons, generated messages, errors and empty states. Check both prose and controls on mixed pages. Product naming goes to `nomen`.
 
 Install globally for Codex:
 
@@ -224,7 +224,7 @@ npx skills@latest add howells/skills --skill muster --agent codex --global
 
 ### `nomen`
 
-Generate, critique and check names for products, packages, CLIs, apps or features, with domain, registry, GitHub, App Store and web conflict checks. Use when one of these needs a name or a rename. Not for interface labels (`signage`) or legal clearance.
+Generate, critique and check names for products, packages, CLIs, apps or features, with domain, registry, GitHub, App Store and web conflict checks. Use when one of these needs a name or a rename. Not for interface labels (`deslop`) or legal clearance.
 
 Install globally for Codex:
 
@@ -286,7 +286,7 @@ Feedback that arrives from a bot, PR or agent loads it implicitly. To ask for an
 
 ### `rostrum`
 
-Make product films in Remotion, from storyboard to a cut that plays on a phone. Use for a product video, a new cut of one, or sound for it. Not for web animation (`zoetrope`) or on-screen words alone (`signage`).
+Make product films in Remotion, from storyboard to a cut that plays on a phone. Use for a product video, a new cut of one, or sound for it. Not for web animation (`zoetrope`) or on-screen words alone (`deslop`).
 
 Install globally for Codex:
 
@@ -304,16 +304,6 @@ Install globally for Codex:
 npx skills@latest add howells/skills --skill salvage --agent codex --global
 ```
 
-### `signage`
-
-Rewrite interface strings into the words the audience already uses: labels, buttons, headings, errors, empty states, generated text, film captions. Use when UI copy reads as jargon or machine-made. Not for prose (`deslop`) or product names (`nomen`).
-
-Install globally for Codex:
-
-```bash
-npx skills@latest add howells/skills --skill signage --agent codex --global
-```
-
 ### `fettle`
 
 Strict structural review of a diff or whole codebase: finds restructurings that delete complexity, and real security, performance or data risks. Reports, then fixes what you pick. Not for fallback removal (`failfast`), UI consolidation (`componentize`) or browser QA (`fieldtest`).
@@ -328,7 +318,7 @@ Claude Code's bundled `/simplify` edits a diff for reuse and efficiency; `fettle
 
 ### `typecase`
 
-Replace scattered Tailwind font utilities with a few named type roles and a scanner that holds them, and choose the faces. Use when text sizes have multiplied or a type ramp needs designing. Not for visual direction (`chiaroscuro`) or wording (`signage`).
+Replace scattered Tailwind font utilities with a few named type roles and a scanner that checks their use, and choose the faces. Use when text sizes have multiplied or a type ramp needs designing. Not for visual direction (`chiaroscuro`) or wording (`deslop`).
 
 Install globally for Codex:
 
@@ -348,7 +338,7 @@ npx skills@latest add howells/skills --skill zoetrope --agent codex --global
 
 ## Removed
 
-`npx skills` copies files and does not track deletions, so a skill removed here stays on disk wherever it was installed. Uninstall the stale copy by hand: `rm -rf ~/.agents/skills/<name> ~/.claude/skills/<name> ~/.codex/skills/<name>`.
+`npx skills` copies files and does not track deletions, so a skill removed here stays on disk wherever it was installed. Use `npx skills@latest remove <name> --global --yes` to remove the skill and its agent links. Check project-local installs separately.
 
 Removed on 2026-09-02. Not one had been invoked, in either Claude Code or Codex, in the whole time since it was added:
 
@@ -418,3 +408,9 @@ Merged or removed on 2026-12-24:
 | `product-description` | Removed for lack of use. |
 | `rebalance` | Removed for lack of use. |
 | `unslop` | Removed; Claude Code's bundled `/simplify` covers most of it. |
+
+Merged on 2026-12-30
+
+| Skill | Where its work went |
+| --- | --- |
+| `signage` | `deslop` now edits interface copy and prose together. Update `deslop` first, then run `npx skills@latest remove signage --global --yes`. |

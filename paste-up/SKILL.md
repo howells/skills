@@ -69,7 +69,7 @@ Before "one page with the current version of every screen" or any whole-app cons
 - **Crops chosen from the content**, subject kept, never stretched on one axis. No accidental repetition.
 - **Imagery that flatters the product.** A realistic photo can still be the wrong photo; match the audience's aspiration.
 - **Density a stranger can parse**: someone seeing it for the first time in a meeting, with the presenter talking over it.
-- **Plain labels**: the audience's words, outcomes stated, no filler (`signage` goes deeper).
+- **Plain labels**: the audience's words, outcomes stated, no filler (`deslop` goes deeper).
 - **Data the product can actually serve.** No invented production facts; label illustrative values.
 - **A presentable sequence**: someone opening the file finds the start, follows each action to its next state, and can tell the current design from alternatives and notes.
 

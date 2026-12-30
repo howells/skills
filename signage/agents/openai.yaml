@@ -1,4 +1,0 @@
-interface:
-  display_name: "Signage"
-  short_description: "Rewrite UI strings in the words users already use"
-  default_prompt: "Use $signage to rewrite every label, heading, button, error and status line in this UI the way a real person would say it."

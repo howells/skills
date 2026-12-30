@@ -512,6 +512,7 @@ REMOVED_SKILLS = (
     "product-description",
     "rebalance",
     "unslop",
+    "signage",
 )
 
 

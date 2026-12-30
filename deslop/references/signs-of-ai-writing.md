@@ -1,9 +1,8 @@
 # Signs of AI writing
 
-A taxonomy of tells to edit. Edit clusters; a lone instance is ordinary writing. A
-tell points at a problem: rewording it while the unsourced claim, puffery or invented
-citation stays underneath only hides it. Fix the substance or flag it. Quoted watch
-words keep the American spelling models emit; search for them as written.
+Check patterns in context. Fix an individual sentence if it misleads or reads
+awkwardly. Rewording an unsourced claim or invented citation only hides the problem.
+Fix the substance or flag it. Quoted watch words keep their American spelling.
 
 ## Content
 

@@ -1,12 +1,12 @@
 # Lane H — Content & leftovers
 
-Catches unfinished copy, fabricated proof, exposed dev tools and secret leaks. Deep fixes belong to `typecase` (fonts) and `signage` (UI copy). Never invent real copy or proof; flag missing content on the human list.
+Catches unfinished copy, fabricated proof, exposed dev tools and secret leaks. Deep fixes belong to `typecase` (fonts) and `deslop` (UI copy). Never invent real copy or proof; flag missing content on the human list.
 
 ## Content
 
 - **H1. No placeholder content (BLOCKER on public pages)** — Hunt (case-insensitive): `lorem|ipsum`, `John Doe|Jane Doe|Acme`, `example\.com|test@|foo@bar`, `TODO|TBD|coming soon|WIP`, `Untitled|My App|Create Next App|Vite \+ React`, `via\.placeholder|placehold\.co|picsum`, `href="#"`, `href=""`, default framework favicon, filename `alt` text. Vet seeded docs examples.
 - **H2. No fabricated social proof (BLOCKER)** — Hunt: testimonials, user counts ("10,000+ teams"), logo walls, uptime/compliance badges ("SOC 2", "99.9%") with no human source or data file in the repo. Never reword fake proof — remove or flag for the user to confirm.
-- **H3. Specific buttons, links and errors (SHOULD FIX)** — Hunt: `Submit`, `OK`, `Click here`, `Learn more`, `Something went wrong`, `Invalid input`. Fix when the action is obvious from the handler (`Save changes`, `Create project`); otherwise flag (`signage`).
+- **H3. Specific buttons, links and errors (SHOULD FIX)** — Hunt: `Submit`, `OK`, `Click here`, `Learn more`, `Something went wrong`, `Invalid input`. Fix when the action is obvious from the handler (`Save changes`, `Create project`); otherwise flag (`deslop`).
 - **H4. Missing font weights fail visibly (SHOULD FIX)** — Hunt: CSS `font-weight` or `italic` values not loaded in `@font-face` / `next/font`; missing `font-synthesis: none`. Add `font-synthesis: none` and list unloaded weights (`typecase`).
 - **H5. Line breaks and measure (POLISH)** — `text-wrap: balance` on `h1`–`h3`, `text-wrap: pretty` on `p`, reading measure capped near `65ch`.
 - **H6. Real typographic characters (POLISH)** — Hunt: `...` in rendered UI copy (`Loading...` → `Loading…`), straight quotes in marketing copy. Leave code, keys and logs untouched.
