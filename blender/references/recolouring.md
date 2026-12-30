@@ -1,59 +1,35 @@
 # Recolouring from render passes
 
-Compositor names below are Blender 5.x; check the installed node and property schema before using them on 4.x.
+Keep a scene-linear float master. An eight-bit display image has already lost highlight range. Record the working space, alpha convention and view transform. Convert paint values into the working space and apply the display transform once, after compositing.
 
-Decompose because paint applied to an 8-bit render multiplies onto clipped pixels: the sunlit wall is already white and there is nothing left to tint. Everything before the tone map stays float.
+## Choose the approximation
 
-## The identity
-
-Cycles composes a diffuse material as
+For a diffuse paint in Cycles, let `C` be Diffuse Color and `L` the sum of Diffuse Direct and Diffuse Indirect. Keep the other contributions unchanged.
 
 ```
-combined = diffuse_colour × (diffuse_direct + diffuse_indirect) + rest
+rest = combined - C * L
+preview = mix(C, new_diffuse_colour, mask) * L + rest
 ```
 
-The lighting terms are already divided by the diffuse colour, so swapping paint replaces a factor:
+- **One render** lets you reuse the traced lighting. The light bouncing onto neighbouring objects still carries the original colour. Diffuse Color includes shader weights. A raw base colour can be a poor substitute on mixed, textured or glossy materials.
+- **Four renders** can approximate how one paint changes the rest of the image. Render black and unit red, green and blue at the same paint input. For linear RGB paint `c`, interpolate radiance using `I(0) + Σ c[k] × (I(unit[k]) − I(0))`. This fits the endpoints but misses nonlinear responses such as repeated bounces involving that paint. Multiple independent paints can also interact.
+- **Rerender** representative changes, including a difficult saturated colour or a bright adjacent wall. Use a full render for final work when the approximation changes the decision.
 
-```
-out = mix(albedo, paint, mask) × light + rest
-```
+## Capture
 
-Prove the wiring first: recolour back to the grey the scene was rendered with and difference against the beauty pass. Mean relative error around 2.5e-4 (half-float storage) is right; larger means the passes are wired wrong.
+- Match camera, frame, resolution, pixel alignment, motion blur and lighting. Hold sample count and seed constant for differences. Disable animated seed and adaptive sampling for a controlled basis test. Start without denoising, then compare any denoised version to the traced result.
+- Inspect the node sockets in the installed version. In Blender 5.x check `scene.compositing_node_group`, the group output interface and `NodeGroupOutput`. A Render Layers node can expose `Diffuse Direct` after the pass is enabled. For a File Output node, inspect `directory` and `file_output_items.new(type, name)`. Check `image_settings.media_type` before choosing a multilayer EXR. Reopen an EXR to check the format, channels and paths. Blender's Python can load images with `bpy.data.images.load`.
+- Set the image output's linear colour space explicitly when the recipient needs one. For example, check `color_management = 'OVERRIDE'` and `linear_colorspace_settings.name = 'Linear Rec.709'` against the active colour configuration. A display look cannot establish the file's linear space.
+- Object and material indices give discrete IDs without anti-aliasing. Check ID Mask inputs for the installed version. For coverage at edges, transparency, focus blur or motion blur, prefer Cryptomatte where supported. Inspect a high-contrast boundary and match premultiplied or straight alpha throughout.
 
-## Two methods
+## Verify
 
-| | renders | gets right | gets wrong |
-|---|---|---|---|
-| **passes** | 1 | the painted material's own reflectance, exactly | light bounced off it still carries the traced grey, so bright paint comes out too dark |
-| **basis** | 4 (black + unit R, G, B) | first-order inter-reflection, including light the painted material bounces back onto itself | second-order bounces |
+If the neutral image matches but edges differ, put contrasting colours on either side. Inspect coverage, premultiplication and pixel alignment. If only a reflection or colour bleed stays wrong, compare a fresh path trace before editing the mask. Light transport may be the limitation.
 
-Basis: `L(c) = L(0) + c_r(L(R) − L(0)) + c_g(L(G) − L(0)) + c_b(L(B) − L(0))`. It is first-order in the painted albedo, so not exact for multi-bounce transport; compare against a traced rerender when accuracy matters. In the shader it is three multiply-adds.
+- Reject mismatched sizes or views. Reconstruct the original beauty from separately exported passes. Returning the original colour with a residual computed from that same beauty only checks arithmetic. Test an independently traced **changed** colour too.
+- Compare absolute luminance and colour errors in matched regions. If normalising, use a documented regional scale and handle near-black separately. Avoid dividing by each shadow pixel. Set tolerances from repeated renders, file precision and the use case.
+- Check that every expected region survives and inspect unclaimed and overlapping pixels. A dropped narrow trim can otherwise disappear from the score. Test with deliberately contrasting adjacent colours before trying a harmonious palette.
 
-## Scoring
+## Deliver to a browser
 
-- **Not per-pixel relative error.** It divides by near-zero in every shadowed corner; scored that way the better method looked three times worse. Use absolute luminance error against the region's mean luminance.
-- **Refuse on a resolution mismatch.** A basis at one resolution against passes at another compares unrelated pixels and returns a plausible number. It doesn't error.
-- **p90/p10 is not a contrast measure.** It is near scale-invariant and barely moves.
-- **A gate measuring what a region claims is blind to a region claiming nothing.** Skipping regions under 100 px is reasonable, but then a cornice reduced to 0 px passes. Keep both: a `SURVIVES` check for a declared region reduced to nothing, and an `unclaimed` mask for pixels no material declared.
-- **Prove the image could show the defect.** A boundary fault is invisible when both sides are close in tone, and harmonious schemes hide exactly that. Assert the median luminance separation of adjacent regions and refuse below a threshold.
-
-## Getting passes out
-
-- Render layer sockets are spelled in full: `"Diffuse Direct"`, not `"DiffDir"`.
-- Multilayer EXR is gated behind `image_settings.media_type`.
-- `ID Mask` takes its index on an input socket. Object pass indices → `ID Mask` → RGBA coverage mattes, four regions per texture.
-- File Output uses `directory` plus `file_output_items.new(type, name)`.
-- The compositor tree is `scene.compositing_node_group`.
-- For a basis, hold seed and sampling constant across the four renders and turn denoising off; denoiser bias becomes a fixed offset in the difference.
-- Write `Linear Rec.709`, view transform `Standard`, look `None`, exposure 0.
-
-## Into a browser
-
-Browsers can't read EXR and an 8-bit intermediate clips the highlights this exists to keep. Pack half-float, gzip the raw `.f16`, decompress with `DecompressionStream("gzip")`, and upload straight to WebGL2:
-
-```js
-gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, new Uint16Array(bytes));
-gl.getExtension("OES_texture_float_linear");  // without it every filtered sampler returns black
-```
-
-Blender returns rows bottom-up. If the packer flips them, the shader must not flip `v`, and vice versa. A stale pack with only one side changed stands the room on its ceiling.
+Use an EXR decoder or pack the linear data explicitly. For WebGL2, matching half-float RGBA data can be uploaded from a `Uint16Array` to `RGBA16F` with `HALF_FLOAT`. This format supports linear filtering. Set a non-mipmap minification filter if only level zero exists. Check framebuffer support separately if rendering into the texture. Confirm row order with an asymmetric feature, check all four corners and compare a bright patch after the final display transform.

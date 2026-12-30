@@ -1,7 +1,7 @@
 interface:
   display_name: "Blender"
-  short_description: "Inspect and render Blender scenes and films"
-  default_prompt: "Use $blender to inspect this scene, run the render, and open the image before reporting."
+  short_description: "Create, improve and verify Blender renders"
+  default_prompt: "Use $blender to improve this shot. Preserve the approved details, render a matched comparison and open the result before judging it."
 dependencies:
   tools:
     - type: "mcp"

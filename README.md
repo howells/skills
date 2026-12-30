@@ -64,7 +64,7 @@ npx skills@latest add howells/skills --skill ask-howells --agent codex --global
 
 ### `blender`
 
-Inspect, edit and render Blender scenes and films through the Blender MCP or headless CLI. Not for Remotion films (`rostrum`).
+Create, inspect and improve Blender scenes, stills and animations. Use for modelling, materials, lighting, cameras, rendering and troubleshooting .blend files with Python, the CLI or MCP.
 
 Install globally for Codex:
 
