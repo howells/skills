@@ -38,6 +38,7 @@ Track each asset's source, licence and file identity. Approved concept art doesn
 
 ## Render and deliver
 
+- Check [animation stability](render-performance.md#animation-stability) before locking the render settings. Repeat the playback check on the finished encode, including cuts and any loop join.
 - Freeze a versioned manifest before the final render: scene, camera, timing, assets, audio and effective quality settings. Changed inputs get a new output directory, never inherited frames.
 - Write each frame to a temporary name and publish it atomically, so an interrupted job resumes by redoing only invalid frames. Read a background job's state and log before restarting it.
 - Label previews honestly: repeated frames or encode-time upscaling are not a full render.

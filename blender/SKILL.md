@@ -84,6 +84,7 @@ Each of these jobs starts by reading its file:
 
 - Recolouring from render passes, basis renders, scoring image differences, or shipping float images to WebGL: [references/recolouring.md](references/recolouring.md).
 - Assembling several scenes into one film (clocks, camera, light, sound, resumable renders, delivery): [references/film-production.md](references/film-production.md).
+- Before the final render of any animation, even a single shot, or when diagnosing flicker, run the [animation stability check](references/render-performance.md#animation-stability).
 - Estimating a long render, or a render that feels slow, before lowering quality: [references/render-performance.md](references/render-performance.md).
 
 ## Delegating

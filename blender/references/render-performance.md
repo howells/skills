@@ -1,6 +1,6 @@
 # Render performance
 
-For estimating a long film, a render that feels slow, or deciding on persistent scene data.
+For checking animation stability, estimating a long film, investigating a slow render or deciding on persistent scene data.
 
 ## Attribute the time before changing quality
 
@@ -11,10 +11,15 @@ A timer around `film.at()` plus `render.render(write_still=True)` includes updat
 ## Controlled tests
 
 - Paired comparisons hold camera, scene state, seed, colour transform and quality fixed and change one factor. Resolution tests hold samples and caching; cache tests hold resolution and samples. Separate first frame from warm frames.
-- Cover the film's hardest views: glass, alpha-heavy foliage, dark reflections and scene transitions.
 - Compare images at aligned dimensions with an absolute metric, and look at them; small aggregate differences at sharp edges show in motion.
-- Judge noise and denoise shimmer from short native-frame-rate passages, not stills.
-- Before a final estimate, compare sample counts (e.g. 32, 64, 128) on the same views and passages; pick the fastest that keeps the approved image stable.
+
+## Animation stability
+
+Before estimating or starting the full render, test about two seconds of the hardest shot at final resolution. Render every frame and play the sequence at the final frame rate. Check shaded plaster, fabric, glass, dark reflections and foliage with alpha masks. **Boiling** is a pattern of blotches that shifts independently of the material. A clean still or a preview that skips frames can hide it.
+
+1. **Check the source frames.** If only the encoded movie flickers, check compression and frame timing. For a flashing seam, check for overlapping geometry before spending more samples.
+2. **Test Cycles sampling first.** Compare the same passage at different sample counts (e.g. 32, 64, 128). If adaptive sampling stops early in shadows, raising Max Samples alone won't help. Try a lower Noise Threshold or higher Min Samples, one change at a time. Use the fastest settings that keep detail stable.
+3. **Try temporal denoising only if boiling persists.** OpenImageDenoise in Cycles cleans each frame independently. A motion-aware temporal denoiser follows detail across neighbouring frames. Reset its history at cuts. Compare playback with and without the filter. Reject ghost trails, smeared highlights or loss of fabric weave or wood grain.
 
 ## Device, cache and chunks
 
