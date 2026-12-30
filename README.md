@@ -124,7 +124,7 @@ npx skills@latest add howells/skills --skill computer-use --agent codex --global
 
 ### `deslop`
 
-Rewrite prose that reads as machine-written or inflated: vague attribution, staged contrasts, crutch phrases, fake citations, chatbot artefacts. Use for drafts, docs, posts and PR text. Not for interface strings (`signage`) or code.
+Rewrite prose that reads as machine-written or inflated: vague attribution, staged contrasts, crutch phrases, fake citations, chatbot artefacts. Use for product copy, drafts, docs, posts and PR text. Not for interface strings (`signage`) or code.
 
 Install globally for Codex:
 

@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: "Rewrite prose that reads as machine-written or inflated: vague attribution, staged contrasts, crutch phrases, fake citations, chatbot artefacts. Use for drafts, docs, posts and PR text. Not for interface strings (`signage`) or code."
+description: "Rewrite prose that reads as machine-written or inflated: vague attribution, staged contrasts, crutch phrases, fake citations, chatbot artefacts. Use for product copy, drafts, docs, posts and PR text. Not for interface strings (`signage`) or code."
 ---
 
 # Deslop
@@ -15,8 +15,18 @@ Find the tells that make prose read as generated, and rewrite towards specific, 
 - **Keep the meaning, not the cadence.**
 - **Write for the reader, not the brief.** The shorthand of the conversation that produced the draft (a working title, a target year, a codename, a programme or team name, a concept from the planning) stays out unless the reader already uses it. Say what it stands for.
 - **Drafts sent under someone's name read whole.** No clipped fragments or bare slots: `Around [dates] works` → `I'm free on [day] at [time] for the call.` Mark each gap so it cannot be missed, inside a sentence that already reads.
-- **No authorship verdicts.** A tell is a reason to edit, never evidence of who wrote it. Edit clusters; one tell, perfect grammar or a formal register is ordinary writing.
-- **Interface strings go to `signage`**: labels, headings, buttons, status lines, empty states. In code, review only comments, docstrings and docs.
+- **No authorship verdicts.** A tell is a reason to edit, never evidence of who wrote it. Fix a single awkward line when you find one.
+- **Product copy belongs here**, including the headline and examples on a homepage. Use `signage` for interface labels, buttons, status lines and empty states. In code, review only comments, docstrings and docs.
+
+## Writing about software
+
+Read the sentences together. Rewrite lines that call the software `it` or `they`, even when the reader knows which app you mean. Start with what the reader can do or what happens. Check for a shift from the software to the results halfway through, especially `they come back`.
+
+- `Tell it where you're going. It gives you three routes. They come back fastest first.` → `Enter a destination to compare three routes, fastest first.`
+- `They both let you edit offline.` → `You can edit offline in either app.`
+- `The dashboard answers the question of which invoices are overdue.` → `The dashboard lists overdue invoices.`
+
+Read the rewrite aloud. Repeating `the app` or the product name can sound just as odd. Name the software when it matters who does what. Keep `The browser saves drafts automatically.` Turning that into `Save your draft` gives the reader a job they didn't have. Keep natural pronouns for people and things, as in `Ask if they need a copy` and `Choose a file and rename it.`
 
 ## Look first for
 
@@ -79,7 +89,7 @@ Mannered prose puts a figure where a statement belongs: `a dial worth turning` f
 In formal and technical prose, delete these on sight; they assert rigour or candour instead of showing it. In casual writing, `honestly` and `let's be real` can be voice; leave them.
 
 - **`load-bearing`**, in any combination. Say what the thing does.
-- **`holds`** for anything a hand isn't holding, in every register, casual included: `the rule holds`, `the argument holds`, `whatever you ask for holds`, `the page holds the list`, `the sources hold nothing`. Say what it does: `still applies`, `is right`, `stays in place`, `lists`, `contains`, `says`. Check your own rewrite for it too; it is a common substitute for a cut verdict word.
+- **`hold`, `holds`, `held`, `holding`** in every register. Say what happens. `The sidebar holds your recent files` → `The sidebar lists recent files.` `A copy is held on the server for 30 days` → `The server keeps a copy for 30 days.` `The rule holds` → `The rule still applies.` Check the rewrite too. Keep literal actions like `Hold Shift` and `She held the door open.`
 - **The honesty family:** `keep (it / us / the model) honest`, `the honest part`, `to be honest`, `honestly`, `honest about its limits`, `the honest answer`. State the limitation.
 - **Self-framing:** `to its credit`, `the hard truth`, `the uncomfortable truth`, `let's be real`, `make no mistake`.
 - **Announcements:** `here's the thing`, `here's why`, `it turns out`, `let me be clear`, `the real issue is`.
