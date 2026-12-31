@@ -11,7 +11,7 @@ For visual work, establish what should catch the eye, what must stay accurate an
 
 Read only the guides that apply, each separately.
 
-- For a new shot, matching a photograph, visual critique or “make it feel less CG”, read [Direct the image](references/art-direction.md).
+- For a new shot, matching a photograph, visual critique, “make it feel less CG”, or any interior or evening frame with lit lamps, read [Direct the image](references/art-direction.md). Before showing such a frame, pass its lit-lamp and cosy-or-gloomy checks.
 - For look development, textures, product identity or a finish that looks wrong, read [Materials](references/materials.md).
 - For a mismatch between viewport and render, bounds, instances, clearance, site lighting or asset export, read [Scene checks](references/scene-checks.md).
 - For a single animation or a film, check [animation stability](references/render-performance.md#animation-stability) before final rendering.

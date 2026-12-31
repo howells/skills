@@ -28,6 +28,28 @@ Fit a camera to each view before reshaping the model. Match the crop, horizon, v
 
 **Exposure.** Check the whole image and a known neutral under the same light. A uniformly dark view may need exposure. If the background is right but the subject looks muddy, check for blocked or tinted bounce. Test a local change. Keep the shadow that describes the form. If the brief requires physically faithful lighting, work with the allowed sources and disclose any cheats.
 
+**Lit lamps.** A shade that prints as one flat white shape gives a render away faster than almost anything else. In a photograph the cloth glows brightest near the bulb, falls away towards the rims and keeps its weave and colour. Build it that way:
+
+- Put a small emitting bulb inside the shade. Give the cloth a woven colour and mix in a Translucent BSDF, starting at 35–60%. Replace any emission on the shade itself, which is what flattens it.
+- If the bulb is too weak or noisy to light the room, add area lights just outside the open rims, aimed up and down within the cone the shade would cut. Keep their strength separate from the bulb's.
+- Set the room's exposure first, then the bulb. Raising exposure by one stop means halving the bulb to hold the same shade.
+- Crop the lamp at native pixels in every shot that shows it. Pass it when you can see a gradient, some weave and an edge against the wall. Check the wall behind for a hot patch, then look for spill around the brightest parts: a trace of bloom is right, a halo is too much.
+
+**Cosy or gloomy.** Judge every interior and evening frame for this, and again after dimming a lamp, because taming the shade often darkens the room.
+
+| | Cosy | Gloomy |
+| --- | --- | --- |
+| Whites | Towels, linen and china still read as white | They print grey, brown or pink |
+| Walls | Keep their own colour between the pools of light | Go muddy or take the floor's colour |
+| Shadows | You can name what is in them | Large areas hold nothing |
+| Light | Warm pools with a clear source | An even, dim brown over everything |
+
+Put the frame beside the one it replaces and a photograph of the same mood. Compare median brightness as a prompt to look, since a night exterior can be dark and right. To fix gloom, lift the room and hold the shade: raise exposure, turn the bulb down to match, then correct white balance until a known white looks white. When shaded walls turn pink or brown beside low sun, try more sky against less, paler sun before adding hidden lights.
+
+Try exposure and white balance on the saved scene-linear EXR before rendering again. Reproduce the existing print first to prove the view transform and look match. A new print can't fix a shade that was rendered flat, so that needs a render.
+
+**Too smooth.** Heavy denoising airbrushes plain walls. Check that paint texture is large enough to survive at delivery size, then add samples. If you blend back some of the undenoised pass, inspect it at native pixels, because stray bright samples come back as white speckles.
+
 **Construction.** Compare the silhouette with an object of the same construction. Measure thickness, reveals, radii and seam placement. A sharp highlight should follow a real edge. Use bevels at the object's scale where there is rounding. For soft goods, locate support, gravity, tension and compression. Form broad folds first, then seams and smaller creases near restraints. Uniform noise won't soften a rigid cushion.
 
 **Finish.** Sweep a highlight across the face and check the cut edge. Compare light, relief and print separately with the [material tests](materials.md).
