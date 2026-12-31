@@ -25,6 +25,17 @@ Read each applicable file before editing, with a separate command for each. On a
 - Name the person, action or result. `The dashboard answers the question of which invoices are overdue` → `The dashboard lists overdue invoices.` A heading over the list can just say `Overdue invoices`.
 - Read the rewrite aloud and in place. Check neighbouring sentences, examples and controls for the same habit. A label can be clear on its own and wrong beside the action it triggers.
 
+## Two-beat headlines
+
+A two-beat headline sets two short sentences side by side and leaves the reader to supply the link: `Agents do the work. A person looks early.` The formal name is parataxis, or antithesis when the halves contrast. The rhythm makes any claim sound dramatic, so it quickly becomes a habit.
+
+- Use at most one in a deck, page or document, and only where the contrast is the point. Count across the whole piece before finishing: titles, slide headlines, card headings, bold lead-ins and closing lines.
+- Rewrite the others as one sentence. Add the missing link (`but`, `because`, `when`, `so`) or keep only the half that makes the point.
+- `The check passed. The thing was wrong.` → `Checks passed work that was wrong`
+- `Agents do the work. A person looks early.` → `Show a person the work early`
+- Swapping the full stop for a colon, dash or semicolon keeps the same two beats.
+- A two-line or two-colour headline invites the pattern. Run one sentence across both lines.
+
 ## Writing about software
 
 **Software called `it` or `they`.** Rewrite these lines even when the subject is clear. Start with what someone can do or what happens. Watch for a switch from the software to its results. Repeating `the app` or a product name can sound just as odd.
