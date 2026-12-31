@@ -40,6 +40,8 @@ Use to place an area light from a desired reflection line on a glossy face (`bpy
 
 - Registration logs background-drawing warnings headlessly, but the operator still places a native Blender area light accurately.
 - Between separate placements, the operator can rotate Euler Z by 90 degrees and swap `size` and `size_y`. Extract the light direction and placement, then lock a consistent orientation and rectangle size before animating a sweep.
+- It never checks what stands between the face and the light. With a camera looking down, `REFLECT` can put the light below the floor, where it adds nothing. Ray-cast from the stroke to the light, and shorten `offset` to less than the distance to whatever the face already reflects.
+- An uneven glaze bends and breaks up the highlight, so it can drift from the stroke. Judge it in a render of the real tile, not on a flat test face.
 
 ### Blend Project Packer
 
