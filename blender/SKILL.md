@@ -18,6 +18,7 @@ Read only the guides that apply, each separately.
 - For camera moves, shot review, multiple scenes, cues, sound or delivery, use [Film production](references/film-production.md).
 - For estimates, slow or stalled renders, multiple machines and cache decisions, use [Render performance](references/render-performance.md).
 - For recolouring, comparing passes or sending linear images to a browser, use [Recolouring](references/recolouring.md).
+- For isolated headless profiles, independent image checks and vetted authoring extensions, read [Repeatable setup and extensions](references/extensions.md).
 
 ## Start with the right scene
 
@@ -30,7 +31,7 @@ Find the authoritative scene, requested output, Blender version, engine, camera,
 - Confirm the working file and who is editing it. Leave the open file, unsaved edits, viewport and originals intact. Stop using the live connection when the user takes over. `bpy.data.is_dirty` can't tell who changed what. Never save, open, revert or reload the user's file without authorisation.
 - Where the Blender Lab MCP is available, read [Live sessions](references/mcp-server.md) before use or troubleshooting. Otherwise say which saved copy you can inspect. A saved file can be behind the live scene.
 - For an authorised snapshot, use a fresh absolute path with `bpy.ops.wm.save_as_mainfile(filepath=path, copy=True)`. Check `'FINISHED'`, the saved copy and the unchanged live filepath. Don't replace a working file with a later render copy.
-- A second process can still write to shared files. Resolve `//` paths from the owning blend file. Check libraries, fonts, textures, sounds, caches, render paths and compositor File Output nodes. Remap or preserve the folder layout. Give each attempt its own outputs. Reopen a deliverable copy in a fresh process. Verify every required UDIM tile and image sequence frame, even when an image reports packed data.
+- A second process can still write to shared files. Resolve `//` paths from the owning blend file. Check libraries, fonts, textures, sounds, caches, render paths and compositor File Output nodes. Remap or preserve the folder layout. Give each attempt its own outputs. Reopen a deliverable copy in a fresh process. Verify every required UDIM tile and image sequence frame with `scripts/check_images.py`, even when an image reports packed data or a packer clears the scene.
 
 ## Headless
 
@@ -40,7 +41,7 @@ For a reviewed script on a disposable copy, process arguments in order.
 blender --factory-startup -b --disable-autoexec scene-copy.blend --python-exit-code 1 --python render.py -- output-dir
 ```
 
-- `--factory-startup` skips the user's startup file. Set the required engine, device and settings explicitly. `--disable-autoexec` can suppress scripted drivers. Check for missing behaviour before judging the result. Treat downloaded scripts as untrusted.
+- `--factory-startup` skips the user's startup file, though new scenes still inherit external factory brush paths until `bpy.ops.wm.read_factory_settings(use_empty=True)` runs. Set the required engine, device and settings explicitly. `--disable-autoexec` can suppress scripted drivers. Check for missing behaviour before judging the result. Treat downloaded scripts as untrusted.
 - Parse `sys.argv[sys.argv.index("--") + 1:]`. Use `scene.frame_set(frame)` to evaluate animation. Set `scene.render.filepath` to a fresh absolute destination and require `'FINISHED' in bpy.ops.render.render(write_still=True)`. Raise `RuntimeError` when a required check fails.
 - Keep a log and track the process through completion. Check exit status and decode the **new** output. Check dimensions, expected frames and channels, then look. An old file can survive a failed job.
 

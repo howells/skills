@@ -190,6 +190,66 @@ class SkillGateContracts(unittest.TestCase):
                     self.assertEqual(self.module['errors'], [])
 
 
+class BlenderImageChecks(unittest.TestCase):
+    def setUp(self):
+        self.module = runpy.run_path(str(ROOT / "blender/scripts/check_images.py"))
+
+    def fake_image(self, source, *, packed_size=0, tiles=(), packed_tiles=(), multiview=False):
+        class Packed:
+            def __init__(self, size):
+                self.size = size
+
+        class PackedItem:
+            def __init__(self, number, size):
+                self.tile_number = number
+                self.packed_file = Packed(size)
+
+        class Tile:
+            def __init__(self, number):
+                self.number = number
+
+        class Image:
+            pass
+
+        image = Image()
+        image.source = source
+        image.use_multiview = multiview
+        image.packed_file = Packed(packed_size) if packed_size else None
+        image.tiles = [Tile(n) for n in tiles]
+        image.packed_files = [PackedItem(n, sz) for n, sz in packed_tiles]
+        return image
+
+    def test_udim_detects_missing_packed_and_external_tiles(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "tex.1001.png").write_bytes(b"ok")
+            token = root / "tex.<UDIM>.png"
+            image = self.fake_image("TILED", tiles=(1001, 1002), packed_tiles=((1001, 10),))
+            packed_errors = list(self.module["check"](image, token, None, {1001, 1002}, True))
+            self.assertEqual(packed_errors, ["tile 1002 is not packed"])
+            external_errors = list(self.module["check"](image, token, None, {1001, 1002}, False))
+            self.assertEqual(len(external_errors), 1)
+            self.assertIn("missing or empty tile 1002", external_errors[0])
+
+    def test_sequence_detects_frame_gap_and_packed_rejection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "seq.0001.png").write_bytes(b"1")
+            (root / "seq.0003.png").write_bytes(b"3")
+            image = self.fake_image("SEQUENCE")
+            self.assertEqual(
+                list(self.module["check"](image, root / "seq.0001.png", range(1, 4), set(), True)),
+                ["a sequence needs its external media"],
+            )
+            gap = list(self.module["check"](image, root / "seq.0001.png", range(1, 4), set(), False))
+            self.assertEqual(len(gap), 1)
+            self.assertIn("missing or empty source frame 2", gap[0])
+            self.assertEqual(
+                list(self.module["check"](image, root / "seq.0001.png", range(1, 2), set(), False)),
+                [],
+            )
+
+
 def load_tests(loader, tests, pattern):
     sys.dont_write_bytecode = True
     tests.addTests(loader.discover(str(ROOT / "scripts"), pattern="test_*.py"))
