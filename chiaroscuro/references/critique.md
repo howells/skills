@@ -51,6 +51,8 @@ These catch what feels off before anyone can say why. The rule and its fix live 
 
 **Grid and proportion.** Do edges line up to a column structure? Does empty space look placed or left over? Are gaps tighter inside a group than between groups? Do edges or gaps almost match without matching? (`layout.md`)
 
+**Rows.** Compare the busiest row with an ordinary one. When a name, status or value wraps, is there still space above and below it? Can you tell which row each line belongs to? (`components.md`)
+
 **Colour.** Do action colours stay interactive, with nothing static imitating a control? Does each extra hue mean one thing? Does contrast follow importance? Does it still read in greyscale, and in dark mode? (`color.md`)
 
 **Actions.** One primary treatment for the next step? Two or three clear tiers? Does weight match consequence, with destructive actions serious and set apart? Does everything pressable look pressable, and nothing static? (`components.md`)

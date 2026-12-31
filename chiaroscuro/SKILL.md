@@ -98,6 +98,8 @@ When navigation comes before `<main>`, make a skip link the first thing Tab reac
 
 Run the real app at the exact route and exercise the changed path on desktop and phone, including the states, content and input methods the change affects. Search the changed files for `uppercase`, `tracking-`, `font-mono`, `font-serif`, `border-l-`, `border-s-`, `rounded-full`, `list-decimal`, `padStart` and `index + 1`, and clear every hit against rules 1, 2 and 4.
 
+For a table or list, compare the busiest real row with a single-line row at both widths. Include the state that adds the most text. Check the gap above the first line and below the last in every column. If either gap disappears when text wraps, fix it before shipping.
+
 At 390px, check every changed screen for sideways overflow, edges that should align and don't, cropped subjects, and display type that dominates the screen. Fix what you find before anyone sees it, then show the screenshots with the result.
 
 Then cut the words. Read every string on the screen as a list, take each one away, and put it back only if someone would get stuck without it. Expect to delete some; a first draft always says too much.

@@ -14,17 +14,24 @@ function look() {
   const elements = all.filter((el) => !el.closest("svg"));
   const name = (el) => (el.getAttribute("aria-label") ?? el.innerText ?? "").trim().replace(/\s+/g, " ").slice(0, 50) || el.tagName.toLowerCase();
   const ownText = (el) => [...el.childNodes].filter((node) => node.nodeType === 3).map((node) => node.textContent).join(" ").trim();
-  // Counts lines of text only; the boxes of inline elements sit a little higher than the words in them.
-  const lines = (el) => {
+  // Measure the words themselves, including lines inside links and other wrappers.
+  const textBoxes = (el) => {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    const tops = [];
+    const boxes = [];
     while (walker.nextNode()) {
       const range = document.createRange();
       range.selectNodeContents(walker.currentNode);
-      tops.push(...[...range.getClientRects()].filter((box) => box.width > 1).map((box) => box.top));
+      for (const box of range.getClientRects()) {
+        if (box.width > 1) boxes.push({ box, parent: walker.currentNode.parentElement });
+      }
     }
+    return boxes;
+  };
+  const lineCount = (boxes) => {
+    const tops = boxes.map(({ box }) => box.top);
     return tops.sort((a, b) => a - b).filter((top, index) => index === 0 || top - tops[index - 1] > 8).length;
   };
+  const lines = (el) => lineCount(textBoxes(el));
   const texts = elements.filter((el) => ownText(el) && !el.matches("script, style, option"));
   const probe = document.createElement("i");
   document.body.append(probe);
@@ -74,6 +81,25 @@ function look() {
     if (size && getComputedStyle(svg).stroke !== "none") strokes.add((width * svg.getBoundingClientRect().width / size).toFixed(1));
   }
   if (Math.max(...strokes) - Math.min(...strokes) > 0.7) add("components: icons drawn at different weights", [...strokes].sort().join(", "));
+
+  for (const cell of elements.filter((el) => el.matches("tbody td, tbody th, [role=cell], [role=gridcell]"))) {
+    // A grid can put the padding on the row. Ignore hidden text and lines beyond a clamp.
+    const row = cell.closest("[role=row]");
+    const edge = row && seen(row) ? row : cell;
+    const bounds = edge.getBoundingClientRect();
+    const boxes = textBoxes(cell).filter(({ box, parent }) => box.top >= bounds.top && box.bottom <= bounds.bottom && seen(parent));
+    if (lineCount(boxes) < 2) continue;
+    const style = getComputedStyle(edge);
+    const top = bounds.top + parseFloat(style.borderTopWidth);
+    const bottom = bounds.bottom - parseFloat(style.borderBottomWidth);
+    // Line spacing belongs to the type. Only the space beyond it separates rows.
+    const touches = boxes.some(({ box, parent }) => {
+      const lineHeight = parseFloat(getComputedStyle(parent).lineHeight);
+      const leading = Number.isFinite(lineHeight) ? (lineHeight - box.height) / 2 : 0;
+      return Math.min(box.top - top, bottom - box.bottom) <= leading + 1;
+    });
+    if (touches) add("components: wrapped text touches the row edge", name(cell));
+  }
 
   for (const table of elements.filter((el) => el.matches("table"))) {
     const rows = [...table.querySelectorAll("tbody tr")].filter((row) => row.cells.length > 1);

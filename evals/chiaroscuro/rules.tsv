@@ -75,6 +75,8 @@ components	Tables	Tables sit directly on the background, never in a card. Horizo
 components	Tables	Right-align numeric columns and their headings; one decimal precision per column.	page	partly	yes
 components	Tables	When a row opens something, the whole row is the target, with a cue visible before hover,	use	no	yes
 components	Tables	The record name gets its width first; secondary columns truncate first.	page	no	yes
+components	Tables	Give body cells padding above and below the content. A minimum row height leaves no gap on	page	partly	yes
+components	Tables	Keep only what people need to compare records or act on them. Move history and explanation	judge	no	yes
 components	Tables	Row checkboxes only when selection enables a bulk action, and a selected row looks differe	use	no	no
 components	Tables	One status per row: a badge or a tag, not both.	page	no	yes
 components	Tables	A real zero shows 0. Missing or inapplicable values get a muted mark with an accessible na	page	no	yes

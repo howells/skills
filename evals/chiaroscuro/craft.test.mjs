@@ -5,14 +5,24 @@ import { chromium } from "playwright";
 import { checkPage } from "./craft-page.mjs";
 import { checkSource } from "./craft-source.mjs";
 
+// The first row fits either way. The next two lose space at opposite edges.
+const records = (gap) => `<table style="width:240px;table-layout:fixed;border-spacing:0;font:16px/20px sans-serif">
+  <thead><tr><th>Store<th>Delivery</thead><tbody>
+  <tr><td style="height:48px;padding:0">South<td>Monday
+  <tr><td>West<td style="height:48px;padding:${gap} 0 12px">Collect from the warehouse on Thursday
+  <tr><td style="padding:0;border-bottom:1px solid"><span style="display:block;padding:12px 0 ${gap}">Warehouse by the eastern railway station</span><td>Saturday
+  </tbody></table>`;
+
 const CLEAN = `<style>:root{--color-brand:#05505c}body{margin:16px;font:400 16px sans-serif;color:#111;background:#fff}button,input{height:44px;font:inherit}h1{font-size:20px}</style>
   <a href="#main">Skip to content</a><nav><a href="/">Home</a></nav><main id="main"><h1>Hives</h1>
+  ${records("12px")}
   <form novalidate><label for="n">Name</label><br><input id="n" enterkeyhint="done" autocomplete="name"><button>Add</button></form></main>
   <script>document.querySelector("form").onsubmit=(e)=>{e.preventDefault();n.setAttribute("aria-invalid","true");n.setAttribute("aria-describedby","e");n.insertAdjacentHTML("afterend","<p id=e>Enter a name</p>");n.focus()}</script>`;
 
 const FAULTY = `<style>:root{--color-brand:#05505c}body{margin:16px;font:400 16px sans-serif;background:#fff}ul{list-style:none}*:focus{outline:none!important}
   .wrap{width:60px;height:auto}.r{border:1px solid #000;width:100px;height:60px}</style>
   <nav><a href="/">Home</a></nav><main><h1>Hives</h1><h3>Later</h3>
+  ${records("0")}
   <p style="color:#bbb">Pale words</p><p style="color:var(--color-brand)">Static teal</p><p style="color:var(--color-brand)">More static teal</p><p>Wait...</p>
   <p style="width:1200px">${"A long line of ordinary reading text that keeps going well past the edge of comfort. ".repeat(4)}</p>
   <div style="background:linear-gradient(red,blue);height:40px">Gradient</div>
@@ -43,13 +53,18 @@ describe("craft", { concurrency: true }, () => {
   test("a clean page has no faults", async () => assert.deepEqual(await checkPage(browser, `${url}/clean`), {}));
 
   test("each planted fault is found", async () => {
-    assert.deepEqual(Object.keys(await checkPage(browser, `${url}/faulty`, { colorSchemes: ["light", "dark"] })).sort(), [
+    const faults = await checkPage(browser, `${url}/faulty`, { colorSchemes: ["light", "dark"] });
+    assert.deepEqual(faults["components: wrapped text touches the row edge"], [
+      "Collect from the warehouse on Thursday", "Warehouse by the eastern railway station",
+    ]);
+    assert.deepEqual(Object.keys(faults).sort(), [
       "color: action colour on something static", "color: contrast below the minimum", "color: gradients and glows",
       "color: browser bar doesn't follow the theme", "color: contrast below the minimum in dark mode", "color: no dark mode", "color: scrollbars and controls stay light in dark mode",
       "components: photo stretched", "components: photo with no set size, so the page jumps", "components: photo without a description", "components: photos far down load straight away",
       "marketing: hidden until you scroll", "marketing: too many kinds of button", "type: long text set too tight", "type: long text too small",
       "components: button label wraps", "components: icons drawn at different weights", "components: numbers not right-aligned",
       "components: table inside a card", "components: too many control heights", "components: too many corner sizes",
+      "components: wrapped text touches the row edge",
       "forms: browser can't fill it in", "forms: email gets spellchecked or capitalised", "forms: empty form shows no error", "forms: field without a label",
       "forms: no name for the phone's action key", "forms: no way to see the password", "forms: phone shows the wrong keyboard", "forms: placeholder repeats the label",
       "interaction: focus can't be seen", "interaction: no skip link before the navigation",

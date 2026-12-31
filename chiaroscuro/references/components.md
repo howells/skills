@@ -19,6 +19,8 @@ Contents: buttons · tables · dashboards · navigation · description lists · 
 - Right-align numeric columns and their headings; one decimal precision per column.
 - When a row opens something, the whole row is the target, with a cue visible before hover, such as a chevron or a link-coloured name.
 - The record name gets its width first; secondary columns truncate first.
+- Give body cells padding above and below the content. A minimum row height leaves no gap once the text fills it. Let the row grow when any cell wraps.
+- Keep only what people need to compare records or act on them. Move history and explanations into the detail view when they don't change that decision.
 - Row checkboxes only when selection enables a bulk action, and a selected row looks different from a hovered or focused one.
 - One status per row: a badge or a tag, not both.
 - A real zero shows `0`. Missing or inapplicable values get a muted mark with an accessible name such as "No data".
