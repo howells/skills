@@ -59,7 +59,7 @@ These catch what feels off before anyone can say why. The rule and its fix live 
 
 **Restraint.** What can be removed before anything is added? Does every border, shadow, gradient and blur have a job? Has each departure from a common pattern earned its place? Look for the machine-made tells in the skill's main file, and the furniture in `marketing.md` on a landing page.
 
-**Precision.** Where the maths is right but it looks wrong, such as an icon in a circle, a play triangle or text in a button, was it corrected by eye? Zoom in on icon-to-label gaps, line breaks, nested corners and hover states. (`layout.md`)
+**Precision.** Where the maths is right but it looks wrong, such as an icon in a circle, a play triangle or text in a button, was it corrected by eye? Zoom in on icon-to-label gaps, line breaks, nested corners and hover states. Do text, shapes and icons in a stack share one left edge, measured in the rendered page at phone width too, with each container pulled out by its own padding? (`layout.md`)
 
 **States and real content.** Are empty, loading, error, partial and overflow states designed? Does it hold with long names, dense data, missing images and translated text? Does every error, blocked or finished state offer a way forward? Can it be used by keyboard alone, with every control named? (`interaction.md`, `forms.md`)
 

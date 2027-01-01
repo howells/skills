@@ -102,6 +102,8 @@ For a table or list, compare the busiest real row with a single-line row at both
 
 At 390px, check every changed screen for sideways overflow, edges that should align and don't, cropped subjects, and display type that dominates the screen. Fix what you find before anyone sees it, then show the screenshots with the result.
 
+Measure shared left edges in the browser at both widths: text in trays against the heading above, control shapes on the line, borderless labels and icons on the line. Fix anything a few pixels off with the existing spacing tokens ([layout](references/layout.md)).
+
 Then cut the words. Read every string on the screen as a list, take each one away, and put it back only if someone would get stuck without it. Expect to delete some; a first draft always says too much.
 
 Then zoom out, after the first full composition and after any material change. Look at the whole viewport and successive states together. What draws the eye first: the lead, or the controls around it? Is the next action apparent? Put your screenshot beside the three examples at the same size. If yours is the one nobody would open, the lead is too weak: go back to step 2 and recompose. Fix the biggest compositional problem before polishing details. Before refining, read [references/critique.md](references/critique.md) and run its lenses against your own screen.
